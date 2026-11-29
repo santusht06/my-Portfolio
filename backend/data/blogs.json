@@ -64,54 +64,6 @@
     "updatedAt": "2026-10-22T15:49:06.428213+00:00"
   },
   {
-    "id": "self-hosted-mail-infrastructure",
-    "type": "BUILD LOG",
-    "title": "Building a Self-Hosted Mail Server from Scratch (SMTP, IMAP & POP3)",
-    "subtitle": "Implementing RFC 5321, RFC 3501, and RFC 1939 from raw TCP sockets with CockroachDB storage and deliverability compliance.",
-    "date": "February 27, 2026",
-    "categories": [
-      "Infrastructure",
-      "Distributed Systems"
-    ],
-    "read_time": "10 min read",
-    "content": "Most developers treat email delivery as a problem to be solved with a third-party API key. For Sharexpress, commercial mail APIs quickly collided with severe constraints: restrictive monthly sending quotas, high recurring expenses, and privacy limitations. We chose to build our own mail infrastructure from the socket layer up.",
-    "sections": {
-      "items": [
-        {
-          "heading": "Why Commercial Mail APIs Broke for Sharexpress",
-          "body": "When scaling automated notification pipelines and secure diagnostic delivery for Sharexpress, we initially integrated commercial transactional email APIs (SendGrid, Postmark). Within three months, we collided with two insurmountable architectural constraints.\n\nFirst was economic scalability: commercial providers charge steep volume tiers for high-frequency transactional payloads. Second was payload flexibility: our automated diagnostic reports regularly contained 15MB to 25MB encrypted diagnostic archives. Third-party HTTP REST endpoints enforced aggressive request body limits (frequently rejecting payloads over 10MB) or added 4-second upload latencies due to base64 JSON payload inflation.\n\nWe asked a foundational engineering question: What does it take to implement a production-grade, RFC-compliant email infrastructure from raw TCP sockets up? The answer forced us to confront protocols designed in the early 1980s that still underpin global internet communications."
-        },
-        {
-          "heading": "Implementing the SMTP Protocol State Machine (RFC 5321)",
-          "body": "SMTP is fundamentally a stateful, line-oriented protocol executed over persistent TCP streams. Unlike HTTP where requests are isolated and stateless, an SMTP daemon must maintain connection state across a strict, lockstep dialogue: greeting (EHLO), TLS upgrade (STARTTLS), sender specification (MAIL FROM), recipient validation (RCPT TO), and payload ingestion (DATA).\n\nWe engineered our custom SMTP daemon in Python using asyncio stream readers and writers. The critical parsing challenge was handling line-stuffed byte sequences: in RFC 5321, a single period on a line by itself (\\r\\n.\\r\\n) terminates the message payload. If a user email legitimately contains a line starting with a period, the protocol requires prepending a second period (line-stuffing). Our streaming parser inspects byte buffers without loading entire 25MB attachments into process memory, keeping daemon resident memory under 35MB per worker.",
-          "code": "async def handle_smtp_session(reader: asyncio.StreamReader, writer: asyncio.StreamWriter):\n    writer.write(b\"220 mail.sharexpress.online ESMTP Service Ready\\r\\n\")\n    await writer.drain()\n    session = {\"helo\": None, \"sender\": None, \"rcpt\": []}\n    \n    while not reader.at_eof():\n        line = await reader.readline()\n        if not line: break\n        cmd = line[:4].upper()\n        \n        if cmd == b\"EHLO\":\n            session[\"helo\"] = line[5:].strip().decode()\n            writer.write(b\"250-mail.sharexpress.online\\r\\n250-STARTTLS\\r\\n250 8BITMIME\\r\\n\")\n            await writer.drain()\n        elif cmd == b\"MAIL\":\n            session[\"sender\"] = parse_address(line)\n            writer.write(b\"250 2.1.0 Sender OK\\r\\n\")\n            await writer.drain()\n        elif cmd == b\"RCPT\":\n            session[\"rcpt\"].append(parse_address(line))\n            writer.write(b\"250 2.1.5 Recipient OK\\r\\n\")\n            await writer.drain()\n        elif cmd == b\"DATA\":\n            writer.write(b\"354 Start mail input; end with <CRLF>.<CRLF>\\r\\n\")\n            await writer.drain()\n            await stream_message_body(reader, writer, session)"
-        },
-        {
-          "heading": "Decoupling Envelope Metadata From Binary Storage",
-          "body": "A classic failure mode in custom mail servers is storing email headers, status flags, and binary MIME bodies in a single database table. Under high inbox volume, multi-megabyte binary blobs cause extreme table bloat, destroy PostgreSQL buffer cache efficiency, and slow down index scans for simple inbox listings.\n\nWe partitioned our storage architecture into two tiers:\n1. CockroachDB (Distributed SQL): Stores structured envelope metadata, mailbox indexes, user credentials, and message UID sequences. Read/unread flags (\\Seen, \\Flagged) update with sub-5ms ACID latency across distributed nodes.\n2. MinIO S3 Object Storage: When incoming RFC 822 MIME streams are received, the raw message body and attachments are written directly into an encrypted S3 bucket keyed by SHA-256 message hashes. CockroachDB stores only the S3 object locator and cryptographic digest."
-        },
-        {
-          "heading": "The Deliverability Gauntlet: SPF, DKIM, and DMARC",
-          "body": "Writing the TCP socket daemon was only half the challenge; getting commercial mailbox providers (Gmail, Outlook) to accept messages was the true engineering battle. Modern email deliverability is a web of cryptographic trust:\n\n- SPF (Sender Policy Framework): Configured DNS TXT records designating our static IPv4 and IPv6 blocks as authorized outbound relays.\n- DKIM (DomainKeys Identified Mail): Integrated an automated RSA-2048 signing engine. Every outbound email computes canonicalized header hashes (relaxed/relaxed) and signs them using our private key, verified via public keys published at default._domainkey.sharexpress.online.\n- FCrDNS (Forward-Confirmed Reverse DNS): Verified that our public IP PTR record resolves to mail.sharexpress.online, and that the A record for mail.sharexpress.online resolves back to the identical IP address. Without strict FCrDNS alignment, major mail providers reject connections before the EHLO handshake completes."
-        },
-        {
-          "heading": "Mailbox Access: Implementing IMAP (RFC 3501) vs POP3 (RFC 1939)",
-          "body": "To allow desktop and mobile email clients to access mailboxes, we implemented dual retrieval protocols. POP3 was straightforward: authenticating the user, listing message UIDs, streaming messages sequentially, and deleting marked items upon QUIT.\n\nIMAP was vastly more complex due to its bidirectional synchronization semantics. RFC 3501 requires maintaining permanent message UIDs across sessions (UIDVALIDITY), tracking mailbox state flags across concurrent connections, and handling partial message body fetches (e.g., fetching only headers for fast mobile sync). We implemented an atomic UID sequence generator in CockroachDB to guarantee consistency across simultaneous desktop and mobile client connections."
-        }
-      ],
-      "problem": "When scaling automated notification pipelines and secure diagnostic delivery for Sharexpress, we initially integrated commercial transactional email APIs (SendGrid, Postmark). Within three months, we collided with two insurmountable architectural constraints.\n\nFirst was economic scalability: commercial providers charge steep volume tiers for high-frequency transactional payloads. Second was payload flexibility: our automated diagnostic reports regularly contained 15MB to 25MB encrypted diagnostic archives. Third-party HTTP REST endpoints enforced aggressive request body limits (frequently rejecting payloads over 10MB) or added 4-second upload latencies due to base64 JSON payload inflation.\n\nWe asked a foundational engineering question: What does it take to implement a production-grade, RFC-compliant email infrastructure from raw TCP sockets up? The answer forced us to confront protocols designed in the early 1980s that still underpin global internet communications.\n\nSMTP is fundamentally a stateful, line-oriented protocol executed over persistent TCP streams. Unlike HTTP where requests are isolated and stateless, an SMTP daemon must maintain connection state across a strict, lockstep dialogue: greeting (EHLO), TLS upgrade (STARTTLS), sender specification (MAIL FROM), recipient validation (RCPT TO), and payload ingestion (DATA).\n\nWe engineered our custom SMTP daemon in Python using asyncio stream readers and writers. The critical parsing challenge was handling line-stuffed byte sequences: in RFC 5321, a single period on a line by itself (\\r\\n.\\r\\n) terminates the message payload. If a user email legitimately contains a line starting with a period, the protocol requires prepending a second period (line-stuffing). Our streaming parser inspects byte buffers without loading entire 25MB attachments into process memory, keeping daemon resident memory under 35MB per worker.",
-      "rootCause": "A classic failure mode in custom mail servers is storing email headers, status flags, and binary MIME bodies in a single database table. Under high inbox volume, multi-megabyte binary blobs cause extreme table bloat, destroy PostgreSQL buffer cache efficiency, and slow down index scans for simple inbox listings.\n\nWe partitioned our storage architecture into two tiers:\n1. CockroachDB (Distributed SQL): Stores structured envelope metadata, mailbox indexes, user credentials, and message UID sequences. Read/unread flags (\\Seen, \\Flagged) update with sub-5ms ACID latency across distributed nodes.\n2. MinIO S3 Object Storage: When incoming RFC 822 MIME streams are received, the raw message body and attachments are written directly into an encrypted S3 bucket keyed by SHA-256 message hashes. CockroachDB stores only the S3 object locator and cryptographic digest.",
-      "solution": "Writing the TCP socket daemon was only half the challenge; getting commercial mailbox providers (Gmail, Outlook) to accept messages was the true engineering battle. Modern email deliverability is a web of cryptographic trust:\n\n- SPF (Sender Policy Framework): Configured DNS TXT records designating our static IPv4 and IPv6 blocks as authorized outbound relays.\n- DKIM (DomainKeys Identified Mail): Integrated an automated RSA-2048 signing engine. Every outbound email computes canonicalized header hashes (relaxed/relaxed) and signs them using our private key, verified via public keys published at default._domainkey.sharexpress.online.\n- FCrDNS (Forward-Confirmed Reverse DNS): Verified that our public IP PTR record resolves to mail.sharexpress.online, and that the A record for mail.sharexpress.online resolves back to the identical IP address. Without strict FCrDNS alignment, major mail providers reject connections before the EHLO handshake completes.\n\nTo allow desktop and mobile email clients to access mailboxes, we implemented dual retrieval protocols. POP3 was straightforward: authenticating the user, listing message UIDs, streaming messages sequentially, and deleting marked items upon QUIT.\n\nIMAP was vastly more complex due to its bidirectional synchronization semantics. RFC 3501 requires maintaining permanent message UIDs across sessions (UIDVALIDITY), tracking mailbox state flags across concurrent connections, and handling partial message body fetches (e.g., fetching only headers for fast mobile sync). We implemented an atomic UID sequence generator in CockroachDB to guarantee consistency across simultaneous desktop and mobile client connections.",
-      "tldr": "Built a custom, production-grade email infrastructure from raw TCP sockets: implementing RFC 5321 (SMTP), RFC 3501 (IMAP), and RFC 1939 (POP3) with CockroachDB metadata storage, MinIO MIME attachments, and automated RSA-2048 DKIM/DMARC deliverability pipelines.",
-      "takeaways": [
-        "Decouple structured envelope metadata from binary MIME bodies using distributed object storage to avoid database bloat.",
-        "Stream line-stuffed byte sequences over async TCP readers to handle 25MB attachments with under 35MB resident RAM.",
-        "Forward-Confirmed Reverse DNS (FCrDNS) and automated RSA-2048 DKIM signing are non-negotiable for commercial mailbox deliverability.",
-        "IMAP synchronization requires strict UIDVALIDITY invariants and atomic sequence counters to support concurrent clients."
-      ]
-    }
-  },
-  {
     "id": "contest-server-memory-outage",
     "type": "INCIDENT",
     "title": "Incident #002: When a 4GB Node Suffocated Under Concurrent Contest Traffic",
@@ -367,37 +319,6 @@
       {
         "heading": "Dead-Letter Queues and Exponential Backoff",
         "body": "Tasks that fail due to persistent bugs (poison pills) must not be retried infinitely, as they will starve the worker pool. ChaosQueue tracks delivery retry counts directly in the stream entry metadata.\n\nWhen a task fails its execution handler, the error counter increments. If retries exceed a configured threshold (default: 5 attempts), ChaosQueue removes the entry via XACK and pushes the failure payload to a quarantine dead-letter queue (DLQ) for forensic analysis."
-      }
-    ]
-  },
-  {
-    "id": "gsoc-supabase-contributions",
-    "type": "BUILD LOG",
-    "title": "Contributing to Supabase for Google Summer of Code (GSoC 2026)",
-    "subtitle": "Navigating polyglot distributed architectures: Reproducible Docker environments, regression testing, and upstream collaboration.",
-    "date": "January 05, 2026",
-    "categories": [
-      "Distributed Systems",
-      "Backend"
-    ],
-    "read_time": "8 min read",
-    "content": "Opening the Supabase GitHub organization for the first time is humbling. Unlike traditional monolithic open-source projects, Supabase is a distributed orchestration of distinct systems: an authentication service in Go (GoTrue), real-time WebSockets on the Erlang/Elixir BEAM VM, a frontend studio in Next.js, and C-based PostgreSQL extensions. Contributing effectively required a complete shift in development discipline.",
-    "sections": [
-      {
-        "heading": "Navigating a Polyglot Distributed Architecture",
-        "body": "When preparing for Google Summer of Code (GSoC 2026), I chose Supabase because of its open-source backend architecture. However, understanding how the services interact requires tracing distributed request paths:\n\nA client authentication request hits Kong API gateway, routes to GoTrue (written in Go), writes to PostgreSQL, and triggers real-time replication via logical decoding slots to Realtime (written in Elixir). Navigating this codebase taught me how to read systems across four programming languages without getting lost in implementation trivia."
-      },
-      {
-        "heading": "Mastering the Local Multi-Service Development Environment",
-        "body": "You cannot make reliable contributions to distributed infrastructure by testing against hosted cloud instances. Mastering the local development toolchain was my first milestone.\n\nUsing the Supabase CLI and Docker Compose, I containerized the entire backend stack locally. This enabled rapid iteration on database migrations, custom PostgreSQL extensions, and gateway routing configurations with zero cloud latency and complete offline repeatability."
-      },
-      {
-        "heading": "Writing Reproducible Integration Test Suites",
-        "body": "The highest barrier to merging open-source pull requests in infrastructure repositories is test quality. Core maintainers do not have time to debug flaky tests.\n\nI established a disciplined testing workflow: every feature or bugfix includes automated integration tests that spin up fresh PostgreSQL schemas in Docker, execute transactions with intentional network latency or abort signals, and verify that rollbacks cleanly restore database consistency."
-      },
-      {
-        "heading": "The Mechanics of Upstream RFCs and Maintainer Collaboration",
-        "body": "The most important lesson from open-source collaboration is that code is the last step of the process. Submitting an unexpected 800-line pull request is the fastest way to get ignored.\n\nI learned to open concise Request for Comments (RFC) issues first:\n1. Explaining the architectural trade-off.\n2. Demonstrating reproduction benchmarks.\n3. Proposing minimal, backward-compatible API designs.\nAligning with maintainers before writing code ensured that pull requests addressed actual roadmap priorities."
       }
     ]
   },

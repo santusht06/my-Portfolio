@@ -41,28 +41,6 @@ const DIAGRAMS = {
     </g>
   `,
 
-  'self-hosted-mail-infrastructure': `
-    <g transform="translate(600, 310)">
-      <circle cx="-240" cy="0" r="38" fill="#fff" stroke="#3b82f6" stroke-width="2" filter="drop-shadow(0 4px 12px rgba(59,130,246,0.15))"/>
-      <text x="-240" y="-4" text-anchor="middle" font-family="Geist, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">SMTP</text>
-      <text x="-240" y="14" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="#64748b">:25 / :587</text>
-
-      <path d="M-195 0 L-115 0" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4 4"/>
-
-      <!-- TLS Handshake Engine -->
-      <rect x="-105" y="-45" width="210" height="90" rx="14" fill="#0f172a" filter="drop-shadow(0 8px 24px rgba(15,23,42,0.25))"/>
-      <text x="0" y="-14" text-anchor="middle" font-family="Geist, sans-serif" font-size="13" font-weight="700" fill="#38bdf8">TLS Socket Engine</text>
-      <text x="0" y="7" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="#94a3b8">Raw RFC MIME Parser</text>
-      <text x="0" y="25" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="#34d399">SPF · DKIM · DMARC PASS</text>
-
-      <path d="M115 0 L195 0" stroke="#10b981" stroke-width="2" stroke-dasharray="4 4"/>
-
-      <circle cx="240" cy="0" r="38" fill="#fff" stroke="#10b981" stroke-width="2" filter="drop-shadow(0 4px 12px rgba(16,185,129,0.15))"/>
-      <text x="240" y="-4" text-anchor="middle" font-family="Geist, sans-serif" font-size="13" font-weight="700" fill="#047857">IMAP4</text>
-      <text x="240" y="14" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="#64748b">MinIO / S3</text>
-    </g>
-  `,
-
   'docker-sandbox-code-execution': `
     <g transform="translate(600, 310)">
       <!-- Outer Sandbox Barrier -->
@@ -231,24 +209,6 @@ const DIAGRAMS = {
       <text x="150" y="-12" text-anchor="middle" font-family="Geist, sans-serif" font-size="12" font-weight="700" fill="#047857">Edge Worker Node</text>
       <text x="150" y="8" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="#059669">24/7 Compute</text>
       <text x="150" y="24" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="#64748b">Async Job Runner</text>
-    </g>
-  `,
-
-  'gsoc-supabase-contributions': `
-    <g transform="translate(600, 310)">
-      <rect x="-240" y="-40" width="140" height="80" rx="12" fill="#fff" stroke="#3ecf8e" stroke-width="2"/>
-      <text x="-170" y="-12" text-anchor="middle" font-family="Geist, sans-serif" font-size="13" font-weight="700" fill="#047857">Supabase</text>
-      <text x="-170" y="8" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="#10b981">GSoC 2026</text>
-      <text x="-170" y="24" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" fill="#64748b">Selected Contributor</text>
-
-      <rect x="-50" y="-35" width="100" height="70" rx="10" fill="#0f172a"/>
-      <text x="0" y="-5" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" font-weight="700" fill="#3ecf8e">PostgreSQL</text>
-      <text x="0" y="14" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="#94a3b8">Infra &amp; Tooling</text>
-
-      <rect x="100" y="-40" width="140" height="80" rx="12" fill="#fff" stroke="#6366f1" stroke-width="2"/>
-      <text x="170" y="-12" text-anchor="middle" font-family="Geist, sans-serif" font-size="12" font-weight="700" fill="#4338ca">Distributed</text>
-      <text x="170" y="8" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="#6366f1">Cloud Architecture</text>
-      <text x="170" y="24" text-anchor="middle" font-family="Geist, sans-serif" font-size="9" fill="#64748b">Open Source Core</text>
     </g>
   `,
 

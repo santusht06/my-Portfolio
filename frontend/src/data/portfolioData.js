@@ -81,7 +81,7 @@ export const profileData = {
   websiteDisplay: "santusht.online",
   location: "Indore, India",
   summary:
-    "Living between terminal windows, lofi beats, and real-world wonder — crafting things that work silently so life can happen loudly.",
+    "Software engineer building reliable backend services, containerized sandboxes, and full-stack cloud systems — crafting things that work silently so life can happen loudly.",
   quote: curatedQuotes[0],
   socials: [
     { name: "GitHub", url: "https://github.com/santusht06", label: "github.com/santusht06" },
@@ -94,69 +94,61 @@ export const profileData = {
 export const coreExpertise = [
   {
     category: "Backend Engineering",
-    skills: "REST APIs, Microservices Architecture, gRPC, WebSockets, JSON, Web Services, OpenAPI/Swagger",
+    skills: "REST APIs, Microservices Architecture, WebSockets, Async Workers, OpenAPI/Swagger",
   },
   {
     category: "Cloud and DevOps",
-    skills: "AWS (IaaS, PaaS, SaaS), Docker, Kubernetes, CI/CD, Terraform, GitHub Actions, Jenkins",
+    skills: "AWS (EC2, S3, ECS, IAM), Cloudflare Workers, Docker, Kubernetes, GitHub Actions CI/CD",
   },
   {
     category: "System Design",
-    skills: "Distributed Systems, Event-Driven Architecture, Horizontal Scaling, Fault Tolerance, High Availability",
+    skills: "Distributed Systems, Event-Driven Architecture, Caching, Connection Pooling, Fault Isolation",
   },
   {
     category: "Security",
-    skills: "OAuth 2.0, JWT, RBAC, OWASP Top 10, API Rate Limiting, AES Encryption, TLS/SSL",
+    skills: "OAuth 2.0, JWT, RBAC, OWASP Top 10, API Rate Limiting, Non-Root Container Sandboxing",
   },
 ];
 
 export const skillsData = {
-  languages: ["Python", "Golang", "Java", "C++", "C", "JavaScript", "SQL"],
-  backend: ["FastAPI", "Gin", "Spring Boot", "Node.js", "SQLAlchemy", "REST API", "OpenAPI/Swagger", "gRPC", "WebSockets"],
-  cloudDevOps: ["AWS (EC2, S3, Lambda, RDS, ECS, API Gateway, SQS, CloudWatch, IAM)", "Docker", "Kubernetes", "GitHub Actions", "CI/CD", "Terraform"],
-  databases: ["PostgreSQL", "MySQL", "MongoDB", "DynamoDB", "CockroachDB", "Redis - distributed caching, query optimization, indexing"],
+  languages: ["Python", "TypeScript", "JavaScript", "SQL", "C++", "C"],
+  backend: ["FastAPI", "Node.js", "SQLAlchemy", "REST API", "OpenAPI/Swagger", "WebSockets", "Cloudflare Workers"],
+  cloudDevOps: ["AWS (EC2, S3, ECS, IAM)", "Cloudflare Workers", "Docker", "Kubernetes", "GitHub Actions", "CI/CD"],
+  databases: ["PostgreSQL", "MongoDB", "MySQL", "Redis"],
   systems: ["Client-Server Architecture", "Networking Protocols (HTTP, TCP/IP)", "Microservices", "Operating Systems", "Linux"],
-  practices: ["Agile/Scrum", "TDD", "System Design", "Git", "Postman", "Prometheus", "Grafana", "OWASP", "Code Review"],
+  practices: ["Agile/Scrum", "System Design", "Git", "Postman", "OWASP", "Code Review"],
 };
 
 export const experiences = [
   {
-    company: "47 Billion",
-    role: "Backend Engineer Intern, COE",
-    status: "Internship",
-    period: "Dec 2025 – April 2026",
-    location: "Indore, India",
-    technologies: ["FastAPI", "PostgreSQL", "SQLAlchemy", "AWS", "Redis", "Docker", "Kubernetes", "GitHub Actions", "OAuth 2.0", "JWT"],
+    company: "Lowebuys",
+    role: "Full-Stack Software Engineer",
+    status: "Remote (North America TZ)",
+    period: "Jul 2026 – Present",
+    location: "Remote (Canada / IST Night)",
+    technologies: ["TypeScript", "React", "Tailwind CSS", "Cloudflare Workers", "REST API"],
     bullets: [
-      "Built and maintained 25+ production REST APIs using FastAPI, PostgreSQL, and SQLAlchemy across five enterprise modules, serving 10,000+ daily API requests with consistently low response latency.",
-      "Developed and deployed backend microservices on AWS using cloud-native design principles, supporting scalable workloads and automated deployment pipelines.",
-      "Implemented OAuth 2.0, JWT authentication, RBAC, and API rate limiting while remediating critical security findings through OWASP-aligned security testing.",
-      "Optimized PostgreSQL performance through indexing, query optimization, connection pooling, and Redis caching, improving application responsiveness and reducing database load.",
-      "Containerized backend services using Docker, deployed workloads on Kubernetes, and contributed to GitHub Actions CI/CD pipelines to improve deployment reliability.",
+      "Engineering customer-facing web applications, interactive valuation tools, and wholesale/accelerator workflows using TypeScript, React, TanStack Start, and Cloudflare Workers.",
+      "Building responsive edge-rendered UI systems, deployment pipelines, and client-requested product iterations in direct collaboration with North America stakeholders.",
     ],
   },
   {
-    company: "Sharexpress Foundation",
-    role: "Founder & Lead Engineer",
-    status: "Open Source Org",
-    period: "Jan 2026 – Present",
-    location: "Indore, India / Remote",
-    technologies: ["Distributed Systems", "FastAPI", "Docker", "Kubernetes", "Nginx", "Redis", "SMTP/IMAP", "Architecture"],
+    company: "47Billion Information Technologies",
+    role: "Software Development Intern",
+    status: "Internship",
+    period: "Dec 2025 – Jul 2026",
+    location: "Indore, India",
+    technologies: ["FastAPI", "PostgreSQL", "SQLAlchemy", "AWS", "Redis", "Docker", "Kubernetes", "GitHub Actions", "OAuth 2.0", "JWT"],
     bullets: [
-      "Founded an open-source software organization focused on developer infrastructure, distributed systems, and AI-powered platforms.",
-      "Lead system architecture, technical roadmap, engineering standards, and end-to-end development across multiple open-source products including Sharexpress Mail and Interleet.",
-      "Mentored contributors and established CI/CD pipelines, code review guidelines, and security compliance.",
+      "Built and maintained 25+ REST APIs using FastAPI, PostgreSQL, and SQLAlchemy across enterprise backend modules, supporting reliable daily service workloads.",
+      "Developed and deployed containerized backend microservices on AWS with multi-stage Docker builds, Kubernetes deployments, and GitHub Actions CI/CD workflows.",
+      "Implemented OAuth 2.0, JWT authentication, granular RBAC, and API rate limiting aligned with OWASP Top 10 security controls.",
+      "Optimized PostgreSQL query performance via composite indexing, connection pooling, and Redis caching layers.",
     ],
   },
 ];
 
 export const achievements = [
-  {
-    title: "Google Summer of Code 2026 (GSoC)",
-    badge: "Selected Contributor",
-    org: "Supabase",
-    description: "Selected as an active contributor for Supabase, engineering distributed infrastructure and developer tooling.",
-  },
   {
     title: "Buildverse Education Technology Hackathon",
     badge: "Winner 2026",
@@ -164,10 +156,16 @@ export const achievements = [
     description: "Won first prize for architecting scalable AI assessment and real-time distributed learning infrastructure.",
   },
   {
-    title: "LeetCode Knight",
-    badge: "Top 1.2% Globally",
+    title: "LeetCode Competitive Programming",
+    badge: "Knight (Top 1.2%)",
     org: "LeetCode",
-    description: "Ranked among the Top 1.2% globally with 500+ problems solved across Data Structures & Algorithms, including Graphs, Dynamic Programming, Trees, and Advanced Algorithms.",
+    description: "Solved 500+ algorithmic problems across Graphs, Dynamic Programming, Trees, and Data Structures.",
+  },
+  {
+    title: "Sharexpress Foundation",
+    badge: "Project Lead",
+    org: "Open Source",
+    description: "Built and open-sourced Interleet and Sharexpress file-sharing infrastructure with containerized deployment tooling.",
   },
   {
     title: "Cisco Certified Professional",
@@ -175,36 +173,40 @@ export const achievements = [
     org: "Cisco Networking Academy",
     description: "Certified in Introduction to Modern AI, Python Essentials 1 and 2, Introduction to Cybersecurity, and Introduction to Networks.",
   },
-  {
-    title: "Open Source Contributor",
-    badge: "Active",
-    org: "Global Ecosystem",
-    description: "Contributed code and improvements to React, Supabase, Vite, FastAPI, and Linux.",
-  },
 ];
 
 export const projects = [
   {
-    title: "Sharexpress Mail Infrastructure & Cloud Services",
-    period: "Jan 2026 – June 2026",
-    github: "https://github.com/santusht06/sharexpress",
-    githubDisplay: "github.com/santusht06/sharexpress",
-    stack: ["FastAPI", "React", "Redux Toolkit", "Cockroach DB", "SMTP", "IMAP", "POP3", "Docker", "Nginx", "Kubernetes", "Minio"],
+    title: "Interleet – AI Interview, Coding & System Design Platform",
+    period: "April 2026 – Present",
+    github: "https://github.com/sharexpress/interleet.sharexpress.in",
+    githubDisplay: "github.com/sharexpress/interleet.sharexpress.in",
+    stack: ["FastAPI", "MongoDB", "Redis", "LangChain", "React 19", "Redux Toolkit", "Docker", "WebSockets", "AWS"],
     bullets: [
-      "Engineered a self-hosted mail platform from scratch, implementing core mail services using SMTP, IMAP, and POP3 protocols with 30+ REST APIs, RBAC, Redis caching, and an event-driven backend architecture for scalable mail delivery and user management.",
-      "Designed and deployed the complete infrastructure stack, including containerized services, reverse proxy, service orchestration, background workers, secure authentication, and persistent storage.",
-      "Optimized performance through database indexing, Redis caching, asynchronous processing, and blue-green deployment strategies.",
+      "Engineered a live AI assessment platform for mock interviews, coding challenges, and system design, featuring multi-provider LLM orchestration, WebSockets, and 35+ REST APIs (live at interleet.sharexpress.in).",
+      "Built an isolated code execution engine using non-root Docker sandboxes across 10 language runtimes, AST-based analysis, and Redis-backed asynchronous queues.",
     ],
   },
   {
-    title: "Interleet – AI Interview, Coding & System Design Platform",
-    period: "April 2026 – Present",
-    github: "https://github.com/santusht06/interleet",
-    githubDisplay: "github.com/santusht06/interleet",
-    stack: ["FastAPI", "MongoDB", "Redis", "LangChain", "React 19", "Redux Toolkit", "Docker", "WebSockets", "AWS"],
+    title: "HealOps – Guardrailed Autonomous SRE Agent",
+    period: "Sept 2026 – Present",
+    github: "https://github.com/santusht06/healops",
+    githubDisplay: "github.com/santusht06/healops",
+    stack: ["Python", "FastAPI", "AWS", "Redis", "Docker"],
     bullets: [
-      "Engineered a distributed AI assessment platform for mock interviews, coding challenges, and system design, featuring multi-provider LLM orchestration, secure authentication, and 35+ REST APIs to deliver scalable, real-time technical assessments.",
-      "Built a secure code execution and evaluation engine using non-root Docker sandboxes, AST-based analysis, differential testing, mutation testing, and Redis-backed asynchronous processing to safely execute and accurately validate untrusted code.",
+      "Built an autonomous incident triage and remediation agent using AWS Strands Agents SDK and Cedar policy guardrails to constrain automated operational actions.",
+      "Implemented multi-layer verification suites and simulated fault-injection scenarios to validate safe auto-remediation behavior.",
+    ],
+  },
+  {
+    title: "Sharexpress – Ephemeral Secure File Sharing Platform",
+    period: "Jan 2026 – June 2026",
+    github: "https://github.com/sharexpress/sharexpress",
+    githubDisplay: "github.com/sharexpress/sharexpress",
+    stack: ["FastAPI", "MongoDB", "React", "Redux Toolkit", "Docker", "Nginx", "AWS"],
+    bullets: [
+      "Engineered a session-based ephemeral file-sharing platform using FastAPI, MongoDB, expiring pre-signed S3-compatible URLs, and QR code device pairing.",
+      "Containerized full-stack services with Docker Compose and Nginx reverse proxying with JWT/session access controls.",
     ],
   },
 ];
@@ -222,29 +224,28 @@ export const developmentGears = [
     tagline: "Primary languages and backend frameworks in daily production.",
     items: [
       { name: "Python & FastAPI / SQLAlchemy", detail: "Async REST APIs, microservices, OpenAPI, high-throughput endpoints" },
-      { name: "Golang & Gin", detail: "High-concurrency microservices, lightweight daemons, goroutine worker pools" },
-      { name: "Docker & Kubernetes", detail: "Containerization, pod orchestration, ingress controllers, non-root sandboxes" },
-      { name: "PostgreSQL & Redis", detail: "ACID transactions, distributed caching, connection pooling, indexing" },
-      { name: "AWS Cloud Infrastructure", detail: "EC2, S3, RDS, ECS, Lambda, SQS, CloudWatch, IAM security policies" },
+      { name: "TypeScript & React / Cloudflare Workers", detail: "Full-stack web apps, edge routing, TanStack Start, Redux Toolkit" },
+      { name: "Docker & Kubernetes", detail: "Multi-stage builds, container orchestration, non-root execution sandboxes" },
+      { name: "PostgreSQL, MongoDB & Redis", detail: "ACID transactions, indexing, caching, connection pooling, async queues" },
+      { name: "AWS Cloud Infrastructure", detail: "EC2, S3, ECS, IAM security policies, pre-signed object storage" },
     ],
   },
   {
     title: "Engineering Setup",
     tagline: "System configurations, IDEs, and developer toolchain.",
     items: [
-      { name: "Cursor IDE & VS Code", detail: "Equipped with Vim keybindings, Python & Go linters, Docker/K8s plugins" },
-      { name: "Postman & HTTPie", detail: "API contract testing, payload mocking, JWT header introspection" },
-      { name: "Git & GitHub Actions", detail: "Branch protection, automated CI/CD test runners, Docker build pipelines" },
-      { name: "Prometheus & Grafana", detail: "Metrics scraping, API latency dashboards, server health alerts" },
+      { name: "Cursor IDE & VS Code", detail: "Equipped with Python/TypeScript linters, Docker extensions, and terminal workflows" },
+      { name: "Postman & curl", detail: "API contract testing, payload validation, and JWT header inspection" },
+      { name: "Git & GitHub Actions", detail: "Automated CI/CD test runners, static checks, and deployment pipelines" },
     ],
   },
   {
     title: "Terminal & Linux Environment",
     tagline: "Shell configuration, networking utilities, and system profiling.",
     items: [
-      { name: "Linux / macOS Shell", detail: "Zsh with custom aliases, ripgrep, fzf, jq, and curl scripting" },
-      { name: "Network & Security Tools", detail: "Wireshark, netstat, nmap, OWASP ZAP for vulnerability testing" },
-      { name: "Fastfetch & Profilers", detail: "System inspection, memory flamegraphs, and cgroups monitoring" },
+      { name: "Linux / macOS Shell", detail: "Zsh with custom aliases, grep, jq, and curl scripting" },
+      { name: "Network & Security Tools", detail: "Wireshark, nmap, Burp Suite, and OWASP-aligned API testing" },
+      { name: "Container & Process Profiling", detail: "Docker cgroups inspection, log tailing, and memory troubleshooting" },
     ],
   },
 ];
@@ -264,9 +265,9 @@ export const personalItems = [
     title: "Inspirations & Hobbies",
     tagline: "Interests in competitive programming, music, and storytelling.",
     items: [
-      { title: "LeetCode & Competitive DSA", type: "Knight (Top 1.2%)", note: "Solving complex graph algorithms, dynamic programming, and memory-optimized trees." },
+      { title: "LeetCode & Competitive DSA", type: "Knight (Top 1.2%)", note: "Solving complex graph algorithms, dynamic programming, and tree problems." },
       { title: "Solo Leveling", type: "Anime / Manhwa", note: "The relentless mindset of leveling up from zero through daily disciplined effort." },
-      { title: "Distributed Systems Research", type: "Interest", note: "Reading whitepapers on Raft, Paxos, Kafka architecture, and CockroachDB distributed consensus." },
+      { title: "Distributed Systems Research", type: "Interest", note: "Reading engineering postmortems and papers on consensus, sandboxing, and caching." },
     ],
   },
 ];
@@ -275,27 +276,27 @@ export const faqData = [
   {
     question: "What engineering services and expertise do you offer?",
     answer:
-      "I specialize in backend engineering, distributed systems architecture, high-throughput REST APIs with FastAPI & Go, database design & indexing with PostgreSQL and Redis, and containerized cloud infrastructure on AWS and Kubernetes.",
+      "I specialize in backend engineering, full-stack web systems, REST APIs with FastAPI and Node.js/TypeScript, database indexing with PostgreSQL and Redis, and containerized cloud deployments on AWS and Cloudflare Workers.",
   },
   {
     question: "How do you approach system design and architecture?",
     answer:
-      "I follow clean, modular, and fault-tolerant architectural principles. Every system is engineered with clear service boundaries, atomic transactions, connection pooling, and resilient failover mechanisms.",
+      "I follow clean, modular, and fault-tolerant architectural principles—clear service boundaries, atomic database transactions, connection pooling, and secure-by-default container isolation.",
   },
   {
     question: "What core technologies and tech stack do you work with?",
     answer:
-      "My primary backend stack includes Python (FastAPI, SQLAlchemy), Golang (Gin), PostgreSQL, Redis, Docker, Kubernetes, AWS, and Cloudflare Workers. On frontend, I work with React, Vite, and Redux Toolkit.",
+      "My primary stack includes Python (FastAPI, SQLAlchemy), TypeScript/JavaScript (React, TanStack Start, Node.js), PostgreSQL, MongoDB, Redis, Docker, AWS, and Cloudflare Workers.",
   },
   {
-    question: "What open-source and distributed systems projects have you built?",
+    question: "What engineering projects have you built?",
     answer:
-      "I am the founder of Sharexpress Foundation, creator of Sharexpress Mail (self-hosted SMTP/IMAP/POP3 mail infrastructure), Interleet (distributed AI coding sandbox), and an active contributor to Supabase (GSoC 2026).",
+      "Key projects include Interleet (AI coding assessment platform with non-root Docker execution sandboxes across 10 runtimes), HealOps (guardrailed SRE auto-remediation agent using AWS Strands SDK and Cedar), and Sharexpress (session-based encrypted file-sharing platform with pre-signed S3 URLs).",
   },
   {
-    question: "Can you collaborate on existing codebases or microservices?",
+    question: "Can you collaborate with remote engineering teams across timezones?",
     answer:
-      "Yes, I regularly integrate into existing enterprise architectures, optimize database query performance, remediate OWASP vulnerabilities, and scale high-throughput API endpoints.",
+      "Yes—I work remotely across North America timezones as well as IST, integrating cleanly into existing microservices, optimizing database queries, and remediating OWASP API security vulnerabilities.",
   },
   {
     question: "How can I contact you or collaborate on engineering projects?",

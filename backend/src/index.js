@@ -107,7 +107,7 @@ export default {
       if (singleBlogMatch && isGet) {
         const slug = decodeURIComponent(singleBlogMatch[1]);
         const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/blogs?id=eq.${encodeURIComponent(slug)}&select=*`,
+          `${SUPABASE_URL}/rest/v1/blogs?id=eq.${encodeURIComponent(slug)}&is_published=eq.true&select=*`,
           { headers: supabaseHeaders }
         );
 

@@ -532,7 +532,7 @@ console.log(`✓ sitemap.xml (${sitemapEntries.length} URLs)`);
 
 const llms = `# ${profileData.name}
 
-> ${profileData.name} is a software engineer from ${profileData.location} specializing in backend and distributed systems (FastAPI, PostgreSQL, Redis, Docker, Kubernetes, AWS). Google Summer of Code 2026 contributor at Supabase and founder of Sharexpress Foundation.
+> ${profileData.name} is a software engineer from ${profileData.location} specializing in Python/FastAPI, TypeScript/React, PostgreSQL, Redis, Docker, AWS, and Cloudflare Workers.
 
 ## Key pages
 - [Home](${absoluteUrl("/")}): ${PAGES["/"].description}

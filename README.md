@@ -1,7 +1,5 @@
 # Santusht's Portfolio (`santusht.online`)
 
-![AI Maintained](https://img.shields.io/badge/readme-AI%20maintained-blue)
-
 Modern portfolio with a serverless edge backend and high-performance React frontend.
 
 ## Architecture

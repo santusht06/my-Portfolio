@@ -92,21 +92,21 @@ export const PAGES = {
   "/": {
     title: "Santusht Kotai — Software Engineer & Systems Architect",
     description:
-      "Santusht Kotai is a backend and distributed systems engineer from Indore, India. Explore FastAPI APIs, Redis engines, GSoC Supabase work, and technical articles.",
+      "Santusht Kotai is a software engineer from Indore, India, building FastAPI microservices, containerized code sandboxes, TypeScript apps, and cloud infrastructure.",
     h1: "Santusht Kotai — Software Engineer & Systems Architect",
     breadcrumb: "Home",
   },
   "/work": {
     title: "Projects & Systems Architecture — Santusht Kotai",
     description:
-      "Production backend engineering and systems projects by Santusht Kotai: 25+ FastAPI APIs, AWS microservices, Sharexpress Mail, and Supabase GSoC 2026.",
+      "Backend and full-stack engineering projects by Santusht Kotai: 47Billion microservices, Lowebuys edge commerce, Interleet Docker sandbox, and HealOps SRE agent.",
     h1: "Projects & Systems Architecture",
     breadcrumb: "Projects",
   },
   "/projects": {
     title: "Projects & Systems Architecture — Santusht Kotai",
     description:
-      "Production backend engineering and systems projects by Santusht Kotai: 25+ FastAPI APIs, AWS microservices, Sharexpress Mail, and Supabase GSoC 2026.",
+      "Backend and full-stack engineering projects by Santusht Kotai: 47Billion microservices, Lowebuys edge commerce, Interleet Docker sandbox, and HealOps SRE agent.",
     h1: "Projects & Systems Architecture",
     breadcrumb: "Projects",
   },
@@ -120,14 +120,14 @@ export const PAGES = {
   "/resume": {
     title: "Resume — Santusht Kotai | Software Engineer",
     description:
-      "Technical resume of Santusht Kotai: Backend engineering, distributed systems, FastAPI, PostgreSQL, Redis, AWS, Kubernetes, and Supabase GSoC 2026.",
+      "Technical resume of Santusht Kotai: Software Engineer experienced in FastAPI, TypeScript, React, PostgreSQL, Redis, Docker, AWS, and Cloudflare Workers.",
     h1: "Resume",
     breadcrumb: "Resume",
   },
   "/contact": {
     title: "Contact & Collaboration — Santusht Kotai",
     description:
-      "Get in touch with Santusht Kotai for backend engineering roles, distributed systems consulting, API development, or open-source collaboration.",
+      "Get in touch with Santusht Kotai for software engineering roles, backend systems consulting, API development, or remote startup engineering.",
     h1: "Get in Touch",
     breadcrumb: "Contact",
   },
@@ -188,12 +188,14 @@ const SAME_AS = [
 
 const KNOWS_ABOUT = [
   "Backend Engineering",
+  "Full-Stack Engineering",
   "Distributed Systems",
-  "System Design",
   "Microservices",
   "FastAPI",
   "Python",
-  "Go",
+  "TypeScript",
+  "React",
+  "Cloudflare Workers",
   "PostgreSQL",
   "Redis",
   "Docker",
@@ -201,7 +203,6 @@ const KNOWS_ABOUT = [
   "AWS",
   "OAuth 2.0",
   "API Security",
-  "High-Concurrency Architectures",
 ];
 
 export const buildPerson = () => ({
@@ -212,13 +213,12 @@ export const buildPerson = () => ({
   url: `${SITE_URL}/`,
   image: AVATAR_IMAGE,
   email: `mailto:${profileData.email}`,
-  jobTitle: "Software Engineer & Systems Architect",
+  jobTitle: "Software Engineer",
   description:
-    "Backend and distributed systems engineer from Indore, India, specializing in FastAPI, PostgreSQL, Redis, Docker and Kubernetes. Google Summer of Code 2026 contributor at Supabase and founder of Sharexpress Foundation.",
+    "Software engineer from Indore, India, specializing in Python/FastAPI, TypeScript/React, PostgreSQL, Redis, Docker, AWS, and Cloudflare Workers.",
   worksFor: {
     "@type": "Organization",
-    name: "Sharexpress Foundation",
-    founder: { "@id": PERSON_ID },
+    name: "Lowebuys",
   },
   alumniOf: {
     "@type": "CollegeOrUniversity",
@@ -226,7 +226,6 @@ export const buildPerson = () => ({
   },
   knowsAbout: KNOWS_ABOUT,
   award: [
-    "Google Summer of Code 2026 — Supabase",
     "Buildverse Education Technology Hackathon — Winner 2026",
     "LeetCode Knight (Top 1.2% Globally)",
   ],
@@ -322,7 +321,7 @@ export const buildSiteNavigation = () => ({
       position: 3,
       name: "Resume",
       description:
-        "Technical resume of Santusht Kotai: Backend engineering, distributed systems, and GSoC 2026.",
+        "Technical resume of Santusht Kotai: Software Engineer experienced in FastAPI, TypeScript, Docker, and AWS.",
       url: absoluteUrl("/resume"),
     },
     {
@@ -330,7 +329,7 @@ export const buildSiteNavigation = () => ({
       position: 4,
       name: "Contact",
       description:
-        "Get in touch for backend engineering roles, system design consulting, and collaboration.",
+        "Get in touch for software engineering roles, backend consulting, and collaboration.",
       url: absoluteUrl("/contact"),
     },
     {
@@ -352,10 +351,10 @@ export const buildSiteNavigation = () => ({
     {
       "@type": "SiteNavigationElement",
       position: 7,
-      name: "Self-Hosted Mail Infrastructure",
+      name: "Non-Root Docker Sandboxes",
       description:
-        "Architecting a compliant self-hosted mail server supporting SMTP, IMAP4, and POP3 from scratch.",
-      url: absoluteUrl("/blog/self-hosted-mail-infrastructure"),
+        "Defense-in-depth isolation for untrusted code execution with AST checks, cgroups, and non-root containers.",
+      url: absoluteUrl("/blog/docker-sandbox-code-execution"),
     },
   ],
 });
@@ -480,20 +479,29 @@ export const buildGraph = (path, { post } = {}) => {
           {
             "@type": "SoftwareApplication",
             position: 1,
-            name: "Sharexpress Mail Infrastructure & Cloud Services",
-            applicationCategory: "DeveloperApplication",
-            operatingSystem: "Linux, Cloud",
-            offers: { "@type": "Offer", price: "0" },
-            url: "https://github.com/santusht06/sharexpress",
-          },
-          {
-            "@type": "SoftwareApplication",
-            position: 2,
             name: "Interleet – AI Interview & Systems Sandbox",
             applicationCategory: "DeveloperApplication",
             operatingSystem: "Linux, Cloud",
             offers: { "@type": "Offer", price: "0" },
-            url: "https://github.com/santusht06/interleet",
+            url: "https://github.com/sharexpress/interleet.sharexpress.in",
+          },
+          {
+            "@type": "SoftwareApplication",
+            position: 2,
+            name: "HealOps – Guardrailed Autonomous SRE Agent",
+            applicationCategory: "DeveloperApplication",
+            operatingSystem: "Linux, Cloud",
+            offers: { "@type": "Offer", price: "0" },
+            url: "https://github.com/santusht06/healops",
+          },
+          {
+            "@type": "SoftwareApplication",
+            position: 3,
+            name: "Sharexpress – Ephemeral Secure File Sharing Platform",
+            applicationCategory: "DeveloperApplication",
+            operatingSystem: "Linux, Cloud",
+            offers: { "@type": "Offer", price: "0" },
+            url: "https://github.com/sharexpress/sharexpress",
           },
         ],
       },
