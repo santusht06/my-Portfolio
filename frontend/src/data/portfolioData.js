@@ -136,7 +136,7 @@ export const experiences = [
     company: "47Billion Information Technologies",
     role: "Software Development Intern",
     status: "Internship",
-    period: "Dec 2025 – Jul 2026",
+    period: "Dec 2025 – April 2026",
     location: "Indore, India",
     technologies: ["FastAPI", "PostgreSQL", "SQLAlchemy", "AWS", "Redis", "Docker", "Kubernetes", "GitHub Actions", "OAuth 2.0", "JWT"],
     bullets: [
