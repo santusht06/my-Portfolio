@@ -10,7 +10,7 @@ const ResumeView = () => {
   const [imageError, setImageError] = useState(false);
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 py-8">
       <SEOHead canonical="/resume" />
 
       {/* Header */}
@@ -96,8 +96,8 @@ const ResumeView = () => {
                   <img
                     src={imageError ? "/resume-preview.png" : resumePreviewImg}
                     alt="Santusht Kotai Official Software Engineer Resume"
-                    width={800}
-                    height={1131}
+                    width={1224}
+                    height={1584}
                     loading="eager"
                     fetchPriority="high"
                     onError={() => setImageError(true)}
@@ -113,9 +113,9 @@ const ResumeView = () => {
               </div>
             ) : (
               /* Interactive PDF Viewer Embed */
-              <div className="w-full h-[750px] sm:h-[900px] rounded-lg overflow-hidden bg-white border border-[#909092]/25">
+              <div className="w-full h-[750px] sm:h-[960px] rounded-lg overflow-hidden bg-white border border-[#909092]/25">
                 <iframe
-                  src="/Santusht_Kotai_Resume.pdf#toolbar=0"
+                  src="/Santusht_Kotai_Resume.pdf#toolbar=0&navpanes=0&view=FitH"
                   title="Santusht Kotai Official Software Engineer Resume PDF"
                   className="w-full h-full border-0 rounded-lg"
                 />
