@@ -5,6 +5,18 @@
   "outputDirectory": "frontend/dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/work",
+      "destination": "/resume",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/resume",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
