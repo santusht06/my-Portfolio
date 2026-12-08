@@ -80,7 +80,7 @@ const BlogListItem = ({
       >
         <div className="max-w-2xl">
           <div className="flex items-center gap-2.5 mb-2 flex-wrap">
-            <span className="text-[11px] font-mono text-[#8c8c8c]">
+            <span className="text-[11px] font-mono text-[var(--color-grey)]">
               {blog.date} · {blog.readTime}
             </span>
           </div>
@@ -109,7 +109,7 @@ const BlogListItem = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 text-xs font-mono text-[#8c8c8c] group-hover:text-[#ff98a2] transition-colors duration-150 shrink-0 self-start sm:self-center">
+        <div className="flex items-center gap-1.5 text-xs font-mono text-[var(--color-grey)] group-hover:text-[#ff98a2] transition-colors duration-150 shrink-0 self-start sm:self-center">
           <span>READ REPORT</span>
           <FiArrowRight className="group-hover:translate-x-1 transition-transform duration-150 motion-reduce:transform-none" />
         </div>
@@ -216,7 +216,7 @@ export default function BlogView() {
       <section className="dr-layout-block mb-16">
         <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="relative w-full md:w-80">
-            <FiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8c8c8c] text-sm pointer-events-none" />
+            <FiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--color-grey)] text-sm pointer-events-none" />
             <input
               id="blog-search"
               name="blog-search"
@@ -253,7 +253,7 @@ export default function BlogView() {
                   <span>{cat.label}</span>
                   <span
                     className={`text-[10px] px-1.5 py-0.5 rounded-full ${
-                      isSelected ? "bg-black/15 text-black" : "bg-white/10 text-[#8c8c8c]"
+                      isSelected ? "bg-black/15 text-black" : "bg-white/10 text-[var(--color-grey)]"
                     }`}
                   >
                     {count}
@@ -268,7 +268,7 @@ export default function BlogView() {
               {isLoading ? (
                 <BlogListSkeleton count={4} />
               ) : filteredBlogs.length === 0 ? (
-                <div className="py-12 text-center text-[#8c8c8c] font-mono text-sm">
+                <div className="py-12 text-center text-[var(--color-grey)] font-mono text-sm">
                   {selectedCategory !== "ALL" || searchQuery
                     ? "No articles match the current filter."
                     : "Articles are loading..."}

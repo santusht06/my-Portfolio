@@ -21,7 +21,6 @@ import { fileURLToPath } from "url";
 import {
   profileData,
   experiences,
-  projects,
   achievements,
   skillsData,
   education,
@@ -125,7 +124,6 @@ const internal = (p, text) => a(toCanonicalPath(p), text);
 
 const navHtml = () => `<nav aria-label="Primary">${[
   ["/", "Home"],
-  ["/work", "Projects"],
   ["/blog", "Blog"],
   ["/resume", "Resume"],
   ["/contact", "Contact"],
@@ -137,8 +135,7 @@ const footerHtml = () => `<footer>
   <nav aria-label="Footer Navigation">
     ${[
       ["/", "Home"],
-      ["/work", "Projects"],
-      ["/blog", "Blog"],
+          ["/blog", "Blog"],
       ["/resume", "Resume"],
       ["/contact", "Contact"],
       ["/#faq", "The FAQ"],
@@ -165,20 +162,6 @@ const experienceHtml = (limit) =>
   <ul>${(limit ? e.bullets.slice(0, limit) : e.bullets)
     .map((b) => `<li>${esc(b)}</li>`)
     .join("")}</ul>
-</article>`
-    )
-    .join("\n");
-
-const projectsHtml = (limit) =>
-  projects
-    .map(
-      (p) => `<article>
-  <h3>${esc(p.title)}</h3>
-  <p>${esc(p.period)} &middot; ${a(p.github, p.githubDisplay)}</p>
-  <ul>${(limit ? p.bullets.slice(0, limit) : p.bullets)
-    .map((b) => `<li>${esc(b)}</li>`)
-    .join("")}</ul>
-  <p>Stack: ${esc(p.stack.join(", "))}</p>
 </article>`
     )
     .join("\n");
@@ -228,44 +211,12 @@ const buildShell = {
 <p>${esc(profileData.title)} &middot; ${esc(profileData.location)}</p>
 <h2>Experience</h2>
 ${experienceHtml(2)}
-<h2>Featured Systems Projects</h2>
-${projectsHtml(2)}
 <h2>Leadership &amp; Achievements</h2>
 ${achievementsHtml()}
 <h2>Latest Engineering Notes</h2>
 ${articleListHtml(blogs.slice(0, 4))}
 ${faqHtml()}
-<p>${internal("/blog", "Read all engineering articles")} &middot; ${internal("/work", "See all work and projects")}</p>`),
-
-  "/work": () =>
-    shell(`<h1>${esc(PAGES["/work"].h1)}</h1>
-<p>Production systems, distributed architectures, open-source work, and key milestones.</p>
-<h2>Work Experience</h2>
-${experienceHtml()}
-<h2>Systems Projects</h2>
-${projectsHtml()}
-<h2>Achievements</h2>
-${achievementsHtml()}
-<h2>Technical Skills</h2>
-${skillsHtml()}
-<h2>Education</h2>
-${educationHtml()}
-<p>Deep dives on this work: ${internal("/blog", "engineering blog")}.</p>`),
-
-  "/projects": () =>
-    shell(`<h1>${esc(PAGES["/projects"].h1)}</h1>
-<p>Production systems, distributed architectures, open-source work, and key milestones.</p>
-<h2>Systems Projects</h2>
-${projectsHtml()}
-<h2>Work Experience</h2>
-${experienceHtml()}
-<h2>Achievements</h2>
-${achievementsHtml()}
-<h2>Technical Skills</h2>
-${skillsHtml()}
-<h2>Education</h2>
-${educationHtml()}
-<p>Deep dives on this work: ${internal("/blog", "engineering blog")}.</p>`),
+<p>${internal("/blog", "Read all engineering articles")}</p>`),
 
   "/blog": () =>
     shell(`<h1>${esc(PAGES["/blog"].h1)}</h1>
@@ -346,7 +297,7 @@ ${
 
 const buildNotFoundShell = () =>
   shell(`<h1>Page not found</h1>
-<p>The page you are looking for does not exist. Try the ${internal("/", "homepage")}, the ${internal("/blog", "engineering blog")} or ${internal("/work", "work and projects")}.</p>`);
+<p>The page you are looking for does not exist. Try the ${internal("/", "homepage")}, the ${internal("/blog", "engineering blog")} or the ${internal("/resume", "resume")}.</p>`);
 
 /* -------------------------------------------------------------------------- */
 /* Page assembly                                                              */
@@ -443,7 +394,7 @@ for (const key of Object.keys(PAGES)) {
       canonicalPath: key,
       title: meta.title,
       description: meta.description,
-      shellHtml: buildShell[key] ? buildShell[key]() : buildShell["/work"](),
+      shellHtml: buildShell[key] ? buildShell[key]() : buildShell["/"](),
       graph: buildGraph(key),
       extraHead,
     })
@@ -496,8 +447,6 @@ const dataFile = "frontend/src/data/portfolioData.js";
 
 const sitemapEntries = [
   { path: "/", changefreq: "weekly", priority: "1.0", lastmod: gitDate(dataFile, "frontend/src/pages/HomeView.jsx") },
-  { path: "/work", changefreq: "monthly", priority: "0.9", lastmod: gitDate(dataFile, "frontend/src/pages/WorkView.jsx") },
-  { path: "/projects", changefreq: "monthly", priority: "0.8", lastmod: gitDate(dataFile, "frontend/src/pages/WorkView.jsx") },
   { path: "/blog", changefreq: "weekly", priority: "0.9", lastmod: maxDate(latestPostDate, gitDate("frontend/src/pages/BlogView.jsx")) },
   { path: "/resume", changefreq: "monthly", priority: "0.9", lastmod: gitDate("frontend/public/Santusht_Kotai_Resume.pdf", "frontend/src/pages/ResumeView.jsx") },
   { path: "/contact", changefreq: "monthly", priority: "0.8", lastmod: gitDate("frontend/src/pages/ContactView.jsx") },
@@ -536,7 +485,6 @@ const llms = `# ${profileData.name}
 
 ## Key pages
 - [Home](${absoluteUrl("/")}): ${PAGES["/"].description}
-- [Projects & Systems Architecture](${absoluteUrl("/work")}): ${PAGES["/work"].description}
 - [Engineering blog](${absoluteUrl("/blog")}): ${PAGES["/blog"].description}
 - [Resume](${absoluteUrl("/resume")}): ${PAGES["/resume"].description}
 - [Contact](${absoluteUrl("/contact")}): ${PAGES["/contact"].description}

@@ -2,127 +2,129 @@ import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { FiArrowUpRight } from "react-icons/fi";
+import Tempus from "tempus";
+import {
+  SiPython, SiTypescript, SiJavascript, SiCplusplus, SiFastapi, SiNodedotjs, SiSqlalchemy, SiSwagger,
+  SiPostgresql, SiMongodb, SiMysql, SiRedis, SiAmazonwebservices, SiAmazons3, SiAmazonec2, SiCloudflare,
+  SiDocker, SiKubernetes, SiGithubactions, SiGit, SiLinux, SiNginx, SiReact, SiLangchain,
+} from "react-icons/si";
 import SplitHeadline from "@/components/SplitHeadline";
 import ActionPill from "@/components/ActionPill";
+import { useSceneStore } from "@/store/sceneStore";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SHOWCASE_ITEMS = [
-  {
-    title: "Interleet · AI Interview & Code Sandbox",
-    credit: "FastAPI · Docker · Redis · AWS",
-    image: "/projects/interleet-sandbox.jpg",
-    to: "/work",
-    featured: true,
-  },
-  {
-    title: "HealOps · Guardrailed Autonomous SRE",
-    credit: "AWS Strands SDK · Cedar · Python",
-    image: "/projects/healops-sre.jpg",
-    to: "/work",
-    featured: true,
-  },
-  {
-    title: "Sharexpress · Ephemeral File Mesh",
-    credit: "FastAPI · S3 Pre-Signed · Nginx",
-    image: "/projects/sharexpress-mesh.jpg",
-    to: "/work",
-    featured: false,
-  },
-  {
-    title: "ADR-001: Why Kafka Was the Wrong Choice",
-    credit: "Distributed Systems · Redis Streams",
-    image: "/blog-covers/why-i-didnt-use-kafka.svg",
-    to: "/blog/why-i-didnt-use-kafka",
-    featured: false,
-  },
-  {
-    title: "Incident #002: 4GB Node Memory Outage",
-    credit: "Post-Mortem · Infrastructure",
-    image: "/blog-covers/contest-server-memory-outage.svg",
-    to: "/blog/contest-server-memory-outage",
-    featured: false,
-  },
-  {
-    title: "Non-Root Docker Code Sandboxes",
-    credit: "AST Checks · Cgroups Isolation",
-    image: "/blog-covers/docker-sandbox-code-execution.svg",
-    to: "/blog/docker-sandbox-code-execution",
-    featured: true,
-  },
-  {
-    title: "Building ChaosQueue From Scratch",
-    credit: "Async Task Engine · Lua Claims",
-    image: "/blog-covers/building-chaosqueue-redis.svg",
-    to: "/blog/building-chaosqueue-redis",
-    featured: false,
-  },
-  {
-    title: "Debugging SSE Event Ordering",
-    credit: "Real-Time Streaming · Backend",
-    image: "/blog-covers/sse-events-fighting-each-other.svg",
-    to: "/blog/sse-events-fighting-each-other",
-    featured: false,
-  },
+// Only tech that is on the résumé (portfolioData.skillsData).
+const STACK_ROWS = [
+  [
+    ["Python", SiPython], ["FastAPI", SiFastapi], ["TypeScript", SiTypescript], ["Node.js", SiNodedotjs],
+    ["JavaScript", SiJavascript], ["SQLAlchemy", SiSqlalchemy], ["C++", SiCplusplus], ["OpenAPI", SiSwagger],
+  ],
+  [
+    ["PostgreSQL", SiPostgresql], ["Redis", SiRedis], ["AWS", SiAmazonwebservices], ["MongoDB", SiMongodb],
+    ["Amazon S3", SiAmazons3], ["MySQL", SiMysql], ["Amazon EC2", SiAmazonec2], ["Cloudflare", SiCloudflare],
+  ],
+  [
+    ["Docker", SiDocker], ["Kubernetes", SiKubernetes], ["GitHub Actions", SiGithubactions], ["Linux", SiLinux],
+    ["Nginx", SiNginx], ["Git", SiGit], ["React", SiReact], ["LangChain", SiLangchain],
+  ],
 ];
 
-function ShowcaseCard({ item }) {
-  const isSvg = item.image?.endsWith(".svg");
+const BASE_SPEED = 40; // px / s at rest
+const VELOCITY_BOOST = 0.9; // extra px per frame per unit of Lenis velocity
+
+function StackTile({ name, icon }) {
   return (
-    <Link
-      to={item.to}
-      className="group/card block w-full md:w-[460px] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-contrast)] rounded-[10px]"
-    >
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[8px] border border-white/15 bg-[#08080a]">
-        <img
-          src={item.image}
-          alt={item.title}
-          loading="lazy"
-          decoding="async"
-          className={`h-full w-full transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover/card:scale-[1.04] motion-reduce:transform-none ${
-            isSvg ? "object-contain p-3 bg-[#09090b]" : "object-cover"
-          }`}
-        />
-
-        {/* Coral-pink tint wash on hover */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[var(--color-contrast)] opacity-0 transition-opacity duration-500 ease-[var(--ease-out-expo)] group-hover/card:opacity-25"
-        />
-
-        {item.featured && (
-          <span className="absolute bottom-4 left-4 z-10 rounded-[4px] bg-[var(--color-contrast)] px-2 py-1 dr-p-xs text-black leading-none">
-            FEATURED
-          </span>
-        )}
-
-        <span
-          aria-hidden="true"
-          className="absolute bottom-4 right-4 z-10 size-9 rounded-full bg-[var(--color-contrast)] text-black flex items-center justify-center opacity-0 scale-50 transition-[opacity,transform] duration-400 ease-[var(--ease-out-expo)] group-hover/card:opacity-100 group-hover/card:scale-100 motion-reduce:transition-none"
-        >
-          <FiArrowUpRight className="text-base" />
-        </span>
-      </div>
-
-      <div className="pt-4">
-        <h3 className="dr-p text-[var(--color-secondary)] group-hover/card:text-[var(--color-contrast)] transition-colors duration-200 truncate">
-          {item.title}
-        </h3>
-        <p className="dr-p-r text-[var(--color-muted)] mt-1 truncate">{item.credit}</p>
-      </div>
-    </Link>
+    <li className="dr-stack-tile">
+      {React.createElement(icon, { "aria-hidden": true, className: "dr-stack-tile__icon" })}
+      <span className="dr-stack-tile__label">{name}</span>
+    </li>
   );
 }
 
 /**
- * Section 3: Parallax Intro + Sticky Horizontal Scroll-Pinned Showcase Carousel.
- * Collapses cleanly to a single-column vertical grid below 800px and under reduced motion.
+ * Three rows of monochrome tech icons drifting in alternate directions.
+ * Like lenis.dev's marquees, scrolling speeds the rows up and scrolling back
+ * reverses them, so the strip feels tied to the page rather than on a loop.
  */
+function StackMarquee() {
+  const rowRefs = useRef([]);
+  const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    const rows = rowRefs.current.filter(Boolean);
+    const state = rows.map(() => ({ x: 0, width: 1 }));
+    const measure = () =>
+      rows.forEach((row, i) => {
+        // Each row renders its set twice: one set's width is the loop length.
+        state[i].width = row.scrollWidth / 2 || 1;
+      });
+    measure();
+    document.fonts?.ready.then(measure);
+    const ro = new ResizeObserver(measure);
+    rows.forEach((r) => ro.observe(r));
+
+    // Only animate while the strip is on screen.
+    let visible = false;
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+    });
+    if (rows[0]?.closest(".dr-stack")) io.observe(rows[0].closest(".dr-stack"));
+
+    const dpr = window.devicePixelRatio || 1;
+    let last = performance.now();
+    const tick = () => {
+      const now = performance.now();
+      if (!visible) {
+        last = now;
+        return;
+      }
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const v = useSceneStore.getState().lenis?.velocity ?? 0;
+      const sign = v < 0 ? -1 : 1;
+      const step = BASE_SPEED * dt * sign + v * VELOCITY_BOOST;
+      rows.forEach((row, i) => {
+        const dir = i % 2 === 0 ? -1 : 1; // row 1 ←, row 2 →, row 3 ←
+        const s = state[i];
+        s.x = (((s.x + dir * step) % s.width) - s.width) % s.width; // keep in (-w, 0]
+        row.style.transform = `translate3d(${Math.round(s.x * dpr) / dpr}px, 0, 0)`;
+      });
+    };
+    const remove = Tempus.add(tick, { order: 2, label: "stack-marquee" });
+    return () => {
+      remove?.();
+      ro.disconnect();
+      io.disconnect();
+    };
+  }, [reducedMotion]);
+
+  return (
+    <div className="dr-stack" aria-label="Tech stack">
+      {STACK_ROWS.map((row, i) =>
+        reducedMotion ? (
+          <ul key={i} className="dr-stack__row dr-stack__row--static">
+            {row.map(([name, Icon]) => (
+              <StackTile key={name} name={name} icon={Icon} />
+            ))}
+          </ul>
+        ) : (
+          <div key={i} className="dr-stack__viewport">
+            <ul ref={(el) => (rowRefs.current[i] = el)} className="dr-stack__row">
+              {[...row, ...row].map(([name, Icon], j) => (
+                <StackTile key={`${name}-${j}`} name={name} icon={Icon} />
+              ))}
+            </ul>
+          </div>
+        )
+      )}
+    </div>
+  );
+}
+
 export default function SystemsShowcaseSection({ sectionRef }) {
-  const wrapRef = useRef(null);
-  const trackRef = useRef(null);
   const introLeftRef = useRef(null);
   const introRightRef = useRef(null);
   const reducedMotion = useReducedMotion();
@@ -132,18 +134,6 @@ export default function SystemsShowcaseSection({ sectionRef }) {
 
     const mm = gsap.matchMedia();
     mm.add("(min-width: 800px)", () => {
-      const wrap = wrapRef.current;
-      const track = trackRef.current;
-      if (!wrap || !track) return;
-
-      const getDistance = () => Math.max(0, track.scrollWidth - window.innerWidth + 80);
-
-      const syncHeight = () => {
-        const dist = getDistance();
-        wrap.style.height = `${window.innerHeight + dist}px`;
-      };
-      syncHeight();
-
       const ctx = gsap.context(() => {
         if (introLeftRef.current) {
           gsap.fromTo(
@@ -179,31 +169,9 @@ export default function SystemsShowcaseSection({ sectionRef }) {
           );
         }
 
-        gsap.to(track, {
-          x: () => -getDistance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: wrap,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 0.6,
-            invalidateOnRefresh: true,
-            onRefresh: syncHeight,
-          },
-        });
-      }, wrap);
-
-      const ro = new ResizeObserver(() => {
-        syncHeight();
-        ScrollTrigger.refresh();
       });
-      ro.observe(track);
 
-      return () => {
-        ro.disconnect();
-        ctx.revert();
-        wrap.style.height = "";
-      };
+      return () => ctx.revert();
     });
 
     return () => mm.revert();
@@ -220,78 +188,30 @@ export default function SystemsShowcaseSection({ sectionRef }) {
       <div className="dr-layout-grid items-start gap-y-8 mb-16 md:mb-28">
         <div ref={introLeftRef} className="col-span-full md:col-start-2 md:col-span-5">
           <SplitHeadline as="h2" id="showcase-heading" className="dr-h2 text-[var(--color-secondary)]">
-            SYSTEMS IN
+            THE STACK
             <br />
-            PRODUCTION
+            I SHIP WITH
           </SplitHeadline>
         </div>
 
         <div ref={introRightRef} className="col-span-full md:col-start-7 md:col-span-5 md:mt-24">
           <p className="dr-p text-[var(--color-secondary)] max-w-[46ch]">
-            From multi-runtime Docker sandboxes and autonomous SRE guardrails to{" "}
-            <Link
-              to="/blog"
-              className="dr-link dr-link--always text-[var(--color-contrast)]"
-            >
-              production post-mortems
+            The tools I reach for when it actually has to work in prod. Python and TypeScript up
+            top, Postgres and Redis underneath, Docker, Kubernetes and AWS holding it all together.
+            Want the deep dives? The{" "}
+            <Link to="/blog" className="dr-link dr-link--always text-[var(--color-contrast)]">
+              blog
             </Link>{" "}
-            and Redis task engines. Explore real architectural case studies built to stay fast under load.
+            has all the lore.
           </p>
         </div>
       </div>
 
-      {/* Desktop Horizontal Sticky Track */}
-      <div ref={wrapRef} className={reducedMotion ? "hidden" : "dr-desktop-only relative w-full"}>
-        <div className="sticky top-0 h-[100svh] w-full flex items-center overflow-hidden pt-[var(--header-height)]">
-          <div
-            ref={trackRef}
-            className="flex items-center gap-8 pl-[50vw] pr-24 will-change-transform"
-          >
-            {SHOWCASE_ITEMS.map((item) => (
-              <ShowcaseCard key={item.title} item={item} />
-            ))}
+      <StackMarquee />
 
-            {/* Final CTA Slide */}
-            <div className="w-[420px] shrink-0 flex flex-col items-center justify-center text-center gap-6 px-6">
-              <p className="dr-p text-[var(--color-secondary)] opacity-70">
-                Want to inspect every system?
-              </p>
-              <ActionPill
-                to="/work"
-                label="EXPLORE ALL WORK"
-                hoverLabel="OPEN PROJECTS"
-                icon={<FiArrowUpRight />}
-              />
-              <Link
-                to="/blog"
-                className="dr-link dr-p-r text-[var(--color-muted)] hover:text-[var(--color-contrast)] transition-colors"
-              >
-                Or dive into engineering field notes
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile & Reduced-Motion Vertical Grid Fallback */}
-      <div
-        className={
-          reducedMotion
-            ? "dr-layout-block grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-            : "dr-mobile-only dr-layout-block flex flex-col gap-10"
-        }
-      >
-        {SHOWCASE_ITEMS.map((item) => (
-          <ShowcaseCard key={item.title} item={item} />
-        ))}
-
-        <div className="col-span-full flex flex-col items-start gap-4 pt-4">
-          <ActionPill
-            to="/work"
-            label="EXPLORE ALL WORK"
-            hoverLabel="OPEN PROJECTS"
-            icon={<FiArrowUpRight />}
-          />
+      <div className="dr-layout-grid mt-12 md:mt-16">
+        <div className="col-span-full md:col-start-7 md:col-span-3 flex">
+          <ActionPill to="/blog" label="READ THE BLOG" className="w-full" />
         </div>
       </div>
     </section>

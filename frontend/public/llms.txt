@@ -4,7 +4,6 @@
 
 ## Key pages
 - [Home](https://santusht.online/): Santusht Kotai is a software engineer from Indore, India building FastAPI, Redis and Kubernetes systems. Google Summer of Code 2026 contributor at Supabase.
-- [Work & projects](https://santusht.online/work/): Production backend engineering by Santusht Kotai: 25+ FastAPI APIs, AWS microservices, a self-hosted mail platform, and open-source work with Supabase.
 - [Engineering blog](https://santusht.online/blog/): Post-mortems, architecture decision records and deep dives on Redis, FastAPI, SSE, Docker sandboxes and distributed systems from real production work.
 - [Resume](https://santusht.online/resume/): View or download the resume of Santusht Kotai: FastAPI, PostgreSQL, Redis, AWS, Kubernetes, distributed systems, and Supabase GSoC 2026.
 - [Contact](https://santusht.online/contact/): Contact Santusht Kotai for backend engineering roles, distributed systems consulting, API development or open-source collaboration.

@@ -114,19 +114,13 @@ export default function ContactView() {
             </p>
 
             <div className="pt-4 space-y-3">
-              <p className="dr-p-xs text-[#8c8c8c]">DIRECT EMAIL</p>
-              <button
-                type="button"
+              <p className="dr-p-xs text-[var(--color-grey)]">DIRECT EMAIL</p>
+              <ActionPill
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-white/15 bg-white/[0.04] hover:border-[#ff98a2] text-xs font-mono text-[#efefef] transition-colors cursor-pointer"
-              >
-                <span>{profileData.email}</span>
-                {copiedEmail ? (
-                  <FiCheck className="text-[#ff98a2]" />
-                ) : (
-                  <FiCopy className="text-[#8c8c8c]" />
-                )}
-              </button>
+                label={copiedEmail ? "COPIED TO CLIPBOARD" : profileData.email}
+                icon={copiedEmail ? <FiCheck /> : <FiCopy />}
+                ariaLabel={`Copy email address ${profileData.email}`}
+              />
             </div>
           </div>
 
@@ -135,7 +129,7 @@ export default function ContactView() {
             <div className="rounded-[14px] border border-white/15 bg-[#060606]/90 backdrop-blur-md p-6 sm:p-8">
               <div className="pb-6 mb-6 border-b border-white/10">
                 <h2 className="dr-h4 text-[#efefef]">SEND A MESSAGE</h2>
-                <p className="text-xs sm:text-sm text-[#8c8c8c] mt-2">
+                <p className="text-xs sm:text-sm text-[var(--color-grey)] mt-2">
                   Fill out the fields below. Typical response time is under 24 hours.
                 </p>
               </div>
@@ -194,7 +188,7 @@ export default function ContactView() {
                       <Field data-invalid={fieldState.invalid}>
                         <FieldLabel htmlFor="contact-form-phone" className="text-[#efefef]">
                           <span>Phone Number</span>
-                          <span className="text-[11px] font-mono text-[#8c8c8c] font-normal">
+                          <span className="text-[11px] font-mono text-[var(--color-grey)] font-normal">
                             (Optional)
                           </span>
                         </FieldLabel>
@@ -231,12 +225,12 @@ export default function ContactView() {
                             aria-invalid={fieldState.invalid}
                           />
                           <InputGroupAddon align="block-end" className="border-white/10">
-                            <InputGroupText className="tabular-nums text-[#8c8c8c]">
+                            <InputGroupText className="tabular-nums text-[var(--color-grey)]">
                               {field.value.length}/500 characters
                             </InputGroupText>
                           </InputGroupAddon>
                         </InputGroup>
-                        <FieldDescription className="text-[#8c8c8c]">
+                        <FieldDescription className="text-[var(--color-grey)]">
                           Messages go directly to my inbox and Supabase backup log.
                         </FieldDescription>
                         {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -250,7 +244,7 @@ export default function ContactView() {
                     type="button"
                     disabled={isSubmitting}
                     onClick={() => form.reset()}
-                    className="dr-cta text-xs text-[#8c8c8c] hover:text-[#efefef] cursor-pointer transition-colors"
+                    className="dr-cta text-xs text-[var(--color-grey)] hover:text-[#efefef] cursor-pointer transition-colors"
                   >
                     RESET FORM
                   </button>

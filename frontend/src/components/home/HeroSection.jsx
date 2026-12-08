@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { FiArrowUpRight, FiFileText } from "react-icons/fi";
+import { FiFileText } from "react-icons/fi";
 import ActionPill from "@/components/ActionPill";
 import { useSceneStore } from "@/store/sceneStore";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -51,27 +51,30 @@ export default function HeroSection() {
     >
       {/* Top Display Wordmark + Panchang Subhead */}
       <div className="dr-layout-block pt-2 md:pt-4">
+        {/* Staggered blackletter wordmark: odd letters ride high, even letters drop,
+            echoing lenis.dev's interlocking L-E-N-I-S logotype. */}
         <div
           aria-hidden="true"
-          className="w-full flex items-baseline justify-between overflow-hidden select-none"
+          className="dr-wordmark w-full flex justify-between select-none font-blackletter uppercase text-[var(--color-contrast)]"
         >
           {HERO_CHARS.map((ch, idx) => (
-            <span
-              key={idx}
-              className="inline-block font-display uppercase text-[var(--color-contrast)] leading-[0.82] tracking-[-0.02em] text-[clamp(48px,18vw,270px)] transition-transform duration-[1100ms] ease-[var(--ease-out-expo)] motion-reduce:transition-none"
-              style={{
-                transitionDelay: `${idx * 45}ms`,
-                transform: lettersVisible ? "translateY(0%)" : "translateY(110%)",
-              }}
-            >
-              {ch}
+            <span key={idx} className="dr-wordmark__slot" data-low={idx % 2 === 1 || undefined}>
+              <span
+                className="dr-wordmark__char"
+                style={{
+                  transitionDelay: `${idx * 75}ms`,
+                  transform: lettersVisible ? "translateY(0%)" : "translateY(105%)",
+                }}
+              >
+                {ch}
+              </span>
             </span>
           ))}
         </div>
 
         <div className="dr-layout-grid !px-0 mt-3 md:mt-5">
           <p className="col-start-2 col-span-5 md:col-start-6 md:col-span-7 dr-h3 text-right text-[var(--color-secondary)]">
-            SYSTEMS ENGINEER
+            BACKENDS THAT SLAP
           </p>
         </div>
       </div>
@@ -98,7 +101,7 @@ export default function HeroSection() {
         <div className="col-span-full md:col-start-3 md:col-span-4">
           <h1 className="dr-p-s text-[var(--color-secondary)] leading-[1.35]">
             <span className="sr-only">Santusht Kotai - </span>
-            BACKEND &amp; DISTRIBUTED SYSTEMS
+            BACKEND &amp; DISTRIBUTED SYSTEMS, BUILT DIFFERENT
             <br />
             <span className="text-[var(--color-muted)]">INDORE, INDIA · </span>
             <a
@@ -113,25 +116,13 @@ export default function HeroSection() {
         </div>
 
         {/* Col 7-9: Resume CTA */}
-        <div className="col-span-3 md:col-start-7 md:col-span-3 flex md:justify-end">
-          <ActionPill
-            to="/resume"
-            label="RESUME"
-            hoverLabel="VIEW CV"
-            icon={<FiFileText />}
-            className="w-full md:w-auto"
-          />
+        <div className="col-span-full md:col-start-7 md:col-span-3 flex dr-hero-cta" data-in={lettersVisible || undefined}>
+          <ActionPill to="/resume" label="RESUME" icon={<FiFileText />} className="w-full" />
         </div>
 
-        {/* Col 10-12: Projects CTA */}
-        <div className="col-span-3 md:col-start-10 md:col-span-3 flex md:justify-end">
-          <ActionPill
-            to="/work"
-            label="PROJECTS"
-            hoverLabel="EXPLORE WORK"
-            icon={<FiArrowUpRight />}
-            className="w-full md:w-auto"
-          />
+        {/* Col 10-12: Contact CTA */}
+        <div className="col-span-full md:col-start-10 md:col-span-3 flex dr-hero-cta" data-in={lettersVisible || undefined}>
+          <ActionPill to="/contact" label="HIT ME UP" className="w-full" />
         </div>
       </div>
     </section>

@@ -29,9 +29,10 @@ export const useSceneStore = create((set) => ({
     whyEnd: 3400,
     cardsStart: 4200,
     cardsEnd: 10800,
-    portalEnd: 14500,
+    redEnd: 11700,
     lightStart: 15200,
-    manifesto: 16200,
+    features: 16200,
+    inUse: 22000,
     end: 26000,
   },
   setThresholds: (partial) =>

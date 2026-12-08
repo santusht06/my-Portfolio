@@ -92,23 +92,9 @@ export const PAGES = {
   "/": {
     title: "Santusht Kotai — Software Engineer & Systems Architect",
     description:
-      "Santusht Kotai is a software engineer from Indore, India, building FastAPI microservices, containerized code sandboxes, TypeScript apps, and cloud infrastructure.",
+      "Santusht Kotai is a software engineer from Indore, India, building FastAPI microservices, TypeScript apps, and containerized cloud infrastructure.",
     h1: "Santusht Kotai — Software Engineer & Systems Architect",
     breadcrumb: "Home",
-  },
-  "/work": {
-    title: "Projects & Systems Architecture — Santusht Kotai",
-    description:
-      "Backend and full-stack engineering projects by Santusht Kotai: 47Billion microservices, Lowebuys edge commerce, Interleet Docker sandbox, and HealOps SRE agent.",
-    h1: "Projects & Systems Architecture",
-    breadcrumb: "Projects",
-  },
-  "/projects": {
-    title: "Projects & Systems Architecture — Santusht Kotai",
-    description:
-      "Backend and full-stack engineering projects by Santusht Kotai: 47Billion microservices, Lowebuys edge commerce, Interleet Docker sandbox, and HealOps SRE agent.",
-    h1: "Projects & Systems Architecture",
-    breadcrumb: "Projects",
   },
   "/blog": {
     title: "Engineering Blog: Incidents, ADRs & Deep Dives — Santusht Kotai",
@@ -265,12 +251,6 @@ export const buildWebSite = () => ({
   hasPart: [
     {
       "@type": "WebPage",
-      "@id": `${absoluteUrl("/work")}#webpage`,
-      name: "Projects & Systems Architecture",
-      url: absoluteUrl("/work"),
-    },
-    {
-      "@type": "WebPage",
       "@id": `${absoluteUrl("/blog")}#webpage`,
       name: "Engineering Blog",
       url: absoluteUrl("/blog"),
@@ -303,14 +283,6 @@ export const buildSiteNavigation = () => ({
     {
       "@type": "SiteNavigationElement",
       position: 1,
-      name: "Projects",
-      description:
-        "Production backend systems, distributed architectures, 25+ FastAPI APIs, and open-source contributions.",
-      url: absoluteUrl("/work"),
-    },
-    {
-      "@type": "SiteNavigationElement",
-      position: 2,
       name: "Engineering Blog",
       description:
         "In-depth engineering notes, incident post-mortems, and architectural decision records.",
@@ -318,7 +290,7 @@ export const buildSiteNavigation = () => ({
     },
     {
       "@type": "SiteNavigationElement",
-      position: 3,
+      position: 2,
       name: "Resume",
       description:
         "Technical resume of Santusht Kotai: Software Engineer experienced in FastAPI, TypeScript, Docker, and AWS.",
@@ -326,7 +298,7 @@ export const buildSiteNavigation = () => ({
     },
     {
       "@type": "SiteNavigationElement",
-      position: 4,
+      position: 3,
       name: "Contact",
       description:
         "Get in touch for software engineering roles, backend consulting, and collaboration.",
@@ -334,7 +306,7 @@ export const buildSiteNavigation = () => ({
     },
     {
       "@type": "SiteNavigationElement",
-      position: 5,
+      position: 4,
       name: "The FAQ",
       description:
         "Frequently asked questions covering backend architecture, services, timeline, and collaboration.",
@@ -342,7 +314,7 @@ export const buildSiteNavigation = () => ({
     },
     {
       "@type": "SiteNavigationElement",
-      position: 6,
+      position: 5,
       name: "Why Kafka Was the Wrong Choice",
       description:
         "ADR-001: Evaluating distributed append-only logs vs message brokers: Why I rejected Kafka in favor of Redis.",
@@ -350,7 +322,7 @@ export const buildSiteNavigation = () => ({
     },
     {
       "@type": "SiteNavigationElement",
-      position: 7,
+      position: 6,
       name: "Non-Root Docker Sandboxes",
       description:
         "Defense-in-depth isolation for untrusted code execution with AST checks, cgroups, and non-root containers.",
@@ -467,45 +439,6 @@ export const buildGraph = (path, { post } = {}) => {
     graph.push(buildSiteNavigation());
     const faqPage = buildFAQPage();
     if (faqPage) graph.push(faqPage);
-  } else if (canonical === "/work" || canonical === "/projects") {
-    graph.push({
-      "@type": "CollectionPage",
-      ...base,
-      about: { "@id": PERSON_ID },
-      mainEntity: {
-        "@type": "ItemList",
-        name: "Featured Systems Projects",
-        itemListElement: [
-          {
-            "@type": "SoftwareApplication",
-            position: 1,
-            name: "Interleet – AI Interview & Systems Sandbox",
-            applicationCategory: "DeveloperApplication",
-            operatingSystem: "Linux, Cloud",
-            offers: { "@type": "Offer", price: "0" },
-            url: "https://github.com/sharexpress/interleet.sharexpress.in",
-          },
-          {
-            "@type": "SoftwareApplication",
-            position: 2,
-            name: "HealOps – Guardrailed Autonomous SRE Agent",
-            applicationCategory: "DeveloperApplication",
-            operatingSystem: "Linux, Cloud",
-            offers: { "@type": "Offer", price: "0" },
-            url: "https://github.com/santusht06/healops",
-          },
-          {
-            "@type": "SoftwareApplication",
-            position: 3,
-            name: "Sharexpress – Ephemeral Secure File Sharing Platform",
-            applicationCategory: "DeveloperApplication",
-            operatingSystem: "Linux, Cloud",
-            offers: { "@type": "Offer", price: "0" },
-            url: "https://github.com/sharexpress/sharexpress",
-          },
-        ],
-      },
-    });
   } else if (canonical === "/blog") {
     graph.push({
       "@type": "CollectionPage",

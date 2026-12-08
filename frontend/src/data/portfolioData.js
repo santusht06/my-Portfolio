@@ -161,53 +161,12 @@ export const achievements = [
     org: "LeetCode",
     description: "Solved 500+ algorithmic problems across Graphs, Dynamic Programming, Trees, and Data Structures.",
   },
-  {
-    title: "Sharexpress Foundation",
-    badge: "Project Lead",
-    org: "Open Source",
-    description: "Built and open-sourced Interleet and Sharexpress file-sharing infrastructure with containerized deployment tooling.",
-  },
+
   {
     title: "Cisco Certified Professional",
     badge: "Certified",
     org: "Cisco Networking Academy",
     description: "Certified in Introduction to Modern AI, Python Essentials 1 and 2, Introduction to Cybersecurity, and Introduction to Networks.",
-  },
-];
-
-export const projects = [
-  {
-    title: "Interleet – AI Interview, Coding & System Design Platform",
-    period: "April 2026 – Present",
-    github: "https://github.com/sharexpress/interleet.sharexpress.in",
-    githubDisplay: "github.com/sharexpress/interleet.sharexpress.in",
-    stack: ["FastAPI", "MongoDB", "Redis", "LangChain", "React 19", "Redux Toolkit", "Docker", "WebSockets", "AWS"],
-    bullets: [
-      "Engineered a live AI assessment platform for mock interviews, coding challenges, and system design, featuring multi-provider LLM orchestration, WebSockets, and 35+ REST APIs (live at interleet.sharexpress.in).",
-      "Built an isolated code execution engine using non-root Docker sandboxes across 10 language runtimes, AST-based analysis, and Redis-backed asynchronous queues.",
-    ],
-  },
-  {
-    title: "HealOps – Guardrailed Autonomous SRE Agent",
-    period: "Sept 2026 – Present",
-    github: "https://github.com/santusht06/healops",
-    githubDisplay: "github.com/santusht06/healops",
-    stack: ["Python", "FastAPI", "AWS", "Redis", "Docker"],
-    bullets: [
-      "Built an autonomous incident triage and remediation agent using AWS Strands Agents SDK and Cedar policy guardrails to constrain automated operational actions.",
-      "Implemented multi-layer verification suites and simulated fault-injection scenarios to validate safe auto-remediation behavior.",
-    ],
-  },
-  {
-    title: "Sharexpress – Ephemeral Secure File Sharing Platform",
-    period: "Jan 2026 – June 2026",
-    github: "https://github.com/sharexpress/sharexpress",
-    githubDisplay: "github.com/sharexpress/sharexpress",
-    stack: ["FastAPI", "MongoDB", "React", "Redux Toolkit", "Docker", "Nginx", "AWS"],
-    bullets: [
-      "Engineered a session-based ephemeral file-sharing platform using FastAPI, MongoDB, expiring pre-signed S3-compatible URLs, and QR code device pairing.",
-      "Containerized full-stack services with Docker Compose and Nginx reverse proxying with JWT/session access controls.",
-    ],
   },
 ];
 
@@ -274,34 +233,29 @@ export const personalItems = [
 
 export const faqData = [
   {
-    question: "What engineering services and expertise do you offer?",
+    question: "So what do you actually do?",
     answer:
-      "I specialize in backend engineering, full-stack web systems, REST APIs with FastAPI and Node.js/TypeScript, database indexing with PostgreSQL and Redis, and containerized cloud deployments on AWS and Cloudflare Workers.",
+      "Backend engineering and full-stack web systems. REST APIs in FastAPI and Node.js/TypeScript, PostgreSQL and Redis tuned until they're fast, and containerized deploys on AWS and Cloudflare Workers.",
   },
   {
-    question: "How do you approach system design and architecture?",
+    question: "How do you think about system design?",
     answer:
-      "I follow clean, modular, and fault-tolerant architectural principles—clear service boundaries, atomic database transactions, connection pooling, and secure-by-default container isolation.",
+      "Keep it modular and keep it boring. Clear service boundaries, atomic transactions, connection pooling, and containers that are locked down by default. Clever is cool; reliable pays the bills.",
   },
   {
-    question: "What core technologies and tech stack do you work with?",
+    question: "What's the stack?",
     answer:
-      "My primary stack includes Python (FastAPI, SQLAlchemy), TypeScript/JavaScript (React, TanStack Start, Node.js), PostgreSQL, MongoDB, Redis, Docker, AWS, and Cloudflare Workers.",
+      "Python (FastAPI, SQLAlchemy), TypeScript/JavaScript (React, TanStack Start, Node.js), PostgreSQL, MongoDB, Redis, Docker, Kubernetes, AWS and Cloudflare Workers.",
   },
   {
-    question: "What engineering projects have you built?",
+    question: "Can you work with a remote team in another timezone?",
     answer:
-      "Key projects include Interleet (AI coding assessment platform with non-root Docker execution sandboxes across 10 runtimes), HealOps (guardrailed SRE auto-remediation agent using AWS Strands SDK and Cedar), and Sharexpress (session-based encrypted file-sharing platform with pre-signed S3 URLs).",
+      "Yep, I do it right now. I work North America hours from IST, plug into existing microservices, speed up slow queries, and patch OWASP-style API security gaps.",
   },
   {
-    question: "Can you collaborate with remote engineering teams across timezones?",
+    question: "How do I reach you?",
     answer:
-      "Yes—I work remotely across North America timezones as well as IST, integrating cleanly into existing microservices, optimizing database queries, and remediating OWASP API security vulnerabilities.",
-  },
-  {
-    question: "How can I contact you or collaborate on engineering projects?",
-    answer:
-      "You can reach out directly through the contact form on this site, or via email at santushtkotai1221@gmail.com, GitHub (github.com/santusht06), and LinkedIn.",
+      "Use the contact form on this site, email santushtkotai1221@gmail.com, or find me on GitHub (github.com/santusht06) and LinkedIn. I reply fast.",
   },
 ];
 

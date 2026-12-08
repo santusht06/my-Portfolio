@@ -67,6 +67,11 @@
     <noscript>
       <style>.seo-shell{opacity:1!important;animation:none!important}</style>
     </noscript>
+    <!-- lenis.dev-style intro: paint the pink cover on the very first frame
+         (homepage, desktop). IntroCurtain removes the class once it mounts;
+         the 6s fade-out keeps the page usable if the scripts never run. -->
+    <style>html.intro-boot body::before{content:"";position:fixed;inset:0;z-index:999;background:#ff98a2;animation:intro-boot-out 0s 6s forwards}@keyframes intro-boot-out{to{visibility:hidden}}</style>
+    <script>if(location.pathname==="/"&&innerWidth>=800&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-boot")</script>
   </head>
   <body>
     <div id="root"></div>

@@ -24,7 +24,7 @@
   --color-black: #000000;
   --color-white: #efefef;
   --color-grey: #b0b0b0;
-  --color-muted: #8c8c8c;
+  --color-muted: #b0b0b0; /* lenis.dev has a single grey */
   --color-pink: #ff98a2;
   --color-pink-transparent: rgba(255, 152, 162, 0);
   --color-error: #ff4444;
@@ -43,6 +43,7 @@
 
   /* Font stacks */
   --font-display: "Anton", Impact, sans-serif;
+  --font-blackletter: "Grenze Gotisch", "Anton", serif;
   --font-wide: "Panchang", "Anton", sans-serif;
   --font-sans: "Roboto", system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
@@ -104,183 +105,192 @@
   padding-inline: var(--safe);
 }
 
-/* Typography scale */
+/* Typography scale: lenis.dev's exact values (design px at 375 / 1440). */
 .dr-h1 {
   font-family: var(--font-display);
+  font-style: normal;
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0;
-  line-height: 0.95;
+  line-height: 95%;
   font-size: calc((56 * 100 / var(--device-width)) * 1vw);
 }
 
 .dr-h2 {
   font-family: var(--font-display);
+  font-style: normal;
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0;
-  line-height: 1;
+  line-height: 100%;
   font-size: calc((56 * 100 / var(--device-width)) * 1vw);
 }
 
 .dr-h3 {
   font-family: var(--font-wide);
+  font-style: normal;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0;
-  line-height: 0.95;
+  line-height: 90%;
   font-size: calc((20 * 100 / var(--device-width)) * 1vw);
 }
 
 .dr-h4 {
   font-family: var(--font-wide);
+  font-style: normal;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0;
-  line-height: 1.05;
-  font-size: calc((18 * 100 / var(--device-width)) * 1vw);
+  line-height: 100%;
+  font-size: calc((20 * 100 / var(--device-width)) * 1vw);
 }
 
 .dr-p-l {
   font-family: var(--font-sans);
+  font-style: normal;
   font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  font-size: calc((28 * 100 / var(--device-width)) * 1vw);
+  letter-spacing: 0;
+  line-height: 100%;
+  font-size: calc((32 * 100 / var(--device-width)) * 1vw);
 }
 
 .dr-p-m {
   font-family: var(--font-sans);
+  font-style: normal;
   font-weight: 500;
-  line-height: 1.1;
   letter-spacing: -0.03em;
-  font-size: calc((18 * 100 / var(--device-width)) * 1vw);
+  line-height: 100%;
+  font-size: calc((20 * 100 / var(--device-width)) * 1vw);
 }
 
 .dr-p {
   font-family: var(--font-sans);
+  font-style: normal;
   font-weight: 500;
-  line-height: 1.3;
   letter-spacing: 0;
-  font-size: calc((15 * 100 / var(--device-width)) * 1vw);
+  line-height: 125%;
+  font-size: calc((16 * 100 / var(--device-width)) * 1vw);
 }
 
 .dr-p-r {
   font-family: var(--font-sans);
+  font-style: normal;
   font-weight: 400;
-  line-height: 1.35;
   letter-spacing: 0;
+  line-height: 125%;
   font-size: calc((14 * 100 / var(--device-width)) * 1vw);
 }
 
 .dr-p-s {
   font-family: var(--font-sans);
+  font-style: normal;
   font-weight: 900;
   text-transform: uppercase;
-  line-height: 1.1;
-  letter-spacing: 0.02em;
-  font-size: calc((13 * 100 / var(--device-width)) * 1vw);
+  letter-spacing: 0;
+  line-height: 100%;
+  font-size: calc((14 * 100 / var(--device-width)) * 1vw);
 }
 
 .dr-p-xs {
   font-family: var(--font-sans);
+  font-style: normal;
   font-weight: 900;
   text-transform: uppercase;
-  line-height: 1.15;
-  letter-spacing: 0.03em;
-  font-size: calc((11 * 100 / var(--device-width)) * 1vw);
+  letter-spacing: 0;
+  line-height: 100%;
+  font-size: calc((12 * 100 / var(--device-width)) * 1vw);
 }
 
 .dr-cta {
   font-family: var(--font-sans);
+  font-style: normal;
   font-weight: 900;
   text-transform: uppercase;
-  line-height: 2;
-  letter-spacing: 0.02em;
-  font-size: calc((13 * 100 / var(--device-width)) * 1vw);
+  letter-spacing: 0;
+  line-height: 200%;
+  font-size: calc((14 * 100 / var(--device-width)) * 1vw);
 }
 
 @media (min-width: 800px) {
   .dr-h1 {
-    font-size: clamp(56px, calc((150 * 100 / var(--device-width)) * 1vw), 180px);
-    line-height: 0.94;
+    line-height: 95%;
+    font-size: calc((160 * 100 / var(--device-width)) * 1vw);
   }
   .dr-h2 {
-    font-size: clamp(44px, calc((96 * 100 / var(--device-width)) * 1vw), 116px);
-    line-height: 0.9;
+    line-height: 90%;
+    font-size: calc((96 * 100 / var(--device-width)) * 1vw);
   }
   .dr-h3 {
-    font-size: clamp(24px, calc((50 * 100 / var(--device-width)) * 1vw), 64px);
-    line-height: 0.92;
+    line-height: 90%;
+    font-size: calc((52 * 100 / var(--device-width)) * 1vw);
   }
   .dr-h4 {
-    font-size: clamp(18px, calc((28 * 100 / var(--device-width)) * 1vw), 34px);
-    line-height: 1;
+    line-height: 100%;
+    font-size: calc((28 * 100 / var(--device-width)) * 1vw);
   }
   .dr-p-l {
-    font-size: clamp(28px, calc((60 * 100 / var(--device-width)) * 1vw), 76px);
-    line-height: 1.02;
+    line-height: 100%;
+    font-size: calc((64 * 100 / var(--device-width)) * 1vw);
   }
   .dr-p-m {
-    font-size: clamp(18px, calc((28 * 100 / var(--device-width)) * 1vw), 34px);
-    line-height: 1.14;
+    line-height: 114%;
+    font-size: calc((28 * 100 / var(--device-width)) * 1vw);
   }
   .dr-p {
-    font-size: clamp(15px, calc((18 * 100 / var(--device-width)) * 1vw), 21px);
-    line-height: 1.35;
+    line-height: 133%;
+    font-size: calc((18 * 100 / var(--device-width)) * 1vw);
   }
   .dr-p-r {
-    font-size: clamp(14px, calc((16 * 100 / var(--device-width)) * 1vw), 18px);
-    line-height: 1.35;
+    line-height: 133%;
+    font-size: calc((16 * 100 / var(--device-width)) * 1vw);
   }
-  .dr-p-s,
-  .dr-cta {
-    font-size: clamp(12px, calc((14 * 100 / var(--device-width)) * 1vw), 16px);
+  .dr-p-s {
+    line-height: 114%;
+    font-size: calc((14 * 100 / var(--device-width)) * 1vw);
   }
   .dr-p-xs {
-    font-size: clamp(11px, calc((12 * 100 / var(--device-width)) * 1vw), 14px);
+    line-height: 113%;
+    font-size: calc((12 * 100 / var(--device-width)) * 1vw);
+  }
+  .dr-cta {
+    line-height: 200%;
+    font-size: calc((14 * 100 / var(--device-width)) * 1vw);
   }
 }
 
-/* Viewport-height responsive display variants (scales by width on mobile so 390px never overflows) */
+/* lenis.dev `.vh` variants: sized against the design height instead of width. */
 .dr-vh-h1 {
   font-family: var(--font-display);
   font-weight: 400;
   text-transform: uppercase;
-  line-height: 0.94;
-  font-size: clamp(34px, 11.5vw, 54px);
+  line-height: 95%;
+  font-size: calc((56 * 100 / var(--device-height)) * 1vh);
 }
-
 .dr-vh-h2 {
   font-family: var(--font-display);
   font-weight: 400;
   text-transform: uppercase;
-  line-height: 0.92;
-  font-size: clamp(32px, 10.5vw, 50px);
+  line-height: 100%;
+  font-size: calc((56 * 100 / var(--device-height)) * 1vh);
 }
-
 .dr-vh-h3 {
   font-family: var(--font-wide);
   font-weight: 700;
   text-transform: uppercase;
-  line-height: 0.95;
-  font-size: clamp(18px, 5.5vw, 26px);
+  line-height: 90%;
+  font-size: calc((20 * 100 / var(--device-height)) * 1vh);
 }
-
 @media (min-width: 800px) {
   .dr-vh-h1 {
-    line-height: 0.92;
-    font-size: clamp(44px, calc((124 * 100 / var(--device-height)) * 1svh), 152px);
+    font-size: calc((160 * 100 / var(--device-height)) * 1vh);
   }
-
   .dr-vh-h2 {
-    line-height: 0.9;
-    font-size: clamp(40px, calc((116 * 100 / var(--device-height)) * 1svh), 140px);
+    line-height: 90%;
+    font-size: calc((96 * 100 / var(--device-height)) * 1vh);
   }
-
   .dr-vh-h3 {
-    line-height: 0.92;
-    font-size: clamp(22px, calc((50 * 100 / var(--device-height)) * 1svh), 64px);
+    font-size: calc((52 * 100 / var(--device-height)) * 1vh);
   }
 }
 
@@ -295,41 +305,40 @@
   content: "";
   position: absolute;
   left: 0;
-  bottom: -2px;
+  bottom: 0;
   width: 100%;
   height: 1px;
   background-color: currentColor;
   transform: scaleX(0);
-  transform-origin: right center;
-  transition: transform 0.55s var(--ease-out-expo);
+  transform-origin: 100% 100%;
+  transition: transform 0.6s var(--ease-out-expo);
 }
 
 .dr-link--always::after {
   transform: scaleX(1);
-  transform-origin: left center;
+  transform-origin: 0 100%;
 }
 
 @media (hover: hover) {
   .dr-link:hover::after,
   .dr-link:focus-visible::after {
     transform: scaleX(1);
-    transform-origin: left center;
+    transform-origin: 0 100%;
   }
 
   .dr-link--always:hover::after {
     transform: scaleX(0);
-    transform-origin: right center;
+    transform-origin: 100% 100%;
   }
 }
 
 /* Header glass backdrop mask */
 .dr-header-backdrop {
-  background: color-mix(in oklab, var(--header-bg) 86%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  mask-image: linear-gradient(to bottom, #000000 72%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000000 72%, transparent 100%);
-  transition: background-color 600ms var(--ease-out-expo);
+  /* lenis.dev: colourless 10px backdrop blur, faded out downwards by a mask */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  mask-image: linear-gradient(to bottom, #000000, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000000, transparent);
 }
 
 /* Scroll hint animated line */
@@ -401,4 +410,402 @@
 ::selection {
   background-color: var(--color-contrast);
   color: var(--color-primary);
+}
+
+/* Blackletter wordmark (hero + monogram), stands in for lenis.dev's custom gothic logotype */
+.font-blackletter {
+  font-family: var(--font-blackletter);
+  font-weight: 900;
+  font-feature-settings: "liga" 1;
+}
+
+.dr-wordmark {
+  font-size: calc((76 * 100 / var(--device-width)) * 1vw);
+  line-height: 0.8;
+  height: 1.25em;
+}
+.dr-wordmark__slot {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0.02em 0.06em;
+}
+.dr-wordmark__slot[data-low] {
+  margin-top: 0.42em;
+}
+.dr-wordmark__char {
+  display: block;
+  transition: transform 1500ms var(--ease-out-expo);
+}
+@media (min-width: 800px) {
+  .dr-wordmark {
+    font-size: calc((292 * 100 / var(--device-width)) * 1vw);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dr-wordmark__char {
+    transition: none;
+  }
+}
+
+/* ───────────────────────── lenis.dev CTA button ─────────────────────────
+   1:1 with the live site's `.cta` button: values in design px, scaled by
+   --px (1px at the 1440 desktop / 375 mobile reference width). */
+:root {
+  --px: calc(100vw / var(--device-width));
+}
+
+.dr-btn {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: calc(48 * var(--px));
+  border-radius: calc(12 * var(--px));
+  overflow: hidden;
+  user-select: none;
+  text-align: center;
+  white-space: nowrap;
+  color: #000000;
+  cursor: pointer;
+  transition: color 600ms var(--ease-out-expo);
+}
+.dr-btn.cta {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-style: normal;
+  line-height: 200%;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  font-size: calc(14 * var(--px));
+}
+.dr-btn::before,
+.dr-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.dr-btn::before {
+  background-color: var(--color-contrast);
+}
+.dr-btn::after {
+  z-index: 0;
+  background-color: var(--color-secondary);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 600ms var(--ease-out-expo);
+}
+
+.dr-btn__icon {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  width: calc(48 * var(--px));
+  padding: calc(12 * var(--px));
+  border-radius: calc(12 * var(--px));
+  border: 1px solid var(--color-pink);
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+  transition: border-color 600ms var(--ease-out-expo);
+}
+.dr-btn__icon svg {
+  margin: auto;
+  width: calc(24 * var(--px));
+  height: calc(24 * var(--px));
+  color: var(--color-secondary);
+  background-color: var(--color-primary);
+  transition: color 600ms var(--ease-out-expo);
+}
+
+.dr-btn__text {
+  position: relative;
+  z-index: 10;
+  flex-grow: 1;
+  align-self: stretch;
+}
+.dr-btn__label {
+  position: relative;
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding-inline: calc(24 * var(--px));
+  transform-origin: bottom;
+  transition: scale 600ms var(--ease-out-expo), opacity 600ms var(--ease-out-expo);
+}
+.dr-btn__label--twin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transform-origin: top;
+  scale: 1 0;
+  opacity: 0;
+  transition: scale 600ms var(--ease-out-expo), opacity 400ms var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  .dr-btn:hover {
+    color: var(--color-primary);
+  }
+  .dr-btn:hover::after {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  .dr-btn:hover .dr-btn__icon {
+    border-color: var(--color-secondary);
+  }
+  .dr-btn:hover .dr-btn__label {
+    transform-origin: top;
+    scale: 1 0;
+    opacity: 0;
+  }
+  .dr-btn:hover .dr-btn__label--twin {
+    transform-origin: bottom;
+    scale: 1 1;
+    opacity: 1;
+  }
+}
+
+.dr-btn:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dr-btn,
+  .dr-btn::after,
+  .dr-btn__icon,
+  .dr-btn__label {
+    transition: none;
+  }
+}
+
+/* Hero CTAs rise in after the intro, as on lenis.dev (desktop only) */
+@media (min-width: 800px) {
+  .dr-hero-cta {
+    transform: translateY(100%);
+    opacity: 0.5;
+    transition: transform 1850ms var(--ease-out-expo), opacity 2050ms var(--ease-out-expo);
+  }
+  .dr-hero-cta[data-in] {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (min-width: 800px) and (prefers-reduced-motion: reduce) {
+  .dr-hero-cta {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+}
+
+/* ───────────── Tech-stack marquee (Systems in production) ─────────────
+   Three rows drifting in alternate directions. Monochrome: icons take the
+   theme's secondary colour and only turn pink on hover. */
+.dr-stack {
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--px));
+  overflow: hidden;
+  /* One edge-fade mask for all three rows (a mask per row meant three extra
+     GPU surfaces re-masked every frame). */
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+.dr-stack__viewport {
+  overflow: hidden;
+}
+.dr-stack__row {
+  display: flex;
+  width: max-content;
+  gap: calc(16 * var(--px));
+  /* trailing gap so the duplicated set loops seamlessly */
+  padding-right: calc(16 * var(--px));
+  will-change: transform;
+}
+.dr-stack__row--static {
+  width: auto;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding-inline: var(--safe);
+}
+.dr-stack-tile {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: calc(16 * var(--px));
+  padding: calc(16 * var(--px)) calc(28 * var(--px)) calc(16 * var(--px)) calc(20 * var(--px));
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 14%, transparent);
+  border-radius: calc(12 * var(--px));
+  /* No backdrop-filter here: 48 moving tiles each blurring the live WebGL
+     canvas every frame is what made this section drop to ~15fps. */
+  background: color-mix(in srgb, var(--color-primary) 72%, transparent);
+  color: color-mix(in srgb, var(--color-secondary) 62%, transparent);
+  transition: color 600ms var(--ease-out-expo), border-color 600ms var(--ease-out-expo);
+}
+.dr-stack-tile__icon {
+  width: calc(36 * var(--px));
+  height: calc(36 * var(--px));
+  flex-shrink: 0;
+}
+.dr-stack-tile__label {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-size: calc(14 * var(--px));
+  line-height: 1;
+}
+@media (hover: hover) {
+  .dr-stack-tile:hover {
+    color: var(--color-contrast);
+    border-color: var(--color-contrast);
+  }
+}
+@media (max-width: 799px) {
+  .dr-stack-tile__icon {
+    width: calc(28 * var(--px));
+    height: calc(28 * var(--px));
+  }
+  .dr-stack-tile__label {
+    font-size: calc(12 * var(--px));
+  }
+}
+
+/* ───────────────────────── lenis.dev intro ─────────────────────────
+   Port of components/intro/intro.module.scss (homepage, desktop only). */
+.dr-intro {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 100vh;
+  z-index: 1000;
+  overflow: hidden;
+  background-color: var(--color-pink);
+  pointer-events: none;
+}
+.dr-intro[data-out] {
+  transform: translate3d(0, -100%, 0);
+  transition: transform 1500ms var(--ease-out-expo) 1500ms;
+}
+/* Content slides down exactly as far as the panel slides up, so the black
+   wordmark stays still while the panel edge sweeps past it. */
+.dr-intro__inner[data-out] {
+  transform: translate3d(0, 100vh, 0);
+  transition: transform 1500ms var(--ease-out-expo) 1500ms;
+}
+.dr-intro__slot {
+  /* visible so glyphs can rise from below; min-width 0 keeps flex sizing
+     identical to the hero's overflow:hidden slots, so the two overlay. */
+  overflow: visible;
+  min-width: 0;
+}
+.dr-intro__char {
+  display: block;
+  transform: translate3d(0, calc(var(--index) * 5% + 100%), 0);
+}
+.dr-intro__char[data-show] {
+  transform: translate3d(0, 0, 0);
+  transition: transform 1500ms var(--ease-out-expo);
+}
+
+/* ───────────────────────── lenis.dev FeatureCards ─────────────────────────
+   1:1 with the live site's feature-cards component. */
+.dr-features {
+  height: 1600vh;
+}
+@media (min-width: 800px) {
+  .dr-features {
+    min-height: calc(1310 * var(--px));
+  }
+}
+.dr-features__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  padding: var(--safe);
+  padding-top: calc(var(--safe) + var(--header-height));
+}
+.dr-features__title {
+  padding-bottom: var(--safe);
+  text-align: end;
+}
+@media (min-width: 800px) {
+  .dr-features__title {
+    position: absolute;
+    right: var(--safe);
+    padding: 0;
+  }
+}
+.dr-features__slot {
+  --card: calc(440 * 100 / var(--device-width) * 1vw);
+  --d: calc(100vh - var(--header-height));
+  position: absolute;
+  top: calc(((100vh - var(--header-height) - var(--card) - var(--safe)) / (var(--count) - 1)) * var(--i));
+  transition: opacity 1200ms var(--ease-out-expo), translate 1200ms var(--ease-out-expo);
+  will-change: transform;
+}
+@media (min-width: 800px) {
+  .dr-features__slot {
+    top: calc(((var(--d) - var(--card) - 2 * var(--safe)) / (var(--count) - 1)) * var(--i));
+    left: calc(((100vw - var(--card) - 2 * var(--safe)) / (var(--count) - 1)) * var(--i));
+  }
+}
+.dr-features__slot[data-hidden] {
+  translate: 100% 100%;
+  opacity: 0;
+}
+
+.dr-feature-card {
+  display: flex;
+  aspect-ratio: 1 / 1;
+  flex-direction: column;
+  justify-content: space-between;
+  width: calc(343 * var(--px));
+  padding: calc(24 * var(--px));
+  border: 1px solid currentColor;
+  color: var(--color-secondary);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+@media (min-width: 800px) {
+  .dr-feature-card {
+    width: calc(4 * var(--column-width) + 3 * var(--gap));
+  }
+}
+.dr-feature-card--link {
+  cursor: pointer;
+  transition: translate 400ms var(--ease-out-expo), border-color 400ms var(--ease-out-expo);
+}
+@media (hover: hover) {
+  .dr-feature-card--link:hover {
+    translate: 0 calc(-8 * var(--px));
+    border-color: var(--color-contrast);
+  }
+}
+
+/* lenis.dev line reveal (SplitText lines rising out of masks) */
+.dr-lines__mask {
+  display: inline-block;
+  width: 100%;
+  overflow: hidden;
+}
+.dr-lines__line {
+  display: inline-block;
+  translate: 0 100%;
+}
+.dr-lines[data-visible] .dr-lines__line {
+  translate: 0 0;
+  transition: translate 1200ms var(--ease-out-expo) calc(200ms * var(--i));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dr-features { height: auto; }
+  .dr-features__sticky { position: static; height: auto; }
+  .dr-features__slot { position: static; translate: none; opacity: 1; transition: none; margin-bottom: var(--gap); }
+  .dr-lines__line { translate: none; }
 }

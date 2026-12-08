@@ -18,15 +18,15 @@ export default function CustomCursor() {
     const el = cursorRef.current;
     gsap.set(el, { xPercent: -50, yPercent: -50, opacity: 0, scale: 1 });
 
-    const xTo = gsap.quickTo(el, "x", { duration: 0.45, ease: "expo.out" });
-    const yTo = gsap.quickTo(el, "y", { duration: 0.45, ease: "expo.out" });
+    const xTo = gsap.quickTo(el, "x", { duration: 0.6, ease: "expo.out" });
+    const yTo = gsap.quickTo(el, "y", { duration: 0.6, ease: "expo.out" });
 
     let isVisible = false;
 
     const onMove = (e) => {
       if (!isVisible) {
         isVisible = true;
-        gsap.to(el, { opacity: 0.45, duration: 0.25, ease: "power2.out" });
+        gsap.to(el, { opacity: 0.4, duration: 0.25, ease: "power2.out" });
       }
       xTo(e.clientX);
       yTo(e.clientY);
@@ -35,9 +35,9 @@ export default function CustomCursor() {
         'a, button, input, textarea, select, label, [role="button"], [data-cursor="pointer"]'
       );
       if (interactive) {
-        gsap.to(el, { scale: 0.5, opacity: 0.9, duration: 0.25, ease: "expo.out", overwrite: "auto" });
+        gsap.to(el, { scale: 0.5, opacity: 0.4, duration: 0.6, ease: "expo.out", overwrite: "auto" });
       } else {
-        gsap.to(el, { scale: 1, opacity: 0.45, duration: 0.25, ease: "expo.out", overwrite: "auto" });
+        gsap.to(el, { scale: 1, opacity: 0.4, duration: 0.6, ease: "expo.out", overwrite: "auto" });
       }
     };
 

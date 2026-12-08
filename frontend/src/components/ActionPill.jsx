@@ -3,10 +3,37 @@ import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 /**
- * Lenis-inspired dual-segment pill CTA button:
- * - Left bordered square icon badge that flips border/icon polarity on hover
- * - Right contrast fill capsule with bottom-to-top sweep fill & dual-layer vertical text swap
+ * lenis.dev's CTA button, rebuilt 1:1 from the live markup.
+ *
+ *  ┌──────┬──────────────────────────┐   one rounded-12 pill, pink fill (::before)
+ *  │ icon │        LABEL             │   48px icon square inside the left edge:
+ *  └──────┴──────────────────────────┘   page-colour fill, 1px pink border
+ *
+ * Hover (600ms ease-out-expo) — lenis.dev repeats the same label, so any
+ * legacy `hoverLabel` / `variant` props passed by callers are ignored:
+ *  - ::after (theme secondary) sweeps up from the bottom over the pink
+ *  - text colour flips to the theme primary
+ *  - label squashes out (scaleY → 0, origin top) while its twin grows in from below
+ *  - icon border turns the secondary colour
+ *
+ * Sizes use the dr-* viewport units (`.dr-btn*` in lenis-system.css) so the button
+ * scales with the 1440/375 design grid exactly like lenis.dev.
  */
+
+/** lenis.dev's diagonal arrow, used when no icon is given. */
+export function LenisArrow(props) {
+  return (
+    <svg viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M4.5 0h11.2a.7.7 0 0 1 .8.8V12a.7.7 0 1 1-1.5 0V2.6L1.3 16.3a.8.8 0 0 1-1.1-1L13.9 1.4H4.5a.8.8 0 0 1 0-1.5"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
 export default function ActionPill({
   to,
   href,
@@ -14,97 +41,57 @@ export default function ActionPill({
   type = "button",
   disabled = false,
   label,
-  hoverLabel,
   icon,
-  variant = "default", // "default" | "small"
   className = "",
   target,
   rel,
+  download,
   ariaLabel,
 }) {
-  const isSmall = variant === "small";
-  const swapLabel = hoverLabel || label;
-
-  const innerContent = (
+  const content = (
     <>
-      {icon && (
-        <span
-          aria-hidden="true"
-          className={cn(
-            "relative z-10 flex shrink-0 items-center justify-center rounded-[10px] border border-[var(--color-contrast)] bg-[var(--color-primary)] text-[var(--color-secondary)] transition-[background-color,border-color,color,transform] duration-500 ease-[var(--ease-out-expo)] group-hover/pill:border-[var(--color-secondary)] group-hover/pill:bg-[var(--color-secondary)] group-hover/pill:text-[var(--color-primary)]",
-            isSmall ? "size-8 text-sm" : "size-10 sm:size-12 text-base sm:text-lg"
-          )}
-        >
-          {icon}
-        </span>
-      )}
-
-      <span
-        className={cn(
-          "relative z-10 flex-1 overflow-hidden rounded-[10px] bg-[var(--color-contrast)] text-black flex items-center justify-center transition-transform duration-300",
-          isSmall ? "h-8 px-4" : "h-10 sm:h-12 px-3.5 sm:px-6"
-        )}
-      >
-        {/* Bottom-to-top hover fill curtain */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[var(--color-secondary)] origin-bottom scale-y-0 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover/pill:scale-y-100 motion-reduce:transition-none"
-        />
-
-        {/* Dual-layer kinetic text swap */}
-        <span className="relative z-10 block overflow-hidden whitespace-nowrap dr-cta leading-none">
-          <span className="block transition-[transform,opacity] duration-500 ease-[var(--ease-out-expo)] group-hover/pill:-translate-y-full group-hover/pill:opacity-0 motion-reduce:transition-none">
-            {label}
-          </span>
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 flex items-center justify-center text-[var(--color-primary)] translate-y-full opacity-0 transition-[transform,opacity] duration-500 ease-[var(--ease-out-expo)] group-hover/pill:translate-y-0 group-hover/pill:opacity-100 motion-reduce:transition-none"
-          >
-            {swapLabel}
-          </span>
+      <span className="dr-btn__icon" aria-hidden="true">
+        {icon ?? <LenisArrow />}
+      </span>
+      <span className="dr-btn__text">
+        <span className="dr-btn__label">{label}</span>
+        <span className="dr-btn__label dr-btn__label--twin" aria-hidden="true">
+          {label}
         </span>
       </span>
     </>
   );
 
-  const sharedClasses = cn(
-    "group/pill inline-flex items-center gap-1 select-none whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-contrast)] rounded-[12px] motion-safe:active:scale-[0.97] transition-transform duration-150 disabled:opacity-50 disabled:pointer-events-none",
-    className
-  );
+  const classes = cn("dr-btn cta group", disabled && "pointer-events-none opacity-50", className);
 
   if (to) {
     return (
-      <Link to={to} onClick={onClick} aria-label={ariaLabel || label} className={sharedClasses}>
-        {innerContent}
+      <Link to={to} onClick={onClick} aria-label={ariaLabel} className={classes}>
+        {content}
       </Link>
     );
   }
 
   if (href) {
-    const isExternal = target === "_blank" || href.startsWith("http");
+    const isExternal = target === "_blank" || /^https?:/.test(href);
     return (
       <a
         href={href}
         onClick={onClick}
-        target={target || (isExternal ? "_blank" : undefined)}
+        download={download}
+        target={target || (isExternal && !download ? "_blank" : undefined)}
         rel={rel || (isExternal ? "noopener noreferrer" : undefined)}
-        aria-label={ariaLabel || label}
-        className={sharedClasses}
+        aria-label={ariaLabel}
+        className={classes}
       >
-        {innerContent}
+        {content}
       </a>
     );
   }
 
   return (
-    <button
-      type={type}
-      disabled={disabled}
-      onClick={onClick}
-      aria-label={ariaLabel || label}
-      className={sharedClasses}
-    >
-      {innerContent}
+    <button type={type} disabled={disabled} onClick={onClick} aria-label={ariaLabel} className={classes}>
+      {content}
     </button>
   );
 }

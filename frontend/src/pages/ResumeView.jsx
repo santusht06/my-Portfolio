@@ -58,14 +58,12 @@ export default function ResumeView() {
               icon={<FiExternalLink />}
             />
 
-            <a
+            <ActionPill
               href="/Santusht_Kotai_Resume.pdf"
               download="Santusht_Kotai_Resume.pdf"
-              className="inline-flex items-center gap-2 h-8 px-4 rounded-[10px] bg-[#efefef] text-black hover:bg-[#ff98a2] transition-colors dr-cta text-xs whitespace-nowrap"
-            >
-              <FiDownload />
-              <span>DOWNLOAD PDF</span>
-            </a>
+              label="DOWNLOAD PDF"
+              icon={<FiDownload />}
+            />
           </div>
         </div>
       </section>

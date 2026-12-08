@@ -1,82 +1,76 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { FiPlus, FiMinus, FiArrowUpRight } from "react-icons/fi";
-import SplitHeadline from "@/components/SplitHeadline";
+import Tempus from "tempus";
+import { FiPlus, FiMinus } from "react-icons/fi";
 import { curatedQuotes, faqData } from "@/data/portfolioData";
+import { useSceneStore } from "@/store/sceneStore";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-gsap.registerPlugin(ScrollTrigger);
-
 const STACK_CARDS = [
-  { num: "01", label: "FastAPI & Async Python Microservices", to: "/work" },
-  { num: "02", label: "TypeScript, React & Cloudflare Workers", to: "/work" },
-  { num: "03", label: "PostgreSQL Indexing & Redis Streams", to: "/blog/why-i-didnt-use-kafka" },
-  { num: "04", label: "Non-Root Docker & Kubernetes Sandboxes", to: "/blog/docker-sandbox-code-execution" },
-  { num: "05", label: "AWS EC2, S3, ECS & GitHub Actions CI/CD", to: "/work" },
-  { num: "06", label: "OAuth 2.0, JWT, RBAC & OWASP Top 10", to: "/blog/fastapi-production-patterns" },
-  { num: "07", label: "LeetCode Knight · Top 1.2% Problem Solver", to: "/blog/leetcode-knight-systematic-dsa" },
+  { label: "FastAPI & async Python", to: "/resume" },
+  { label: "TypeScript & Cloudflare Workers", to: "/resume" },
+  { label: "Postgres indexing & Redis streams", to: "/blog/why-i-didnt-use-kafka" },
+  { label: "Non-root Docker & Kubernetes", to: "/blog/docker-sandbox-code-execution" },
+  { label: "AWS & GitHub Actions CI/CD", to: "/resume" },
+  { label: "OAuth 2.0, JWT & RBAC", to: "/blog/fastapi-production-patterns" },
+  {
+    label: (
+      <>
+        LeetCode Knight <br /> (top 1.2%)
+      </>
+    ),
+    key: "leetcode",
+    to: "/blog/leetcode-knight-systematic-dsa",
+  },
 ];
 
-function FrostedCard({ card, index, isVisible, isDesktop, reducedMotion }) {
-  // Desktop diagonal offsets strictly fitted inside 100svh - headerHeight - 32px
-  // Card width 270px + ~181px horizontal step keeps left 165px title strip uncovered on all 7 cards
-  const desktopStyle = isDesktop
-    ? {
-        top: `calc(((100svh - var(--header-height) - 276px - 40px) / 6) * ${index})`,
-        left: `calc(((100vw - 276px - (2 * var(--safe))) / 6) * ${index})`,
-      }
-    : undefined;
-
-  const hiddenTransform = reducedMotion
-    ? "translate3d(0,0,0)"
-    : isDesktop
-    ? "translate3d(80px, 80px, 0)"
-    : "translate3d(0, 24px, 0)";
-
-  const inner = (
+/**
+ * lenis.dev <Card />: a 4-column square (343 design-px on mobile), 24px padding,
+ * 1px solid border in the text colour, 80% chalk fill with a 5px backdrop blur.
+ * Number in .h2 Anton pink, label in .h4 Panchang. Linked cards lift 8px and
+ * turn their border pink on hover.
+ */
+function FeatureCard({ number, text, to }) {
+  const card = (
     <div
-      className="w-full md:w-[260px] lg:w-[270px] xl:w-[276px] min-h-[168px] md:min-h-0 md:aspect-square p-5 flex flex-col justify-between border border-black bg-[rgba(239,239,239,0.74)] backdrop-blur-[8px] text-black transition-[transform,opacity,border-color,background-color] duration-700 ease-[var(--ease-out-expo)] hover:-translate-y-2 hover:bg-[rgba(239,239,239,0.94)] hover:border-[var(--color-contrast)]"
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? "translate3d(0,0,0)" : hiddenTransform,
-      }}
+      className={`dr-feature-card${to ? " dr-feature-card--link" : ""}`}
+      style={{ backgroundColor: "rgba(239, 239, 239, 0.8)" }}
     >
-      <div className="space-y-2.5 md:max-w-[160px]">
-        <div className="flex items-start justify-between gap-2">
-          <span className="font-display uppercase text-[48px] md:text-[56px] leading-[0.86] text-[var(--color-contrast)] block">
-            {card.num}
-          </span>
-          <FiArrowUpRight className="text-black/45 text-sm shrink-0 mt-1" />
-        </div>
-        <h3 className="font-wide uppercase font-bold text-[14px] md:text-[13px] lg:text-[14px] leading-[1.18] text-black text-balance">
-          {card.label}
-        </h3>
-      </div>
-
-      <span className="font-mono text-[10px] uppercase tracking-wider text-black/55">
-        EXPLORE →
-      </span>
+      <p className="dr-h2 text-[var(--color-contrast)]">{String(number).padStart(2, "0")}</p>
+      <p className="dr-h4">{text}</p>
     </div>
   );
+  return to ? (
+    <Link to={to} style={{ display: "contents" }}>
+      {card}
+    </Link>
+  ) : (
+    card
+  );
+}
 
+/** lenis.dev's line reveal: each line rises out of a mask, 200ms apart, once fully in view. */
+function LineReveal({ lines }) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => entry.isIntersecting && setVisible(true),
+      { threshold: 1 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
-    <div
-      className="w-full md:w-auto md:absolute transition-all duration-300 hover:z-30"
-      style={desktopStyle}
-    >
-      {card.to ? (
-        <Link
-          to={card.to}
-          className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
-        >
-          {inner}
-        </Link>
-      ) : (
-        inner
-      )}
-    </div>
+    <span ref={ref} className="dr-lines" data-visible={visible || undefined}>
+      {lines.map((line, i) => (
+        <span key={i} className="dr-lines__mask" style={{ "--i": i }}>
+          <span className="dr-lines__line">{line}</span>
+        </span>
+      ))}
+    </span>
   );
 }
 
@@ -87,131 +81,116 @@ function FrostedCard({ card, index, isVisible, isDesktop, reducedMotion }) {
  */
 export default function ManifestoCardsSection({ manifestoRef, cardsTrackRef }) {
   const reducedMotion = useReducedMotion();
-  const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== "undefined" ? window.innerWidth >= 800 : true
-  );
-  const [visibleCount, setVisibleCount] = useState(reducedMotion ? 7 : 1);
+  const [current, setCurrent] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
-  const pinRef = useRef(null);
+  const featuresRef = useRef(null);
   const [quote] = useState(() => curatedQuotes[0]);
 
+  // lenis.dev FeatureCards: progress runs from (top - 2vh) to (bottom - vh);
+  // floor(progress * (count + 1)) cards are shown.
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const mql = window.matchMedia("(min-width: 800px)");
-    const onChange = () => setIsDesktop(mql.matches);
-    onChange();
-    mql.addEventListener("change", onChange);
-    return () => mql.removeEventListener("change", onChange);
-  }, []);
-
-  useEffect(() => {
-    if (reducedMotion || !isDesktop) {
-      setVisibleCount(7);
+    if (reducedMotion) {
+      setCurrent(STACK_CARDS.length);
       return;
     }
-
-    if (!pinRef.current) return;
-    const st = ScrollTrigger.create({
-      trigger: pinRef.current,
-      start: "top top",
-      end: "bottom bottom",
-      scrub: true,
-      onUpdate: (self) => {
-        const nextCount = Math.min(7, Math.max(1, Math.floor(self.progress * 7.8) + 1));
-        setVisibleCount(nextCount);
-      },
-    });
-    return () => st.kill();
-  }, [reducedMotion, isDesktop]);
+    let last = -1;
+    const update = () => {
+      const el = featuresRef.current;
+      if (!el) return;
+      const vh = window.innerHeight;
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      const end = top + el.offsetHeight - vh;
+      const start = top - 2 * vh;
+      const scroll = useSceneStore.getState().scrollRef.scroll || window.scrollY;
+      const progress = Math.min(1, Math.max(0, (scroll - start) / (end - start || 1)));
+      const next = Math.floor(progress * (STACK_CARDS.length + 1));
+      if (next !== last) {
+        last = next;
+        setCurrent(next);
+      }
+    };
+    update();
+    const remove = Tempus.add(update, { order: 3, label: "feature-cards" });
+    return () => remove?.();
+  }, [reducedMotion]);
 
   return (
     <section
       aria-label="Engineering Manifesto and Core Stack"
       className="relative w-full bg-transparent text-black"
     >
+      {/* lenis.dev: a 150px chalk-to-transparent fade at the top of the white
+          section, so the hand rises out of the portal's white panel softly
+          instead of being cut by a hard edge. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[calc(150*var(--px))] bg-[linear-gradient(#efefef,rgba(239,239,239,0))]"
+      />
       {/* Part A: Editorial Engineering Manifesto */}
       <div ref={manifestoRef} className="dr-layout-block pt-16 md:pt-28 mb-24 md:mb-48">
         <p className="dr-p-l text-black max-w-[26ch]">
-          Engineering resilient backend APIs, isolated{" "}
+          Fast APIs, locked-down{" "}
           <Link
-            to="/work"
+            to="/blog/docker-sandbox-code-execution"
             className="dr-link dr-link--always px-1.5 rounded-[4px] bg-[var(--color-contrast)]/45 text-black hover:bg-[var(--color-contrast)] transition-colors"
           >
-            Docker sandboxes
-          </Link>
-          , and{" "}
+            containers
+          </Link>{" "}
+          and{" "}
           <Link
             to="/blog"
             className="dr-link dr-link--always px-1.5 rounded-[4px] bg-[var(--color-contrast)]/45 text-black hover:bg-[var(--color-contrast)] transition-colors"
           >
             distributed systems
           </Link>{" "}
-          with Python, TypeScript, Redis, and AWS. Crafted for silent reliability.
+          in Python, TypeScript, Redis and AWS. Reliability is the whole vibe.
         </p>
 
-        <p className="dr-p text-black/80 mt-8 md:mt-14 max-w-[52ch]">
-          Hiring for high-ownership engineering or looking to collaborate?{" "}
+        <p className="dr-p text-black mt-8 md:mt-14 max-w-[52ch]">
+          Hiring for a team that actually ships?{" "}
           <Link
             to="/resume"
-            className="dr-link dr-link--always font-bold text-black hover:text-[#b4233b] transition-colors"
+            className="dr-link dr-link--always font-bold text-black hover:text-[var(--color-contrast)] transition-colors"
           >
-            Review my resume
+            Peep the résumé
           </Link>{" "}
           or{" "}
           <Link
             to="/contact"
-            className="dr-link dr-link--always font-bold text-black hover:text-[#b4233b] transition-colors"
+            className="dr-link dr-link--always font-bold text-black hover:text-[var(--color-contrast)] transition-colors"
           >
-            start a conversation
+            slide into my inbox
           </Link>
-          .
+          . I reply fast.
         </p>
       </div>
 
-      {/* Part B: Pinned 7 Diagonal Frosted-Glass Cards */}
+      {/* Part B: lenis.dev FeatureCards, 1:1 */}
       <div
         ref={(node) => {
-          pinRef.current = node;
+          featuresRef.current = node;
           if (cardsTrackRef) cardsTrackRef.current = node;
         }}
-        className={
-          reducedMotion || !isDesktop
-            ? "dr-layout-block pb-20"
-            : "relative md:h-[460svh] pb-12 md:pb-0"
-        }
+        className="dr-features"
       >
-        <div
-          className={
-            reducedMotion || !isDesktop
-              ? "space-y-8"
-              : "md:sticky md:top-0 md:h-[100svh] md:overflow-hidden px-[var(--safe)] pt-[calc(var(--header-height)+16px)] pb-6 relative"
-          }
-        >
-          {/* Top-right Wide Headline (absolute on desktop so cards span full viewport height) */}
-          <div className="mb-8 md:mb-0 md:absolute md:top-[calc(var(--header-height)+16px)] md:right-[var(--safe)] md:text-right md:max-w-lg pointer-events-none z-20">
-            <SplitHeadline as="h2" className="dr-h3 text-black">
-              <span className="block text-black">CORE STACK</span>
-              <span className="block text-[#666666]">&amp; PRINCIPLES</span>
-            </SplitHeadline>
-          </div>
-
-          {/* Diagonal Cascade Container (Desktop) / Grid Fallback (Mobile or Reduced Motion) */}
-          <div
-            className={
-              reducedMotion || !isDesktop
-                ? "grid grid-cols-1 sm:grid-cols-2 gap-4"
-                : "relative md:h-[calc(100svh-var(--header-height)-32px)]"
-            }
-          >
-            {STACK_CARDS.map((card, i) => (
-              <FrostedCard
-                key={card.num}
-                card={card}
-                index={i}
-                isDesktop={isDesktop}
-                reducedMotion={reducedMotion}
-                isVisible={reducedMotion || !isDesktop || i < visibleCount}
+        <div className="dr-features__sticky">
+          <aside className="dr-features__title">
+            <p className="dr-h3">
+              <LineReveal
+                lines={["WHAT I’M", <span key="g" className="text-[var(--color-grey)]">ACTUALLY GOOD AT</span>]}
               />
+            </p>
+          </aside>
+          <div className="relative" style={{ "--count": STACK_CARDS.length }}>
+            {STACK_CARDS.map((card, i) => (
+              <div
+                key={card.key ?? card.label}
+                className="dr-features__slot"
+                data-hidden={i > current - 1 || undefined}
+                style={{ "--i": i }}
+              >
+                <FeatureCard number={i + 1} text={card.label} to={card.to} />
+              </div>
             ))}
           </div>
         </div>
@@ -224,16 +203,16 @@ export default function ManifestoCardsSection({ manifestoRef, cardsTrackRef }) {
       >
         <div className="dr-layout-grid !px-0 gap-y-12 items-start">
           <div className="col-span-full md:col-span-4 space-y-6">
-            <h2 className="dr-h3 text-black">FREQUENTLY ASKED</h2>
-            <p className="dr-p-r text-black/75 max-w-[38ch]">
-              Common questions around backend architecture, distributed systems consulting,
-              and timezone collaboration.
+            <h2 className="dr-h3 text-black">ASK ME ANYTHING</h2>
+            <p className="dr-p-r text-black max-w-[38ch]">
+              The stuff recruiters usually DM me about, answered up front so we can skip the
+              small talk.
             </p>
             <blockquote className="pt-6 border-t border-black/15 space-y-2">
-              <p className="font-mono text-xs md:text-sm text-black/85 italic leading-relaxed">
+              <p className="font-mono text-xs md:text-sm text-black italic leading-relaxed">
                 "{quote.text}"
               </p>
-              <footer className="dr-p-xs text-black/55">{quote.author}</footer>
+              <footer className="dr-p-xs text-black">{quote.author}</footer>
             </blockquote>
           </div>
 
@@ -248,7 +227,7 @@ export default function ManifestoCardsSection({ manifestoRef, cardsTrackRef }) {
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                     className="w-full flex items-start justify-between gap-4 text-left cursor-pointer group"
                   >
-                    <span className="dr-p font-semibold text-black group-hover:text-[#b4233b] transition-colors">
+                    <span className="dr-p font-semibold text-black group-hover:text-[var(--color-contrast)] transition-colors">
                       {item.question}
                     </span>
                     <span
@@ -264,7 +243,7 @@ export default function ManifestoCardsSection({ manifestoRef, cardsTrackRef }) {
                     style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
                   >
                     <div className="overflow-hidden">
-                      <p className="dr-p-r text-black/80 pt-3 pr-8 max-w-[65ch]">
+                      <p className="dr-p-r text-black pt-3 pr-8 max-w-[65ch]">
                         {item.answer}
                       </p>
                     </div>

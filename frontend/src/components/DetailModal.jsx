@@ -58,7 +58,7 @@ const DetailModal = ({
               )}
             </div>
             {activeSubtitle && (
-              <DialogDescription className="text-sm text-[#8c8c8c]">
+              <DialogDescription className="text-sm text-[var(--color-grey)]">
                 {activeSubtitle}
               </DialogDescription>
             )}
@@ -100,7 +100,7 @@ const DetailModal = ({
                     <h4 className="text-sm font-semibold text-[#efefef]">
                       {it.name || it.title}
                     </h4>
-                    <p className="text-xs text-[#8c8c8c] mt-1">
+                    <p className="text-xs text-[var(--color-grey)] mt-1">
                       {it.detail || it.takeaway || it.note || it.type}
                     </p>
                   </div>

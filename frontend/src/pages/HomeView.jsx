@@ -30,34 +30,49 @@ export default function HomeView() {
   const cardsTrackRef = useRef(null);
 
   useEffect(() => {
+    // Same ten thresholds lenis.dev registers (website/pages/home), mapped onto
+    // our sections, so its original arm keyframes line up 1:1.
     const measureThresholds = () => {
-      const getTop = (el) => (el ? el.getBoundingClientRect().top + window.scrollY : 0);
-      const getBottom = (el) =>
-        el ? el.getBoundingClientRect().bottom + window.scrollY : 0;
-
+      const rect = (el) => {
+        if (!el) return { top: 0, height: 0 };
+        const r = el.getBoundingClientRect();
+        return { top: r.top + window.scrollY, height: r.height };
+      };
       const vh = window.innerHeight || 816;
-      const whyStart = Math.max(200, getTop(philosophyRef.current) - vh * 0.25);
-      const whyEnd = Math.max(whyStart + 400, getBottom(philosophyRef.current) - vh * 0.7);
-      const cardsStart = Math.max(whyEnd + 200, getTop(showcaseRef.current) - vh * 0.2);
-      const cardsEnd = Math.max(cardsStart + 400, getBottom(showcaseRef.current) - vh * 0.6);
-      const portalEnd = Math.max(cardsEnd + 200, getTop(portalEndRef.current));
-      const lightStart = Math.max(portalEnd + 100, getTop(lightStartRef.current));
-      const manifesto = Math.max(lightStart + 100, getTop(manifestoRef.current) - vh * 0.2);
-      const maxScroll = Math.max(
-        manifesto + 600,
-        document.documentElement.scrollHeight - vh
-      );
+      const why = rect(philosophyRef.current);
+      const cards = rect(showcaseRef.current);
+      const white = rect(manifestoRef.current?.closest("section") ?? manifestoRef.current);
+      const features = rect(cardsTrackRef.current);
+      const inUse = rect(document.getElementById("faq") ?? document.querySelector("footer"));
+      const limit = document.documentElement.scrollHeight - vh;
+
+      // Keep them strictly increasing so the rig never divides by zero.
+      const raw = [
+        0,
+        why.top - vh / 2,
+        why.top - vh / 2 + why.height,
+        cards.top - vh / 2,
+        cards.top - vh / 2 + cards.height,
+        cards.top - vh / 2 + cards.height + vh,
+        white.top - vh,
+        features.top,
+        inUse.top,
+        limit,
+      ];
+      for (let i = 1; i < raw.length; i++) raw[i] = Math.max(raw[i], raw[i - 1] + 1);
+      const [top, whyStart, whyEnd, cardsStart, cardsEnd, redEnd, lightStart, featuresTop, inUseTop, end] = raw;
 
       useSceneStore.getState().setThresholds({
-        top: 0,
+        top,
         whyStart,
         whyEnd,
         cardsStart,
         cardsEnd,
-        portalEnd,
+        redEnd,
         lightStart,
-        manifesto,
-        end: maxScroll,
+        features: featuresTop,
+        inUse: inUseTop,
+        end,
       });
     };
 
@@ -65,11 +80,15 @@ export default function HomeView() {
     const ro = new ResizeObserver(measureThresholds);
     ro.observe(document.body);
     window.addEventListener("resize", measureThresholds);
+    // Late layout shifts (webfonts, lazy images) move every section: re-measure.
+    window.addEventListener("load", measureThresholds);
+    document.fonts?.ready.then(measureThresholds);
 
     return () => {
       cancelAnimationFrame(rafId);
       ro.disconnect();
       window.removeEventListener("resize", measureThresholds);
+      window.removeEventListener("load", measureThresholds);
     };
   }, []);
 

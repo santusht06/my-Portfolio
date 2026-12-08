@@ -17,7 +17,6 @@ export default function Footer({ fullViewport = false }) {
       external: true,
     },
     { label: "EMAIL", href: `mailto:${profileData.email}`, external: false },
-    { label: "WORK", to: "/work" },
     { label: "BLOG", to: "/blog" },
     { label: "RESUME", to: "/resume" },
     { label: "FAQ", href: "/#faq" },
@@ -35,8 +34,8 @@ export default function Footer({ fullViewport = false }) {
         {/* Top-left mega headline */}
         <div className="col-span-full md:col-span-7">
           <h2 className={fullViewport ? "dr-vh-h1" : "dr-h2"}>
-            <span className="block text-[var(--color-secondary)]">READY TO</span>
-            <span className="block text-[var(--color-contrast)]">SHIP AT SCALE</span>
+            <span className="block text-[var(--color-secondary)]">OK, LET&apos;S</span>
+            <span className="block text-[var(--color-contrast)]">COOK</span>
           </h2>
         </div>
 
@@ -44,18 +43,13 @@ export default function Footer({ fullViewport = false }) {
         <div className="col-span-full md:col-start-5 md:col-span-8 self-end text-left md:text-right">
           <p className={fullViewport ? "dr-vh-h1" : "dr-h3"}>
             <span className="block text-[var(--color-secondary)]">BACKEND, CLOUD</span>
-            <span className="block text-[var(--color-secondary)]">&amp; SYSTEMS WORK</span>
+            <span className="block text-[var(--color-secondary)]">&amp; ZERO DRAMA</span>
           </p>
         </div>
 
         {/* Action CTA */}
         <div className="col-span-full md:col-span-5 self-end">
-          <ActionPill
-            to="/contact"
-            label="GET IN TOUCH"
-            hoverLabel="START A PROJECT"
-            icon={<FiArrowUpRight />}
-          />
+          <ActionPill to="/contact" label="SLIDE INTO MY INBOX" icon={<FiArrowUpRight />} />
         </div>
       </div>
 

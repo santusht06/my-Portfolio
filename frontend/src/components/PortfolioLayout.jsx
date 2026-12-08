@@ -42,7 +42,7 @@ export default function PortfolioLayout() {
   return (
     <div
       data-theme={activeTheme}
-      className="relative min-h-[100svh] w-full max-w-full overflow-x-clip bg-[var(--color-primary)] text-[var(--color-secondary)] transition-colors duration-500"
+      className="relative min-h-[100svh] w-full max-w-full overflow-x-clip bg-[var(--color-primary)] text-[var(--color-secondary)]"
     >
       {/* Unified Tempus + Lenis + GSAP ScrollTrigger engine */}
       <ScrollEngine progressBarRef={progressBarRef} />
@@ -71,7 +71,9 @@ export default function PortfolioLayout() {
 
       {/* Active Route View */}
       <main className="relative z-10 w-full min-h-[100svh]">
-        <Outlet />
+        <Suspense fallback={null}>
+          <Outlet />
+        </Suspense>
       </main>
 
       {/* Global Command Palette (⌘K) */}

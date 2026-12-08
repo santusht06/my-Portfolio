@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import {
   FiSearch,
   FiHome,
-  FiBriefcase,
   FiBookOpen,
   FiFileText,
   FiGithub,
@@ -18,7 +17,7 @@ import {
   Dialog,
   DialogPanel,
 } from "@/components/animate-ui/components/headless/dialog";
-import { experiences, projects, profileData } from "../data/portfolioData";
+import { experiences, profileData } from "../data/portfolioData";
 import { useSelector, useDispatch } from "react-redux";
 import { selectBlogs, fetchBlogs } from "@/store/slices/blogsSlice";
 
@@ -68,7 +67,6 @@ export const CommandPalette = ({ isOpen, onClose }) => {
   const navItems = useMemo(
     () => [
       { id: "nav-home", label: "Home", path: "/", icon: FiHome },
-      { id: "nav-work", label: "Systems Work & Experience", path: "/work", icon: FiBriefcase },
       { id: "nav-blog", label: "Engineering Field Notes", path: "/blog", icon: FiBookOpen },
       { id: "nav-resume", label: "Resume (PDF)", path: "/resume", icon: FiFileText },
       { id: "nav-contact", label: "Contact", path: "/contact", icon: FiMail },
@@ -154,16 +152,6 @@ export const CommandPalette = ({ isOpen, onClose }) => {
     );
   }, [query]);
 
-  const filteredProjects = useMemo(() => {
-    if (!query) return projects.slice(0, 4);
-    const q = query.toLowerCase();
-    return projects.filter(
-      (p) =>
-        p.title.toLowerCase().includes(q) ||
-        p.stack?.some((s) => s.toLowerCase().includes(q))
-    );
-  }, [query]);
-
   const filteredBlogs = useMemo(() => {
     if (!query) return allBlogs.slice(0, 5);
     const q = query.toLowerCase();
@@ -184,10 +172,7 @@ export const CommandPalette = ({ isOpen, onClose }) => {
       items.push({ id: act.id, onSelect: act.action })
     );
     filteredExperiences.forEach((exp) =>
-      items.push({ id: `exp-${exp.company}`, onSelect: () => handleNavigate("/work") })
-    );
-    filteredProjects.forEach((proj) =>
-      items.push({ id: `proj-${proj.title}`, onSelect: () => handleNavigate("/work") })
+      items.push({ id: `exp-${exp.company}`, onSelect: () => handleNavigate("/resume") })
     );
     filteredBlogs.forEach((post) =>
       items.push({ id: `blog-${post.id}`, onSelect: () => handleNavigate(`/blog/${post.id}`) })
@@ -197,7 +182,6 @@ export const CommandPalette = ({ isOpen, onClose }) => {
     filteredNavItems,
     filteredQuickActions,
     filteredExperiences,
-    filteredProjects,
     filteredBlogs,
     handleNavigate,
   ]);
@@ -269,12 +253,12 @@ export const CommandPalette = ({ isOpen, onClose }) => {
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search query"
-              className="text-[#8c8c8c] hover:text-[#efefef] p-1 cursor-pointer transition-colors"
+              className="text-[var(--color-grey)] hover:text-[#efefef] p-1 cursor-pointer transition-colors"
             >
               <FiX className="text-sm" />
             </button>
           ) : (
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-[#8c8c8c] bg-white/5 border border-white/15 rounded-[4px]">
+            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-[var(--color-grey)] bg-white/5 border border-white/15 rounded-[4px]">
               ESC
             </kbd>
           )}
@@ -290,15 +274,15 @@ export const CommandPalette = ({ isOpen, onClose }) => {
               <p className="text-sm font-medium text-[#efefef]">
                 No matches for <span className="font-mono text-[#ff98a2]">"{query}"</span>
               </p>
-              <p className="text-xs text-[#8c8c8c] mt-1.5">
-                Try searching for FastAPI, Redis, Docker, HealOps, or Resume.
+              <p className="text-xs text-[var(--color-grey)] mt-1.5">
+                Try searching for FastAPI, Redis, Docker, or Resume.
               </p>
             </div>
           ) : (
             <>
               {filteredNavItems.length > 0 && (
                 <div className="py-1">
-                  <div className="px-3 py-1.5 dr-p-xs text-[#8c8c8c]">Navigation</div>
+                  <div className="px-3 py-1.5 dr-p-xs text-[var(--color-grey)]">Navigation</div>
                   {filteredNavItems.map((item) => {
                     const idx = currentItemIndex++;
                     const isSelected = idx === selectedIndex;
@@ -335,7 +319,7 @@ export const CommandPalette = ({ isOpen, onClose }) => {
 
               {filteredQuickActions.length > 0 && (
                 <div className="py-1">
-                  <div className="px-3 py-1.5 dr-p-xs text-[#8c8c8c]">Quick Actions</div>
+                  <div className="px-3 py-1.5 dr-p-xs text-[var(--color-grey)]">Quick Actions</div>
                   {filteredQuickActions.map((act) => {
                     const idx = currentItemIndex++;
                     const isSelected = idx === selectedIndex;
@@ -372,7 +356,7 @@ export const CommandPalette = ({ isOpen, onClose }) => {
 
               {filteredExperiences.length > 0 && (
                 <div className="py-1">
-                  <div className="px-3 py-1.5 dr-p-xs text-[#8c8c8c]">Experience</div>
+                  <div className="px-3 py-1.5 dr-p-xs text-[var(--color-grey)]">Experience</div>
                   {filteredExperiences.map((exp) => {
                     const idx = currentItemIndex++;
                     const isSelected = idx === selectedIndex;
@@ -381,7 +365,7 @@ export const CommandPalette = ({ isOpen, onClose }) => {
                         type="button"
                         key={`exp-${exp.company}`}
                         ref={isSelected ? selectedItemRef : null}
-                        onClick={() => handleNavigate("/work")}
+                        onClick={() => handleNavigate("/resume")}
                         onMouseEnter={() => setSelectedIndex(idx)}
                         className={`w-full flex items-center justify-between px-3 py-2 rounded-[8px] text-sm transition-colors duration-100 text-left cursor-pointer ${
                           isSelected
@@ -391,7 +375,7 @@ export const CommandPalette = ({ isOpen, onClose }) => {
                       >
                         <div>
                           <span className="font-medium">{exp.company}</span>
-                          <span className={`text-xs ml-2 ${isSelected ? "text-black/75" : "text-[#8c8c8c]"}`}>
+                          <span className={`text-xs ml-2 ${isSelected ? "text-black" : "text-[var(--color-grey)]"}`}>
                             ({exp.role})
                           </span>
                         </div>
@@ -404,45 +388,10 @@ export const CommandPalette = ({ isOpen, onClose }) => {
                 </div>
               )}
 
-              {filteredProjects.length > 0 && (
-                <div className="py-1">
-                  <div className="px-3 py-1.5 dr-p-xs text-[#8c8c8c]">Systems Projects</div>
-                  {filteredProjects.map((proj) => {
-                    const idx = currentItemIndex++;
-                    const isSelected = idx === selectedIndex;
-                    return (
-                      <button
-                        type="button"
-                        key={`proj-${proj.title}`}
-                        ref={isSelected ? selectedItemRef : null}
-                        onClick={() => handleNavigate("/work")}
-                        onMouseEnter={() => setSelectedIndex(idx)}
-                        className={`w-full flex items-center justify-between px-3 py-2 rounded-[8px] text-sm transition-colors duration-100 text-left cursor-pointer ${
-                          isSelected
-                            ? "bg-[#ff98a2] text-black font-semibold"
-                            : "text-[#efefef]/85 hover:bg-white/5"
-                        }`}
-                      >
-                        <div className="truncate pr-3">
-                          <span className="font-medium truncate block">{proj.title}</span>
-                          <span
-                            className={`text-[11px] font-mono truncate block ${
-                              isSelected ? "text-black/75" : "text-[#8c8c8c]"
-                            }`}
-                          >
-                            {proj.stack?.slice(0, 4).join(", ")}
-                          </span>
-                        </div>
-                        <span className="text-xs font-mono shrink-0">View</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
 
               {filteredBlogs.length > 0 && (
                 <div className="py-1">
-                  <div className="px-3 py-1.5 dr-p-xs text-[#8c8c8c]">Engineering Notes</div>
+                  <div className="px-3 py-1.5 dr-p-xs text-[var(--color-grey)]">Engineering Notes</div>
                   {filteredBlogs.map((post) => {
                     const idx = currentItemIndex++;
                     const isSelected = idx === selectedIndex;
@@ -463,7 +412,7 @@ export const CommandPalette = ({ isOpen, onClose }) => {
                           <span className="font-medium truncate block">{post.title}</span>
                           <span
                             className={`text-xs truncate block ${
-                              isSelected ? "text-black/75" : "text-[#8c8c8c]"
+                              isSelected ? "text-black" : "text-[var(--color-grey)]"
                             }`}
                           >
                             {post.subtitle}
@@ -481,7 +430,7 @@ export const CommandPalette = ({ isOpen, onClose }) => {
           )}
         </div>
 
-        <div className="px-4 py-2.5 bg-[#060606] border-t border-white/10 flex items-center justify-between text-[11px] text-[#8c8c8c] font-mono select-none">
+        <div className="px-4 py-2.5 bg-[#060606] border-t border-white/10 flex items-center justify-between text-[11px] text-[var(--color-grey)] font-mono select-none">
           <div className="flex items-center gap-2">
             <span>↑↓ Navigate</span>
             <span>·</span>

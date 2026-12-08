@@ -3,16 +3,15 @@ import { Link, useLocation } from "react-router-dom";
 import { FiSearch } from "react-icons/fi";
 import { useSceneStore } from "@/store/sceneStore";
 import { cn } from "@/lib/utils";
+import BrandMark from "@/components/BrandMark";
 
 const NAV_LEFT = [
-  { label: "WORK", path: "/work" },
   { label: "BLOG", path: "/blog" },
   { label: "RESUME", path: "/resume" },
 ];
 
 const ALL_MOBILE_LINKS = [
   { label: "HOME", path: "/" },
-  { label: "WORK", path: "/work" },
   { label: "BLOG", path: "/blog" },
   { label: "RESUME", path: "/resume" },
   { label: "CONTACT", path: "/contact" },
@@ -34,9 +33,6 @@ export default function TopNav({ onOpenCommand }) {
 
   const isRouteActive = (path) => {
     if (path === "/") return location.pathname === "/";
-    if (path === "/work") {
-      return location.pathname === "/work" || location.pathname === "/projects";
-    }
     return location.pathname === path || location.pathname.startsWith(`${path}/`);
   };
 
@@ -45,7 +41,7 @@ export default function TopNav({ onOpenCommand }) {
       {/* Gradient-masked frosted backdrop sibling */}
       <div
         aria-hidden="true"
-        className="dr-header-backdrop pointer-events-none fixed top-0 left-0 right-0 z-30 h-[calc(var(--header-height)+18px)]"
+        className="dr-header-backdrop pointer-events-none fixed top-0 left-0 right-0 z-30 h-[var(--header-height)]"
       />
 
       <header className="fixed top-0 left-0 right-0 z-40 h-[var(--header-height)] flex items-center">
@@ -82,23 +78,7 @@ export default function TopNav({ onOpenCommand }) {
               aria-label="Santusht Kotai Home"
               className="size-9 rounded-[4px] bg-[var(--color-contrast)] p-1.5 flex items-center justify-center transition-transform duration-300 ease-[var(--ease-out-expo)] hover:scale-105 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-secondary)]"
             >
-              <svg
-                viewBox="0 0 32 32"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-full h-full"
-                aria-hidden="true"
-              >
-                {/* Geometric S + K interlocking emblem matching Lenis square badge weight */}
-                <path
-                  d="M4 6H15V10.5H8.5V14H15V26H4V21.5H10.5V18H4V6Z"
-                  fill="#000000"
-                />
-                <path
-                  d="M17.5 6H22V14L27.5 6H31L24.8 15.6L31 26H27L22 17.6V26H17.5V6Z"
-                  fill="#000000"
-                />
-              </svg>
+              <BrandMark className="size-full text-black" />
             </Link>
           </div>
 
@@ -150,10 +130,7 @@ export default function TopNav({ onOpenCommand }) {
               aria-label="Santusht Kotai Home"
               className="size-9 rounded-[4px] bg-[var(--color-contrast)] p-1.5 flex items-center justify-center"
             >
-              <svg viewBox="0 0 32 32" fill="none" className="w-full h-full" aria-hidden="true">
-                <path d="M4 6H15V10.5H8.5V14H15V26H4V21.5H10.5V18H4V6Z" fill="#000000" />
-                <path d="M17.5 6H22V14L27.5 6H31L24.8 15.6L31 26H27L22 17.6V26H17.5V6Z" fill="#000000" />
-              </svg>
+              <BrandMark className="size-full text-black" />
             </Link>
           </div>
 

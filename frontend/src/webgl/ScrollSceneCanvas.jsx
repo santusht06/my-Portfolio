@@ -35,20 +35,11 @@ export default function ScrollSceneCanvas({ isHome = true }) {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 h-[100svh] w-full pointer-events-none z-0 overflow-hidden transition-colors duration-500"
+      className="fixed inset-0 h-[100svh] w-full pointer-events-none z-0 overflow-hidden"
       style={{
         backgroundColor: isLight ? "var(--color-white)" : "var(--color-black)",
       }}
     >
-      {/* Bottom radial pink glow behind Hero & dark sections */}
-      <div
-        className="pointer-events-none absolute left-1/2 bottom-0 w-[200vw] h-[100vw] -translate-x-1/2 translate-y-[52vh] transition-opacity duration-700"
-        style={{
-          background: "radial-gradient(var(--color-contrast), transparent 68%)",
-          opacity: isLight ? 0.14 : 0.46,
-        }}
-      />
-
       <Canvas
         orthographic
         dpr={[1, 2]}
@@ -62,6 +53,10 @@ export default function ScrollSceneCanvas({ isHome = true }) {
           <SculptureRig isHome={isHome} />
         </Suspense>
       </Canvas>
+
+      {/* lenis.dev's glow: a 200vw x 100vw pink radial pushed half a screen down,
+          painted ON TOP of the canvas at 50% so it tints the chrome arm too. */}
+      <div className="pointer-events-none absolute top-0 left-1/2 h-[100vw] w-[200vw] -translate-x-1/2 translate-y-[50vh] opacity-50 bg-[radial-gradient(var(--color-pink),var(--color-pink-transparent)_70%)]" />
     </div>
   );
 }

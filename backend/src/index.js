@@ -1,5 +1,5 @@
 import { sendGmailSmtp } from "./smtpClient.js";
-import { clientHTML, ownerNotificationHTML } from "./emailTemplates.js";
+import { renderClientEmail, renderOwnerEmail } from "./emailTemplates.js";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -295,11 +295,7 @@ export default {
 
               // Send Notification Email to Owner
               try {
-                const ownerHtml = ownerNotificationHTML
-                  .replace(/{{clientName}}/g, name)
-                  .replace(/{{clientEmail}}/g, email)
-                  .replace(/{{clientPhone}}/g, phone || "Not provided")
-                  .replace(/{{clientMessage}}/g, message);
+                const ownerHtml = renderOwnerEmail({ name, email, phone, message });
 
                 await sendGmailSmtp({
                   user: emailUser,
@@ -307,7 +303,7 @@ export default {
                   from: `"Santusht Portfolio" <${emailUser}>`,
                   to: emailUser,
                   replyTo: email,
-                  subject: `${name} contacted you via your portfolio`,
+                  subject: `New inquiry from ${String(name).replace(/[\r\n]+/g, " ").slice(0, 80)}`,
                   html: ownerHtml,
                 });
                 console.log(`[Email Success]: Notification sent to owner (${emailUser})`);
@@ -317,8 +313,7 @@ export default {
 
               // Send Autoresponder Email to Client
               try {
-                const formattedName = name && name.trim() ? name.trim() : "there";
-                const autoresponderHtml = clientHTML.replace(/{{clientName}}/g, formattedName);
+                const autoresponderHtml = renderClientEmail({ name });
 
                 await sendGmailSmtp({
                   user: emailUser,
@@ -326,7 +321,7 @@ export default {
                   from: `"Santusht Kotai" <${emailUser}>`,
                   to: email,
                   replyTo: emailUser,
-                  subject: "Thank you for reaching out — Santusht Kotai",
+                  subject: "Got your message — Santusht Kotai",
                   html: autoresponderHtml,
                 });
                 console.log(`[Email Success]: Autoresponder sent to client (${email})`);

@@ -3,9 +3,9 @@ import SplitHeadline from "@/components/SplitHeadline";
 import { profileData, experiences, achievements } from "@/data/portfolioData";
 
 /**
- * Section 2: Sticky 2-Column Narrative ("Why scale & resilience?").
- * Left column pins sticky SplitText display title while right column walks
- * through production experience, sandbox security, and algorithmic craft.
+ * Section 2: Sticky 2-Column Narrative ("Why my APIs don't flinch").
+ * Left column pins the display title while the right column walks through
+ * experience, security habits and algorithmic craft.
  */
 export default function PhilosophySection({ sectionRef }) {
   const lowebuys = experiences[0];
@@ -26,18 +26,20 @@ export default function PhilosophySection({ sectionRef }) {
             id="philosophy-heading"
             className="dr-h2 text-[var(--color-secondary)]"
           >
-            ENGINEERED
+            WHY MY
             <br />
-            FOR SCALE &amp;
+            APIS DON&apos;T
             <br />
-            RESILIENCE
+            FLINCH
           </SplitHeadline>
         </div>
 
         {/* Right Scrolling Deep Narrative Column */}
         <div className="col-span-full md:col-start-7 md:col-span-5 md:mt-40 flex flex-col gap-16 md:gap-48">
           <p className="dr-p text-[var(--color-secondary)] max-w-[46ch]">
-            {profileData.summary}
+            I&apos;m {profileData.name.split(" ")[0]}, a backend engineer who takes slow endpoints
+            personally. Python, TypeScript, Postgres, Redis, AWS: I build the boring-on-purpose
+            infrastructure that keeps working while everyone else is asleep.
           </p>
 
           <article className="space-y-4 max-w-[46ch]">
@@ -48,7 +50,9 @@ export default function PhilosophySection({ sectionRef }) {
               {lowebuys.company} · {lowebuys.role}
             </h3>
             <p className="dr-p text-[var(--color-secondary)]">
-              {lowebuys.bullets[0]} {lowebuys.bullets[1]}
+              Shipping customer-facing tools on TypeScript, React, TanStack Start and Cloudflare
+              Workers. Edge-rendered, fast from anywhere, and built hand in hand with the North
+              America team. Night shift from IST, zero complaints.
             </p>
           </article>
 
@@ -57,36 +61,34 @@ export default function PhilosophySection({ sectionRef }) {
               {fortySeven.period} · {fortySeven.location}
             </p>
             <h3 className="dr-h4 text-[var(--color-contrast)]">
-              {fortySeven.company} · BACKEND SYSTEMS
+              {fortySeven.company} · THE BACKEND ARC
             </h3>
             <p className="dr-p text-[var(--color-secondary)]">
-              {fortySeven.bullets[0]} {fortySeven.bullets[1]}
+              Shipped 25+ REST APIs on FastAPI, PostgreSQL and SQLAlchemy, then put them on AWS
+              with Docker, Kubernetes and GitHub Actions. Composite indexes, connection pooling and
+              Redis caching kept every query snappy.
             </p>
           </article>
 
           <article className="space-y-4 max-w-[46ch]">
             <h3 className="dr-h4 text-[var(--color-contrast)]">
-              SANDBOXED SECURITY BY DEFAULT
+              SECURE BY DEFAULT, NOT BY VIBES
             </h3>
             <p className="dr-p text-[var(--color-secondary)]">
-              Built isolated non-root Docker execution sandboxes across 10 language
-              runtimes, OAuth 2.0 + RBAC controls, Redis Streams task leasing, and
-              PostgreSQL composite indexing with{" "}
-              <code className="font-mono whitespace-nowrap text-[0.88em] px-2 py-0.5 rounded-[4px] bg-white/10 text-[var(--color-contrast)]">
-                --cap-drop=ALL
-              </code>{" "}
-              isolation.
+              OAuth 2.0, JWT, granular RBAC and rate limiting, lined up against the OWASP Top 10.
+              If an endpoint doesn&apos;t need access, it doesn&apos;t get it. Least privilege is
+              basically my whole personality.
             </p>
           </article>
 
           <article className="space-y-4 max-w-[46ch]">
             <h3 className="dr-h4 text-[var(--color-contrast)]">
-              ALGORITHMIC &amp; OPEN-SOURCE RIGOR
+              CERTIFIED PROBLEM SOLVER
             </h3>
             <p className="dr-p text-[var(--color-secondary)]">
-              {achievements[1].badge} on LeetCode with 500+ solved problems across
-              graphs and dynamic programming, and first-prize winner at{" "}
-              {achievements[0].title} ({achievements[0].badge}).
+              LeetCode {achievements[1].badge} with 500+ problems solved across graphs and
+              dynamic programming. Also took first prize at the {achievements[0].title} (
+              {achievements[0].badge}). Lowkey competitive, highkey consistent.
             </p>
           </article>
         </div>

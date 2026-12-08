@@ -31,17 +31,11 @@ const NotFoundView = () => {
         <p className="dr-p-xs text-[var(--color-contrast)] mb-3">ERROR 404</p>
         <h1 className="dr-h1 text-[var(--color-secondary)] mb-4">SIGNAL LOST</h1>
         <p className="dr-p text-[var(--color-muted)] max-w-[46ch] mb-8">
-          The route you requested does not exist or has been archived. Return home or jump directly to engineering work and field notes.
+          This page ghosted you. It either never existed or got archived. Head home, read the blog, or check the résumé instead.
         </p>
 
         <div className="flex flex-wrap items-center gap-4 mb-16">
           <ActionPill to="/" label="RETURN HOME" icon={<FiArrowLeft />} />
-          <Link
-            to="/work"
-            className="dr-link dr-cta text-[var(--color-secondary)] hover:text-[var(--color-contrast)]"
-          >
-            SYSTEMS WORK
-          </Link>
           <Link
             to="/blog"
             className="dr-link dr-cta text-[var(--color-secondary)] hover:text-[var(--color-contrast)]"

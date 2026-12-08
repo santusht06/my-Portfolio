@@ -185,7 +185,7 @@ export default function BlogPostView() {
           {post.subtitle}
         </p>
 
-        <div className="flex items-center gap-3 sm:gap-4 text-xs font-mono text-[#8c8c8c] pb-6 border-b border-white/15 mb-8 flex-wrap">
+        <div className="flex items-center gap-3 sm:gap-4 text-xs font-mono text-[var(--color-grey)] pb-6 border-b border-white/15 mb-8 flex-wrap">
           <span className="flex items-center gap-1.5">
             <FiCalendar />
             {post.date}
@@ -303,7 +303,7 @@ export default function BlogPostView() {
           >
             <h2
               id="related-articles-heading"
-              className="dr-p-xs text-[#8c8c8c] mb-4"
+              className="dr-p-xs text-[var(--color-grey)] mb-4"
             >
               RELATED ENGINEERING NOTES
             </h2>
@@ -318,11 +318,11 @@ export default function BlogPostView() {
                       <span className="block text-sm sm:text-base font-semibold text-[#efefef] group-hover:text-[#ff98a2] transition-colors">
                         {r.title}
                       </span>
-                      <span className="block text-xs sm:text-sm text-[#8c8c8c] mt-1">
+                      <span className="block text-xs sm:text-sm text-[var(--color-grey)] mt-1">
                         {r.subtitle}
                       </span>
                     </span>
-                    <FiArrowRight className="mt-1 shrink-0 text-[#8c8c8c] group-hover:translate-x-1 group-hover:text-[#ff98a2] transition-transform" />
+                    <FiArrowRight className="mt-1 shrink-0 text-[var(--color-grey)] group-hover:translate-x-1 group-hover:text-[#ff98a2] transition-transform" />
                   </Link>
                 </li>
               ))}
