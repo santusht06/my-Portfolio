@@ -10,7 +10,7 @@
  * Keep this file free of JSX, aliases ("@/") and browser globals so it stays
  * importable from plain Node ESM.
  */
-import { profileData, education, blogs, faqData } from "../data/portfolioData.js";
+import { profileData, education, faqData } from "../data/portfolioData.js";
 
 export const SITE_URL = "https://santusht.online";
 export const SITE_NAME = "Santusht Kotai";
@@ -24,8 +24,29 @@ export const FAVICON_512 = `${SITE_URL}/favicon-512x512.png`;
 
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
-export const SITELINKS_ID = `${SITE_URL}/#sitelinks`;
 export const FAQ_ID = `${SITE_URL}/#faqpage`;
+
+/** IndexNow key; the same value is served at /<key>.txt to prove ownership. */
+export const INDEXNOW_KEY = "5d7ccc62311638d4a9795fd4e6a52f06";
+
+/* -------------------------------------------------------------------------- */
+/* Post registry                                                              */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Blog posts live in Supabase, not in portfolioData. The build (prerender.js)
+ * registers the fetched list with setPosts(); in the browser the prerendered
+ * pages inline it as window.__INITIAL_BLOGS__, so runtime metadata matches.
+ */
+let POSTS =
+  typeof window !== "undefined" && Array.isArray(window.__INITIAL_BLOGS__)
+    ? window.__INITIAL_BLOGS__
+    : [];
+
+export const setPosts = (posts) => {
+  POSTS = Array.isArray(posts) ? posts : [];
+};
+export const getPosts = () => POSTS;
 
 /* -------------------------------------------------------------------------- */
 /* URL helpers                                                                */
@@ -75,13 +96,26 @@ export const brandTitle = (title) => {
   return title.length + suffix.length <= 62 ? `${title}${suffix}` : title;
 };
 
-/** Plain visible text of an article (for wordCount + static HTML). */
+/** Plain visible text of an article (for wordCount). Handles both section shapes. */
 export const getPostText = (post) => {
   const s = post?.sections;
-  if (!s) return post?.content || "";
-  return [s.tldr, s.problem, s.rootCause, s.solution, ...(s.takeaways || [])]
-    .filter(Boolean)
-    .join(" ");
+  const items = Array.isArray(s) ? s : Array.isArray(s?.items) ? s.items : null;
+  if (items) {
+    return [post.overview, s?.tldr, ...items.flatMap((x) => [x.heading, x.body || x.content, x.callout])]
+      .filter(Boolean)
+      .join(" ");
+  }
+  if (s && typeof s === "object") {
+    return [s.tldr, s.problem, s.rootCause, s.solution, ...(s.takeaways || [])].filter(Boolean).join(" ");
+  }
+  return post?.content || "";
+};
+
+/** Absolute URL for an image path, or null. */
+const absoluteImage = (src) => {
+  if (!src || typeof src !== "string") return null;
+  if (/^https?:\/\//.test(src)) return src;
+  return `${SITE_URL}${src.startsWith("/") ? "" : "/"}${src}`;
 };
 
 /* -------------------------------------------------------------------------- */
@@ -90,30 +124,30 @@ export const getPostText = (post) => {
 
 export const PAGES = {
   "/": {
-    title: "Santusht Kotai — Software Engineer & Systems Architect",
+    title: "Santusht Kotai — Backend & Distributed Systems Engineer",
     description:
-      "Santusht Kotai is a software engineer from Indore, India, building FastAPI microservices, TypeScript apps, and containerized cloud infrastructure.",
-    h1: "Santusht Kotai — Software Engineer & Systems Architect",
+      "Santusht Kotai is a backend engineer from Indore, India, building FastAPI microservices, TypeScript apps on Cloudflare Workers, and secure AWS infrastructure.",
+    h1: "Santusht Kotai — Backend & Distributed Systems Engineer",
     breadcrumb: "Home",
   },
   "/blog": {
-    title: "Engineering Blog: Incidents, ADRs & Deep Dives — Santusht Kotai",
+    title: "Engineering Blog: Post-Mortems & ADRs — Santusht Kotai",
     description:
-      "In-depth post-mortems, architecture decision records, Redis engines, Docker sandboxes, and distributed systems deep dives from production.",
+      "Production post-mortems, architecture decision records and deep dives on FastAPI, Redis, PostgreSQL, Docker sandboxes and distributed systems.",
     h1: "Engineering Blog & Field Notes",
     breadcrumb: "Blog",
   },
   "/resume": {
-    title: "Resume — Santusht Kotai | Software Engineer",
+    title: "Resume — Santusht Kotai, Backend Software Engineer",
     description:
-      "Technical resume of Santusht Kotai: Software Engineer experienced in FastAPI, TypeScript, React, PostgreSQL, Redis, Docker, AWS, and Cloudflare Workers.",
+      "Resume of Santusht Kotai, backend software engineer: FastAPI, TypeScript, React, PostgreSQL, Redis, Docker, Kubernetes, AWS and Cloudflare Workers.",
     h1: "Resume",
     breadcrumb: "Resume",
   },
   "/contact": {
-    title: "Contact & Collaboration — Santusht Kotai",
+    title: "Contact — Santusht Kotai, Backend Engineer",
     description:
-      "Get in touch with Santusht Kotai for software engineering roles, backend systems consulting, API development, or remote startup engineering.",
+      "Contact Santusht Kotai for backend engineering roles, API and distributed systems work, or remote collaboration across North America and IST time zones.",
     h1: "Get in Touch",
     breadcrumb: "Contact",
   },
@@ -126,7 +160,7 @@ export const getPostMeta = (post) => ({
   breadcrumb: post.title,
 });
 
-export const getPostBySlug = (slug) => blogs.find((b) => b.id === slug);
+export const getPostBySlug = (slug) => POSTS.find((b) => b.id === slug);
 
 /** Resolve metadata for any canonical path (static pages + posts). */
 export const getPageMeta = (path) => {
@@ -142,21 +176,16 @@ export const getPageMeta = (path) => {
   return null;
 };
 
-/** Related articles: most shared topic tags first, then most recent. */
+/**
+ * Related articles for internal linking: most shared topic tags first, then
+ * the most recent posts, so every article links to `limit` others.
+ */
 export const getRelatedPosts = (post, limit = 3) => {
   const topics = (post.categories || []).filter((c) => c !== "Incidents & ADRs");
-  return blogs
-    .filter((b) => b.id !== post.id)
-    .map((b) => ({
-      post: b,
-      score: (b.categories || []).filter((c) => topics.includes(c)).length,
-    }))
-    .filter((r) => r.score > 0)
-    .sort(
-      (a, b) =>
-        b.score - a.score ||
-        (toIsoDate(b.post.date) || "").localeCompare(toIsoDate(a.post.date) || "")
-    )
+  const byDate = (x, y) => (toIsoDate(y.date) || "").localeCompare(toIsoDate(x.date) || "");
+  return POSTS.filter((b) => b.id !== post.id)
+    .map((b) => ({ post: b, score: (b.categories || []).filter((c) => topics.includes(c)).length }))
+    .sort((x, y) => y.score - x.score || byDate(x.post, y.post))
     .slice(0, limit)
     .map((r) => r.post);
 };
@@ -199,9 +228,9 @@ export const buildPerson = () => ({
   url: `${SITE_URL}/`,
   image: AVATAR_IMAGE,
   email: `mailto:${profileData.email}`,
-  jobTitle: "Software Engineer",
+  jobTitle: "Backend Software Engineer",
   description:
-    "Software engineer from Indore, India, specializing in Python/FastAPI, TypeScript/React, PostgreSQL, Redis, Docker, AWS, and Cloudflare Workers.",
+    "Backend and distributed systems engineer from Indore, India: Python/FastAPI, TypeScript, PostgreSQL, Redis, Docker, Kubernetes, AWS and Cloudflare Workers.",
   worksFor: {
     "@type": "Organization",
     name: "Lowebuys",
@@ -236,18 +265,10 @@ export const buildWebSite = () => ({
     "Santusht Kotai — Portfolio",
   ],
   description:
-    "Software Engineer & Systems Architect specializing in Backend Engineering, FastAPI, Redis, and Distributed Systems.",
+    "Portfolio and engineering blog of Santusht Kotai, backend and distributed systems engineer.",
   inLanguage: "en",
   publisher: { "@id": PERSON_ID },
   image: AVATAR_IMAGE,
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: `${SITE_URL}/blog?search={search_term_string}`,
-    },
-    "query-input": "required name=search_term_string",
-  },
   hasPart: [
     {
       "@type": "WebPage",
@@ -266,67 +287,6 @@ export const buildWebSite = () => ({
       "@id": `${absoluteUrl("/contact")}#webpage`,
       name: "Contact",
       url: absoluteUrl("/contact"),
-    },
-  ],
-});
-
-/**
- * SiteNavigationElement structured data explicitly maps out Google Sitelinks
- */
-export const buildSiteNavigation = () => ({
-  "@type": "ItemList",
-  "@id": SITELINKS_ID,
-  name: "Santusht Kotai — Primary Navigation & Sitelinks",
-  description:
-    "Primary navigation structure and featured links for Santusht Kotai's systems portfolio.",
-  itemListElement: [
-    {
-      "@type": "SiteNavigationElement",
-      position: 1,
-      name: "Engineering Blog",
-      description:
-        "In-depth engineering notes, incident post-mortems, and architectural decision records.",
-      url: absoluteUrl("/blog"),
-    },
-    {
-      "@type": "SiteNavigationElement",
-      position: 2,
-      name: "Resume",
-      description:
-        "Technical resume of Santusht Kotai: Software Engineer experienced in FastAPI, TypeScript, Docker, and AWS.",
-      url: absoluteUrl("/resume"),
-    },
-    {
-      "@type": "SiteNavigationElement",
-      position: 3,
-      name: "Contact",
-      description:
-        "Get in touch for software engineering roles, backend consulting, and collaboration.",
-      url: absoluteUrl("/contact"),
-    },
-    {
-      "@type": "SiteNavigationElement",
-      position: 4,
-      name: "The FAQ",
-      description:
-        "Frequently asked questions covering backend architecture, services, timeline, and collaboration.",
-      url: `${SITE_URL}/#faq`,
-    },
-    {
-      "@type": "SiteNavigationElement",
-      position: 5,
-      name: "Why Kafka Was the Wrong Choice",
-      description:
-        "ADR-001: Evaluating distributed append-only logs vs message brokers: Why I rejected Kafka in favor of Redis.",
-      url: absoluteUrl("/blog/why-i-didnt-use-kafka"),
-    },
-    {
-      "@type": "SiteNavigationElement",
-      position: 6,
-      name: "Non-Root Docker Sandboxes",
-      description:
-        "Defense-in-depth isolation for untrusted code execution with AST checks, cgroups, and non-root containers.",
-      url: absoluteUrl("/blog/docker-sandbox-code-execution"),
     },
   ],
 });
@@ -363,8 +323,10 @@ const buildBreadcrumb = (items) => ({
 
 export const buildBlogPosting = (post) => {
   const url = absoluteUrl(`/blog/${post.id}`);
-  const iso = toIsoDate(post.date);
+  const published = toIsoDate(post.date) || toIsoDate(post.created_at);
+  const modified = maxIso(published, toIsoDate(post.updated_at));
   const words = getPostText(post).split(/\s+/).filter(Boolean).length;
+  const cover = absoluteImage(post.cover_image);
   return {
     "@type": "BlogPosting",
     "@id": `${url}#article`,
@@ -372,19 +334,23 @@ export const buildBlogPosting = (post) => {
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     headline: post.title.slice(0, 110),
     description: post.subtitle,
-    ...(iso ? { datePublished: iso, dateModified: iso } : {}),
-    author: { "@id": PERSON_ID },
+    ...(published ? { datePublished: published } : {}),
+    ...(modified ? { dateModified: modified } : {}),
+    author: { "@type": "Person", "@id": PERSON_ID, name: profileData.name, url: `${SITE_URL}/` },
     publisher: { "@id": PERSON_ID },
-    image: [OG_IMAGE],
+    image: cover ? [cover, OG_IMAGE] : [OG_IMAGE],
     inLanguage: "en",
     isAccessibleForFree: true,
     isPartOf: { "@id": `${absoluteUrl("/blog")}#webpage` },
     articleSection: post.categories?.[0],
     keywords: (post.categories || []).join(", "),
-    wordCount: words,
-    timeRequired: readTimeToIso(post.readTime),
+    ...(words ? { wordCount: words } : {}),
+    timeRequired: readTimeToIso(post.readTime || post.read_time),
   };
 };
+
+/** Latest of several ISO dates (YYYY-MM-DD), ignoring empties. */
+export const maxIso = (...dates) => dates.filter(Boolean).sort().at(-1) || null;
 
 /**
  * Full @graph for a canonical path. Pass `post` to override the static dataset
@@ -435,8 +401,7 @@ export const buildGraph = (path, { post } = {}) => {
       mainEntity: { "@id": PERSON_ID },
       about: { "@id": PERSON_ID },
     });
-    // Add Sitelinks & FAQ structured data to homepage
-    graph.push(buildSiteNavigation());
+    // FAQ content is visible on the homepage, so it is marked up there.
     const faqPage = buildFAQPage();
     if (faqPage) graph.push(faqPage);
   } else if (canonical === "/blog") {
@@ -445,8 +410,8 @@ export const buildGraph = (path, { post } = {}) => {
       ...base,
       mainEntity: {
         "@type": "ItemList",
-        numberOfItems: blogs.length,
-        itemListElement: blogs.map((b, i) => ({
+        numberOfItems: POSTS.length,
+        itemListElement: POSTS.map((b, i) => ({
           "@type": "ListItem",
           position: i + 1,
           url: absoluteUrl(`/blog/${b.id}`),

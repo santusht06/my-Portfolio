@@ -1,3 +1,4 @@
+/* global process */
 /**
  * prerender.js — static SEO generation (runs after `vite build`)
  * ---------------------------------------------------------------------------
@@ -6,15 +7,28 @@
  *   - JSON-LD (@graph: Person, WebSite, page/BlogPosting, BreadcrumbList)
  *   - crawlable semantic HTML (one <h1>, headings, internal links, article
  *     body) inside #root, which React replaces on mount
- * It also generates sitemap.xml, llms.txt and a noindex 404.html.
+ * It also generates sitemap.xml, llms.txt, a noindex 404.html, the IndexNow
+ * key file and seo-manifest.json.
+ *
+ * Indexing algorithm (see docs/SEO.md):
+ *   1. Every indexable URL gets a content hash (title + description + visible
+ *      HTML). The previous production manifest is fetched from the live site.
+ *   2. lastmod only moves when the hash changes (posts use Supabase
+ *      updated_at), so search engines can trust it.
+ *   3. URLs that changed, appeared or disappeared are listed in the manifest's
+ *      `changed` array; after Vercel promotes the deploy, a GitHub Action
+ *      (.github/workflows/indexing.yml) submits exactly those to IndexNow and
+ *      resubmits the sitemap to Google Search Console.
  *
  * All metadata comes from src/lib/seoSchema.js — the same module the runtime
  * <SEOHead> uses — so crawl-time and render-time values cannot drift.
  * Any missing tag in index.html FAILS the build instead of silently shipping
- * stale metadata.
+ * stale metadata, and a production build fails if the posts cannot be loaded
+ * (otherwise every article would vanish from the sitemap).
  */
 import fs from "fs";
 import path from "path";
+import { createHash } from "crypto";
 import { execSync } from "child_process";
 import { fileURLToPath } from "url";
 
@@ -29,6 +43,8 @@ import {
 
 const SUPABASE_URL = "https://bcehjzwewfwoalrcuvba.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_dBbibk3qK-DEgDNhMbLxQw_x3satGKo";
+
+const IS_PRODUCTION = process.env.VERCEL_ENV === "production";
 
 let blogs = [];
 try {
@@ -47,10 +63,23 @@ try {
       ...b,
       readTime: b.read_time || "5 min read",
     }));
+  } else {
+    throw new Error(`Supabase responded ${res.status}`);
   }
 } catch (e) {
-  console.warn("Could not fetch blogs from Supabase for prerender:", e);
+  // A production deploy without posts would drop every article from the
+  // sitemap and serve them as 404s: keep the last good deploy instead.
+  if (IS_PRODUCTION) {
+    console.error("✘ Could not load blog posts from Supabase; refusing to publish:", e);
+    process.exit(1);
+  }
+  console.warn("⚠ Could not fetch blogs from Supabase for prerender:", e.message || e);
 }
+if (IS_PRODUCTION && blogs.length === 0) {
+  console.error("✘ Supabase returned 0 published posts; refusing to publish a production build.");
+  process.exit(1);
+}
+setPosts(blogs);
 import {
   SITE_URL,
   SITE_NAME,
@@ -62,6 +91,9 @@ import {
   toCanonicalPath,
   absoluteUrl,
   toIsoDate,
+  maxIso,
+  setPosts,
+  INDEXNOW_KEY,
 } from "../src/lib/seoSchema.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -112,8 +144,6 @@ const gitDate = (...files) => {
     return today;
   }
 };
-
-const maxDate = (...dates) => dates.filter(Boolean).sort().at(-1);
 
 const a = (href, text) => `<a href="${esc(href)}">${esc(text)}</a>`;
 const internal = (p, text) => a(toCanonicalPath(p), text);
@@ -347,6 +377,11 @@ const renderPage = ({ canonicalPath, title, description, shellHtml, graph, ogTyp
   return html;
 };
 
+/** Indexable pages written this build: canonical path -> content fingerprint. */
+const pages = new Map();
+const fingerprint = (...parts) =>
+  createHash("sha256").update(parts.join("\u0000")).digest("hex").slice(0, 16);
+
 const writeRoute = (canonicalPath, html, fileOverride) => {
   const clean = canonicalPath === "/" ? "" : canonicalPath.replace(/^\//, "");
   const target =
@@ -384,17 +419,21 @@ for (const key of Object.keys(PAGES)) {
             readTime: b.readTime || b.read_time,
             categories: b.categories,
             cover_image: b.cover_image,
+            created_at: b.created_at,
+            updated_at: b.updated_at,
             is_published: true,
           }))
         ).replace(/</g, "\\u003c")};</script>`
       : "";
+  const shellHtml = buildShell[key] ? buildShell[key]() : buildShell["/"]();
+  pages.set(key, { hash: fingerprint(meta.title, meta.description, shellHtml) });
   writeRoute(
     key,
     renderPage({
       canonicalPath: key,
       title: meta.title,
       description: meta.description,
-      shellHtml: buildShell[key] ? buildShell[key]() : buildShell["/"](),
+      shellHtml,
       graph: buildGraph(key),
       extraHead,
     })
@@ -410,13 +449,18 @@ for (const post of blogs) {
     ...post,
     slug: post.id,
   }).replace(/</g, "\\u003c")};</script>`;
+  const shellHtml = buildPostShell(post);
+  pages.set(key, {
+    hash: fingerprint(meta.title, meta.description, shellHtml),
+    updated: maxIso(toIsoDate(post.date), toIsoDate(post.updated_at)),
+  });
   writeRoute(
     key,
     renderPage({
       canonicalPath: key,
       title: meta.title,
       description: meta.description,
-      shellHtml: buildPostShell(post),
+      shellHtml,
       graph: buildGraph(key, { post }),
       ogType: "article",
       extraHead,
@@ -439,49 +483,103 @@ writeRoute(
 );
 
 /* -------------------------------------------------------------------------- */
-/* sitemap.xml — only canonical, indexable, 200-OK URLs (Sitelinks optimized) */
+/* Indexing: content-hash lastmod + change list                               */
 /* -------------------------------------------------------------------------- */
 
-const latestPostDate = maxDate(...blogs.map((b) => toIsoDate(b.date)));
+/** The manifest of the deploy currently live in production, if reachable. */
+const fetchPreviousManifest = async () => {
+  try {
+    const res = await fetch(`${SITE_URL}/seo-manifest.json?ts=${Date.now()}`, {
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return null;
+    const json = await res.json();
+    return json && typeof json.pages === "object" ? json : null;
+  } catch {
+    return null;
+  }
+};
+
+const previous = await fetchPreviousManifest();
 const dataFile = "frontend/src/data/portfolioData.js";
 
-const sitemapEntries = [
-  { path: "/", changefreq: "weekly", priority: "1.0", lastmod: gitDate(dataFile, "frontend/src/pages/HomeView.jsx") },
-  { path: "/blog", changefreq: "weekly", priority: "0.9", lastmod: maxDate(latestPostDate, gitDate("frontend/src/pages/BlogView.jsx")) },
-  { path: "/resume", changefreq: "monthly", priority: "0.9", lastmod: gitDate("frontend/public/Santusht_Kotai_Resume.pdf", "frontend/src/pages/ResumeView.jsx") },
-  { path: "/contact", changefreq: "monthly", priority: "0.8", lastmod: gitDate("frontend/src/pages/ContactView.jsx") },
-  ...blogs.map((b) => ({
-    path: toCanonicalPath(`/blog/${b.id}`),
-    changefreq: "monthly",
-    priority: "0.8",
-    lastmod: toIsoDate(b.date),
-  })),
-];
+/** Best guess for a page's date on the very first run (no previous manifest). */
+const firstRunDate = {
+  "/": () => gitDate(dataFile, "frontend/src/pages/HomeView.jsx", "frontend/src/components/home"),
+  "/blog": () => maxIso(...blogs.map((b) => toIsoDate(b.date)), gitDate("frontend/src/pages/BlogView.jsx")),
+  "/resume": () => gitDate("frontend/public/Santusht_Kotai_Resume.pdf", "frontend/src/pages/ResumeView.jsx"),
+  "/contact": () => gitDate("frontend/src/pages/ContactView.jsx"),
+};
+
+const manifestPages = {};
+const changed = [];
+for (const [p, { hash, updated }] of pages) {
+  const prev = previous?.pages?.[p];
+  let lastmod;
+  if (prev && prev.hash === hash) {
+    lastmod = prev.lastmod; // unchanged content keeps its date
+  } else {
+    // Posts carry an authoritative edit date; static pages changed "now".
+    lastmod = updated || (previous ? today : firstRunDate[p]?.() || today);
+    if (previous) changed.push(absoluteUrl(p));
+  }
+  manifestPages[p] = { hash, lastmod };
+}
+// URLs that existed in the last deploy but not in this one: tell IndexNow so
+// they are recrawled (and dropped) quickly.
+for (const p of Object.keys(previous?.pages || {})) {
+  if (!pages.has(p)) changed.push(absoluteUrl(p));
+}
+// First deploy with this pipeline: submit everything once.
+if (!previous) changed.push(...[...pages.keys()].map((p) => absoluteUrl(p)));
+
+const manifest = {
+  generated: new Date().toISOString(),
+  commit: process.env.VERCEL_GIT_COMMIT_SHA || null,
+  pages: manifestPages,
+  changed: [...new Set(changed)],
+};
+fs.writeFileSync(path.join(distDir, "seo-manifest.json"), JSON.stringify(manifest, null, 2), "utf-8");
+console.log(`✓ seo-manifest.json (${manifest.changed.length} changed of ${pages.size} URLs${previous ? "" : ", first run"})`);
+
+/* IndexNow ownership proof: https://santusht.online/<key>.txt */
+fs.writeFileSync(path.join(distDir, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY, "utf-8");
+
+/* -------------------------------------------------------------------------- */
+/* sitemap.xml — canonical, indexable, 200-OK URLs with trustworthy lastmod   */
+/* -------------------------------------------------------------------------- */
+// changefreq/priority are omitted on purpose: Google ignores both, and only
+// uses lastmod when it is consistently accurate.
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapEntries
+${Object.entries(manifestPages)
   .map(
-    (e) => `  <url>
-    <loc>${SITE_URL}${e.path === "/" ? "/" : e.path}</loc>
-    <lastmod>${e.lastmod}</lastmod>
-    <changefreq>${e.changefreq || "monthly"}</changefreq>
-    <priority>${e.priority || "0.8"}</priority>
+    ([p, { lastmod }]) => `  <url>
+    <loc>${absoluteUrl(p)}</loc>
+    <lastmod>${lastmod}</lastmod>
   </url>`
   )
   .join("\n")}
 </urlset>
 `;
 fs.writeFileSync(path.join(distDir, "sitemap.xml"), sitemap, "utf-8");
-console.log(`✓ sitemap.xml (${sitemapEntries.length} URLs)`);
+console.log(`✓ sitemap.xml (${pages.size} URLs)`);
 
 /* -------------------------------------------------------------------------- */
-/* llms.txt — concise, citable site map for AI answer engines                 */
+/* llms.txt — concise, citable facts and page map for AI answer engines       */
 /* -------------------------------------------------------------------------- */
 
 const llms = `# ${profileData.name}
 
-> ${profileData.name} is a software engineer from ${profileData.location} specializing in Python/FastAPI, TypeScript/React, PostgreSQL, Redis, Docker, AWS, and Cloudflare Workers.
+> ${profileData.name} is a backend and distributed systems engineer from ${profileData.location}. He builds FastAPI microservices, TypeScript apps on Cloudflare Workers, and secure, containerised infrastructure on AWS.
+
+## Facts
+- Current role: ${experiences[0].role} at ${experiences[0].company} (${experiences[0].period}, ${experiences[0].location})
+- Previously: ${experiences[1].role} at ${experiences[1].company} (${experiences[1].period})
+- Education: ${education.degree}, ${education.institution}
+${achievements.map((x) => `- ${x.title} (${x.badge})`).join("\n")}
+- Skills: ${[...new Set(Object.values(skillsData).flat())].slice(0, 24).join(", ")}
 
 ## Key pages
 - [Home](${absoluteUrl("/")}): ${PAGES["/"].description}

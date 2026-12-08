@@ -1,0 +1,25 @@
+name: Notify search engines
+
+# Vercel reports each deploy to GitHub as a deployment. When a production
+# deploy goes live, submit the URLs it changed (from seo-manifest.json) to
+# IndexNow and resubmit the sitemap to Google Search Console.
+on:
+  deployment_status:
+
+jobs:
+  notify:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: frontend
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Submit changed URLs
+        working-directory: frontend
+        env:
+          DEPLOY_SHA: ${{ github.event.deployment.sha }}
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/notify-indexing.js

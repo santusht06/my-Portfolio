@@ -1,147 +1,20 @@
-# ============================================================
 # robots.txt for santusht.online
-# Production Optimized & SEO Aligned
-# ============================================================
+# Everything public is crawlable. Canonical tags (not robots rules) handle
+# tracking parameters, so crawlers can still see them.
 
 User-agent: *
-
-# Public pages
 Allow: /
-
-# Static assets & Public API
-Allow: /assets/
-Allow: /images/
-Allow: /fonts/
-Allow: /icons/
-Allow: /css/
-Allow: /js/
+# The blog API is allowed so renderers can load article data; the rest of the
+# API is not content.
 Allow: /api/v1/blogs
-Allow: /api/v1/blogs/*
-
-# System paths
-Disallow: /admin/
-Disallow: /auth/
-Disallow: /login/
-Disallow: /logout/
-Disallow: /dashboard/
-Disallow: /private/
-Disallow: /internal/
-Disallow: /tmp/
-Disallow: /dev/
-Disallow: /staging/
-Disallow: /test/
-
-# Sensitive files
-Disallow: /.env
-Disallow: /.git/
-
-# Tracking parameters
-Disallow: /?session=
-Disallow: /?token=
-Disallow: /?utm_
-Disallow: /?ref=
-
-# Search pages
-Disallow: /search/
-
-# Logs and debug
-Disallow: /logs/
-Disallow: /debug/
-
-# ============================================================
-# GOOGLE
-# ============================================================
-
-User-agent: Googlebot
-Allow: /
-Allow: /api/v1/blogs
-Allow: /api/v1/blogs/*
-Disallow: /admin/
-Disallow: /.env
-Disallow: /.git/
-
-User-agent: Googlebot-Image
-Allow: /
-Allow: /favicon*
-Allow: /*.ico
-Allow: /*.png
-Allow: /*.webp
-Allow: /images/
-Allow: /assets/
-Disallow: /admin/
-Disallow: /.env
-Disallow: /.git/
-
-# ============================================================
-# BING
-# ============================================================
-
-User-agent: Bingbot
-Allow: /
 Disallow: /api/
-Disallow: /admin/
-Disallow: /.env
-Disallow: /.git/
-Crawl-delay: 3
 
-# ============================================================
-# DUCKDUCKGO
-# ============================================================
-
-User-agent: DuckDuckBot
-Allow: /
-Disallow: /api/
-Disallow: /admin/
-Crawl-delay: 5
-
-# ============================================================
-# AI SEARCH CRAWLERS (Allowed for GEO / AEO Visibility)
-# ============================================================
-
-User-agent: GPTBot
-Allow: /
-Disallow: /api/
-Disallow: /admin/
-
-User-agent: ClaudeBot
-Allow: /
-Disallow: /api/
-Disallow: /admin/
-
-User-agent: PerplexityBot
-Allow: /
-Disallow: /api/
-Disallow: /admin/
-
-User-agent: Google-Extended
-Allow: /
-Disallow: /api/
-Disallow: /admin/
-
-User-agent: CCBot
-Disallow: /
-
+# SEO-tool scrapers: no search value, only bandwidth.
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
 User-agent: Bytespider
 Disallow: /
-
-# ============================================================
-# SEO SCRAPERS (Block resource wasting crawlers)
-# ============================================================
-
-User-agent: AhrefsBot
-Disallow: /
-
-User-agent: SemrushBot
-Disallow: /
-
-User-agent: MJ12bot
-Disallow: /
-
-User-agent: DotBot
-Disallow: /
-
-# ============================================================
-# SITEMAP
-# ============================================================
 
 Sitemap: https://santusht.online/sitemap.xml

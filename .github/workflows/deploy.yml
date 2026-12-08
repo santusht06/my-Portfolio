@@ -48,7 +48,13 @@ jobs:
     runs-on: ubuntu-latest
     needs: validate-and-build
     if: github.ref == 'refs/heads/main'
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     steps:
+      - name: Check for Cloudflare token
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "::warning::CLOUDFLARE_API_TOKEN secret is not set; skipping the Worker deploy."
+
       - name: Checkout Code
         uses: actions/checkout@v4
 
@@ -57,9 +63,16 @@ jobs:
         with:
           node-version: 20
 
+      # Install the backend's own wrangler (v4). Without it the action falls
+      # back to wrangler 3.90, which cannot read wrangler.jsonc.
+      - name: Install Worker Dependencies
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        working-directory: backend
+        run: npm ci
+
       - name: Deploy Cloudflare Worker
+        if: env.CLOUDFLARE_API_TOKEN != ''
         uses: cloudflare/wrangler-action@v3
-        continue-on-error: true
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           workingDirectory: backend
