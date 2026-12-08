@@ -2,133 +2,116 @@ import React, { useState } from "react";
 import { FiDownload, FiExternalLink, FiFileText, FiEye } from "react-icons/fi";
 import resumePreviewImg from "../assets/Pictures/resume-preview.png";
 import Footer from "../components/Footer";
-import { ScrollReveal } from "../components/ScrollReveal";
 import SEOHead from "../components/SEOHead";
+import ActionPill from "../components/ActionPill";
 
-const ResumeView = () => {
-  const [viewMode, setViewMode] = useState("preview"); // "preview" | "pdf"
+export default function ResumeView() {
+  const [viewMode, setViewMode] = useState("preview");
   const [imageError, setImageError] = useState(false);
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 py-8">
+    <div className="w-full pt-[calc(var(--header-height)+40px)]">
       <SEOHead canonical="/resume" />
 
-      {/* Header */}
-      <ScrollReveal delay={0.04} y={16}>
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <section className="dr-layout-block mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-black dark:text-white tracking-tight mb-1">
-              Resume
-            </h1>
-            <p className="text-xs sm:text-sm text-[#909092] font-mono">
-              View and download my professional curriculum vitae.
+            <h1 className="dr-h1 text-[var(--color-contrast)] leading-none">RESUME</h1>
+            <p className="dr-h4 text-[var(--color-secondary)] mt-4">
+              CURRICULUM VITAE &amp; TECHNICAL CREDENTIALS.
             </p>
           </div>
 
-          {/* Action Buttons: single line with smooth responsive horizontal scroll fallback */}
-          <div className="flex items-center gap-1.5 sm:gap-2 flex-nowrap overflow-x-auto no-scrollbar shrink-0 py-0.5 max-w-full">
-            {/* View Mode Switcher */}
-            <div className="flex items-center p-0.5 rounded-lg bg-black/[0.04] dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.08] shrink-0">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex items-center p-1 rounded-full bg-white/[0.04] border border-white/15">
               <button
+                type="button"
                 onClick={() => setViewMode("preview")}
-                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono transition-colors cursor-pointer ${
                   viewMode === "preview"
-                    ? "bg-white dark:bg-black text-black dark:text-white shadow-xs font-semibold"
-                    : "text-[#909092] hover:text-black dark:hover:text-white"
+                    ? "bg-[#ff98a2] text-black font-semibold"
+                    : "text-[#b0b0b0] hover:text-[#efefef]"
                 }`}
-                title="Document Preview"
               >
                 <FiEye className="text-xs" />
-                <span>Preview</span>
+                <span>PREVIEW</span>
               </button>
               <button
+                type="button"
                 onClick={() => setViewMode("pdf")}
-                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono transition-colors cursor-pointer ${
                   viewMode === "pdf"
-                    ? "bg-white dark:bg-black text-black dark:text-white shadow-xs font-semibold"
-                    : "text-[#909092] hover:text-black dark:hover:text-white"
+                    ? "bg-[#ff98a2] text-black font-semibold"
+                    : "text-[#b0b0b0] hover:text-[#efefef]"
                 }`}
-                title="Interactive PDF Viewer"
               >
                 <FiFileText className="text-xs" />
-                <span>PDF View</span>
+                <span>PDF VIEW</span>
               </button>
             </div>
 
-            {/* Open Tab */}
-            <a
+            <ActionPill
               href="/Santusht_Kotai_Resume.pdf"
               target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.08] dark:border-white/[0.08] hover:border-black/20 dark:hover:border-white/20 hover:bg-black/[0.06] dark:hover:bg-white/[0.08] text-xs font-mono text-[#909092] hover:text-black dark:hover:text-white motion-safe:active:scale-[0.97] transition-[background-color,border-color,color,box-shadow] duration-150 ease-smooth shadow-xs group shrink-0 whitespace-nowrap"
-            >
-              <FiExternalLink className="text-xs group-hover:translate-x-0.5 transition-transform duration-150 ease-smooth motion-reduce:transform-none" />
-              <span>Open Tab</span>
-            </a>
+              variant="small"
+              label="OPEN TAB"
+              icon={<FiExternalLink />}
+            />
 
-            {/* Download PDF */}
             <a
               href="/Santusht_Kotai_Resume.pdf"
               download="Santusht_Kotai_Resume.pdf"
-              className="flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg bg-black text-white dark:bg-white dark:text-black font-semibold text-xs font-mono hover:bg-black/90 dark:hover:bg-zinc-100 hover-only:hover:shadow-lg motion-safe:active:scale-[0.97] transition-[background-color,box-shadow] duration-150 ease-smooth shadow-md group shrink-0 whitespace-nowrap"
+              className="inline-flex items-center gap-2 h-8 px-4 rounded-[10px] bg-[#efefef] text-black hover:bg-[#ff98a2] transition-colors dr-cta text-xs whitespace-nowrap"
             >
-              <FiDownload className="text-xs transition-transform duration-150 ease-smooth motion-reduce:transform-none" />
-              <span>Download PDF</span>
+              <FiDownload />
+              <span>DOWNLOAD PDF</span>
             </a>
           </div>
         </div>
-      </ScrollReveal>
+      </section>
 
-      {/* Embedded Real Resume Document Card */}
-      <ScrollReveal delay={0.08} y={16} duration={0.4}>
-        <div className="w-full rounded-2xl bezel-outer p-2 sm:p-4 mb-8 overflow-hidden shadow-xl dark:shadow-2xl hover-only:hover:border-black/15 dark:hover-only:hover:border-white/15 transition-all duration-200 ease-smooth">
-          <div className="bezel-inner rounded-xl p-2 sm:p-4 flex flex-col items-center">
-            {viewMode === "preview" ? (
-              /* Document Surface (High-res crisp preview) */
-              <div className="w-full max-w-2xl bg-white rounded-lg shadow-xl dark:shadow-2xl overflow-hidden border border-[#909092]/25 dark:border-[#909092]/30">
-                <a
-                  href="/Santusht_Kotai_Resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="Click to open full PDF"
-                  className="block group relative"
-                >
-                  <img
-                    src={imageError ? "/resume-preview.png" : resumePreviewImg}
-                    alt="Santusht Kotai Official Software Engineer Resume"
-                    width={1224}
-                    height={1584}
-                    loading="eager"
-                    fetchPriority="high"
-                    onError={() => setImageError(true)}
-                    className="w-full h-auto object-contain block transition-transform duration-250 ease-out-fluid group-hover:scale-[1.008] motion-reduce:transform-none"
-                  />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-150 ease-smooth flex items-center justify-center opacity-0 group-hover:opacity-100">
-                    <span className="bg-black/90 text-white font-mono text-xs px-3.5 py-1.5 rounded-full shadow-xl border border-white/20 flex items-center gap-1.5 transition-transform duration-150 ease-out-fluid group-hover:scale-105 motion-reduce:transform-none">
-                      <FiExternalLink className="group-hover:translate-x-0.5 transition-transform duration-150 ease-smooth motion-reduce:transform-none" />
-                      Click to view full PDF
-                    </span>
-                  </div>
-                </a>
-              </div>
-            ) : (
-              /* Interactive PDF Viewer Embed */
-              <div className="w-full h-[750px] sm:h-[960px] rounded-lg overflow-hidden bg-white border border-[#909092]/25">
-                <iframe
-                  src="/Santusht_Kotai_Resume.pdf#toolbar=0&navpanes=0&view=FitH"
-                  title="Santusht Kotai Official Software Engineer Resume PDF"
-                  className="w-full h-full border-0 rounded-lg"
+      <section className="dr-layout-block mb-16">
+        <div className="w-full max-w-4xl mx-auto p-3 sm:p-5 rounded-[16px] border border-white/15 bg-white/[0.03]">
+          {viewMode === "preview" ? (
+            <div className="w-full bg-white rounded-[10px] overflow-hidden border border-white/10">
+              <a
+                href="/Santusht_Kotai_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Click to open full PDF"
+                className="block group relative"
+              >
+                <img
+                  src={imageError ? "/resume-preview.png" : resumePreviewImg}
+                  alt="Santusht Kotai Software Engineer Resume Document"
+                  width={1224}
+                  height={1584}
+                  loading="eager"
+                  fetchPriority="high"
+                  onError={() => setImageError(true)}
+                  className="w-full h-auto object-contain block transition-transform duration-300 group-hover:scale-[1.005]"
                 />
-              </div>
-            )}
-          </div>
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span className="bg-black text-[#efefef] font-mono text-xs px-4 py-2 rounded-full border border-[#ff98a2] flex items-center gap-2">
+                    <FiExternalLink />
+                    OPEN FULL PDF
+                  </span>
+                </div>
+              </a>
+            </div>
+          ) : (
+            <div className="w-full h-[760px] sm:h-[960px] rounded-[10px] overflow-hidden bg-white border border-white/10">
+              <iframe
+                src="/Santusht_Kotai_Resume.pdf#toolbar=0&navpanes=0&view=FitH"
+                title="Santusht Kotai Official Software Engineer Resume PDF"
+                className="w-full h-full border-0"
+              />
+            </div>
+          )}
         </div>
-      </ScrollReveal>
+      </section>
 
-      {/* Footer */}
       <Footer />
     </div>
   );
-};
-
-export default ResumeView;
+}

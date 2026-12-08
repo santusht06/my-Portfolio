@@ -7,7 +7,6 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/animate-ui/components/headless/dialog";
-import { Button } from "@/components/ui/button";
 
 const DetailModal = ({
   isOpen,
@@ -46,23 +45,20 @@ const DetailModal = ({
       <DialogPanel
         from="top"
         showCloseButton={true}
-        className="w-full max-w-2xl max-h-[85vh] p-0 overflow-hidden flex flex-col bg-white dark:bg-black border border-black/10 dark:border-white/10"
+        className="w-full max-w-2xl max-h-[85vh] p-0 overflow-hidden flex flex-col bg-[#080808] text-[#efefef] border border-[#ff98a2]/30 rounded-[14px]"
       >
-        {/* Header */}
-        <div className="p-5 sm:p-6 border-b border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-black pr-12">
+        <div className="p-5 sm:p-6 border-b border-white/10 bg-[#080808] pr-12">
           <DialogHeader>
             <div className="flex items-center gap-2 mb-1 flex-wrap">
-              <DialogTitle className="text-xl sm:text-2xl font-bold text-black dark:text-white tracking-tight">
-                {activeTitle}
-              </DialogTitle>
+              <DialogTitle className="dr-h4 text-[#efefef]">{activeTitle}</DialogTitle>
               {activeDate && (
-                <span className="text-xs font-mono text-[#909092] bg-black/[0.04] dark:bg-white/[0.05] px-2 py-0.5 rounded border border-black/[0.08] dark:border-white/[0.06]">
+                <span className="text-xs font-mono text-[#ff98a2] bg-[#ff98a2]/10 px-2 py-0.5 rounded-[4px] border border-[#ff98a2]/30">
                   {activeDate}
                 </span>
               )}
             </div>
             {activeSubtitle && (
-              <DialogDescription className="text-sm text-[#909092]">
+              <DialogDescription className="text-sm text-[#8c8c8c]">
                 {activeSubtitle}
               </DialogDescription>
             )}
@@ -73,7 +69,7 @@ const DetailModal = ({
               {activeTags.map((t) => (
                 <span
                   key={t}
-                  className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-black/[0.04] dark:bg-white/[0.06] text-[#909092] border border-black/[0.08] dark:border-white/[0.08] hover-only:hover:border-black/20 dark:hover-only:hover:border-white/20 hover-only:hover:text-black dark:hover-only:hover:text-white transition-[border-color,color] duration-150"
+                  className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/5 text-[#ff98a2] border border-white/15"
                 >
                   #{t}
                 </span>
@@ -82,10 +78,12 @@ const DetailModal = ({
           )}
         </div>
 
-        {/* Scrollable Body */}
-        <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
+        <div
+          data-lenis-prevent
+          className="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-6 space-y-4"
+        >
           {activeContent && (
-            <div className="text-sm sm:text-base text-black/80 dark:text-white/80 leading-relaxed font-sans prose dark:prose-invert">
+            <div className="text-sm sm:text-base text-[#efefef]/85 leading-relaxed">
               <p>{activeContent}</p>
             </div>
           )}
@@ -95,14 +93,14 @@ const DetailModal = ({
               {activeItems.map((it, idx) => (
                 <div
                   key={idx}
-                  className="p-3.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.06] hover-only:hover:border-black/15 dark:hover-only:hover:border-white/15 hover-only:hover:bg-black/[0.04] dark:hover-only:hover:bg-white/[0.045] flex items-start gap-3 transition-[border-color,background-color] duration-150 ease-smooth group"
+                  className="p-4 rounded-[10px] bg-white/[0.03] border border-white/10 hover:border-[#ff98a2]/40 flex items-start gap-3 transition-colors duration-150"
                 >
-                  <FiCheckCircle className="text-[#909092] group-hover:text-black dark:group-hover:text-white mt-1 flex-shrink-0 text-sm group-hover:scale-110 transition-[color,transform] duration-150 ease-smooth motion-reduce:transform-none" />
+                  <FiCheckCircle className="text-[#ff98a2] mt-1 shrink-0 text-sm" />
                   <div className="flex-1">
-                    <h4 className="text-sm font-semibold text-black dark:text-white">
+                    <h4 className="text-sm font-semibold text-[#efefef]">
                       {it.name || it.title}
                     </h4>
-                    <p className="text-xs text-[#909092] mt-0.5">
+                    <p className="text-xs text-[#8c8c8c] mt-1">
                       {it.detail || it.takeaway || it.note || it.type}
                     </p>
                   </div>
@@ -112,16 +110,14 @@ const DetailModal = ({
           )}
         </div>
 
-        {/* Footer */}
-        <div className="p-4 sm:px-6 border-t border-black/[0.06] dark:border-white/[0.06] bg-black/[0.015] dark:bg-white/[0.015] flex justify-end">
-          <Button
+        <div className="p-4 sm:px-6 border-t border-white/10 bg-white/[0.02] flex justify-end">
+          <button
             type="button"
-            variant="outline"
             onClick={onClose}
-            className="text-xs font-mono"
+            className="px-4 py-1.5 rounded-[8px] border border-white/20 text-xs font-mono text-[#efefef] hover:bg-[#ff98a2] hover:text-black hover:border-[#ff98a2] transition-colors cursor-pointer"
           >
-            Close
-          </Button>
+            CLOSE
+          </button>
         </div>
       </DialogPanel>
     </Dialog>

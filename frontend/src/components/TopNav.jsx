@@ -1,109 +1,242 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { motion } from "framer-motion";
 import { FiSearch } from "react-icons/fi";
-import { ThemeTogglerButton } from "@/components/animate-ui/components/buttons/theme-toggler";
-import {
-  Tooltip,
-  TooltipTrigger,
-  TooltipPanel,
-} from "@/components/animate-ui/components/base/tooltip";
-import PetController from "./PetController";
+import { useSceneStore } from "@/store/sceneStore";
+import { cn } from "@/lib/utils";
 
-const TopNav = ({ onOpenCommand }) => {
+const NAV_LEFT = [
+  { label: "WORK", path: "/work" },
+  { label: "BLOG", path: "/blog" },
+  { label: "RESUME", path: "/resume" },
+];
+
+const ALL_MOBILE_LINKS = [
+  { label: "HOME", path: "/" },
+  { label: "WORK", path: "/work" },
+  { label: "BLOG", path: "/blog" },
+  { label: "RESUME", path: "/resume" },
+  { label: "CONTACT", path: "/contact" },
+];
+
+/**
+ * Fixed 56px Lenis-style 12-column Header with gradient-masked frosted backdrop,
+ * centered SK contrast square emblem, animated `.dr-link` underlines, Command Palette (⌘K),
+ * and full-screen mobile Panchang menu.
+ */
+export default function TopNav({ onOpenCommand }) {
   const location = useLocation();
+  const isMenuOpen = useSceneStore((s) => s.isMenuOpen);
+  const setIsMenuOpen = useSceneStore((s) => s.setIsMenuOpen);
 
-  const navLinks = [
-    { label: "Home", path: "/" },
-    { label: "Work", path: "/work" },
-    { label: "Blog", path: "/blog" },
-    { label: "Resume", path: "/resume" },
-    { label: "Contact", path: "/contact" },
-  ];
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.pathname, setIsMenuOpen]);
 
-  const activeValue = navLinks.some((l) => l.path === location.pathname)
-    ? location.pathname
-    : navLinks.find((l) => l.path !== "/" && location.pathname.startsWith(l.path))?.path || "/";
+  const isRouteActive = (path) => {
+    if (path === "/") return location.pathname === "/";
+    if (path === "/work") {
+      return location.pathname === "/work" || location.pathname === "/projects";
+    }
+    return location.pathname === path || location.pathname.startsWith(`${path}/`);
+  };
 
   return (
-    <header
-      className="fixed top-0 right-0 left-0 lg:left-[430px] xl:left-[460px] z-40 py-2.5 sm:py-3.5 bg-white/45 dark:bg-black/35 backdrop-blur-xl transition-colors pointer-events-none"
-      style={{
-        WebkitBackdropFilter: "blur(20px)",
-        backdropFilter: "blur(20px)",
-      }}
-    >
-      <div className="flex items-center justify-between w-full max-w-4xl mx-auto px-3 sm:px-6 pointer-events-auto">
-        {/* Navigation links - clean without any enclosing box container */}
-        <nav className="flex items-center gap-0.5 sm:gap-2 overflow-x-auto no-scrollbar scroll-smooth flex-shrink min-w-0 pr-1">
-          {navLinks.map((link) => {
-            const isActive = activeValue === link.path;
-            return (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`relative px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-150 ease-smooth motion-safe:active:scale-[0.98] motion-reduce:transition-none motion-reduce:transform-none select-none whitespace-nowrap ${
-                  isActive
-                    ? "text-black dark:text-white font-semibold"
-                    : "text-[#909092] hover:text-black dark:text-[#909092] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/[0.05]"
-                }`}
+    <>
+      {/* Gradient-masked frosted backdrop sibling */}
+      <div
+        aria-hidden="true"
+        className="dr-header-backdrop pointer-events-none fixed top-0 left-0 right-0 z-30 h-[calc(var(--header-height)+18px)]"
+      />
+
+      <header className="fixed top-0 left-0 right-0 z-40 h-[var(--header-height)] flex items-center">
+        {/* Desktop 12-column grid */}
+        <nav
+          aria-label="Primary Navigation"
+          className="dr-desktop-only dr-layout-grid items-center h-full"
+        >
+          {/* Col 1-5: Left navigation links */}
+          <div className="col-span-5 flex items-center gap-6">
+            {NAV_LEFT.map((item) => {
+              const active = isRouteActive(item.path);
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={cn(
+                    "dr-link dr-cta whitespace-nowrap transition-colors duration-200",
+                    active
+                      ? "dr-link--always text-[var(--color-contrast)]"
+                      : "text-[var(--color-secondary)] hover:text-[var(--color-contrast)]"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* Col 6-7: Centered SK contrast square emblem */}
+          <div className="col-span-2 flex items-center justify-center">
+            <Link
+              to="/"
+              aria-label="Santusht Kotai Home"
+              className="size-9 rounded-[4px] bg-[var(--color-contrast)] p-1.5 flex items-center justify-center transition-transform duration-300 ease-[var(--ease-out-expo)] hover:scale-105 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-secondary)]"
+            >
+              <svg
+                viewBox="0 0 32 32"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="w-full h-full"
+                aria-hidden="true"
               >
-                {isActive && (
-                  <motion.div
-                    layoutId="navbar-active-pill"
-                    className="absolute inset-0 rounded-full bg-black/10 dark:bg-white/[0.1] border border-black/15 dark:border-white/[0.12] shadow-xs dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] -z-10"
-                    transition={{
-                      type: "spring",
-                      stiffness: 450,
-                      damping: 35,
-                    }}
-                  />
-                )}
-                <span className="relative z-10">{link.label}</span>
-              </Link>
-            );
-          })}
+                {/* Geometric S + K interlocking emblem matching Lenis square badge weight */}
+                <path
+                  d="M4 6H15V10.5H8.5V14H15V26H4V21.5H10.5V18H4V6Z"
+                  fill="#000000"
+                />
+                <path
+                  d="M17.5 6H22V14L27.5 6H31L24.8 15.6L31 26H27L22 17.6V26H17.5V6Z"
+                  fill="#000000"
+                />
+              </svg>
+            </Link>
+          </div>
+
+          {/* Col 8-12: Right utilities (⌘K Search + Contact) */}
+          <div className="col-span-5 flex items-center justify-end gap-6">
+            <button
+              type="button"
+              onClick={onOpenCommand}
+              aria-label="Open command menu"
+              className="inline-flex items-center gap-2 dr-cta text-[var(--color-secondary)] hover:text-[var(--color-contrast)] transition-colors duration-200 cursor-pointer whitespace-nowrap"
+            >
+              <FiSearch className="text-sm" />
+              <span>SEARCH</span>
+              <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded-[4px] border border-current/25 opacity-75 leading-none">
+                ⌘K
+              </kbd>
+            </button>
+
+            <Link
+              to="/contact"
+              className={cn(
+                "dr-link dr-cta whitespace-nowrap transition-colors duration-200",
+                isRouteActive("/contact")
+                  ? "dr-link--always text-[var(--color-contrast)]"
+                  : "text-[var(--color-secondary)] hover:text-[var(--color-contrast)]"
+              )}
+            >
+              CONTACT
+            </Link>
+          </div>
         </nav>
 
-        {/* Right tool: Pet Controller, Theme Toggler & Search / Command Palette (Cmd+K) */}
-        <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
-          <PetController />
+        {/* Mobile 6-column header */}
+        <div className="dr-mobile-only dr-layout-grid items-center h-full">
+          <div className="col-span-2 flex items-center">
+            <button
+              type="button"
+              onClick={onOpenCommand}
+              aria-label="Open command menu"
+              className="size-10 flex items-center justify-start text-[var(--color-secondary)] cursor-pointer"
+            >
+              <FiSearch className="text-lg" />
+            </button>
+          </div>
 
-          <Tooltip delayDuration={60}>
-            <TooltipTrigger
-              render={
-                <ThemeTogglerButton
-                  variant="default"
-                  size="default"
-                  direction="btt"
-                  modes={["light", "dark"]}
-                  className="rounded-full bg-black/5 dark:bg-white/[0.04] hover:bg-black/10 dark:hover:bg-white/[0.08] border border-black/10 dark:border-white/[0.08] hover:border-black/20 dark:hover:border-white/20 text-[#909092] hover:text-black dark:text-[#909092] dark:hover:text-white size-8 flex items-center justify-center cursor-pointer transition-colors"
-                />
-              }
-            />
-            <TooltipPanel side="bottom" sideOffset={6}>
-              <p className="font-semibold text-xs text-black">Toggle theme</p>
-            </TooltipPanel>
-          </Tooltip>
+          <div className="col-span-2 flex items-center justify-center">
+            <Link
+              to="/"
+              aria-label="Santusht Kotai Home"
+              className="size-9 rounded-[4px] bg-[var(--color-contrast)] p-1.5 flex items-center justify-center"
+            >
+              <svg viewBox="0 0 32 32" fill="none" className="w-full h-full" aria-hidden="true">
+                <path d="M4 6H15V10.5H8.5V14H15V26H4V21.5H10.5V18H4V6Z" fill="#000000" />
+                <path d="M17.5 6H22V14L27.5 6H31L24.8 15.6L31 26H27L22 17.6V26H17.5V6Z" fill="#000000" />
+              </svg>
+            </Link>
+          </div>
 
-          <button
-            onClick={onOpenCommand}
-            aria-label="Open command palette"
-            className="flex items-center gap-2 p-2 sm:px-3 sm:py-1.5 rounded-full bg-black/5 dark:bg-white/[0.04] hover:bg-black/10 dark:hover:bg-white/[0.08] border border-black/10 dark:border-white/[0.08] hover:border-black/20 dark:hover:border-white/20 text-[#909092] hover:text-black dark:text-[#909092] dark:hover:text-white motion-safe:active:scale-[0.97] transition-[background-color,border-color,color,box-shadow] duration-150 ease-smooth text-xs group shadow-xs cursor-pointer"
-          >
-            <FiSearch className="text-xs group-hover:text-black dark:group-hover:text-white group-hover:scale-110 transition-[color,transform] duration-150 ease-smooth motion-reduce:transform-none text-[#909092]" />
-            <span className="hidden sm:inline text-[#909092] group-hover:text-black dark:group-hover:text-white text-[11px] font-sans transition-colors duration-150 ease-smooth">
-              Search
-            </span>
-            <div className="hidden sm:flex items-center gap-0.5 text-[10px] font-mono text-[#909092] bg-black/5 dark:bg-white/[0.06] group-hover:bg-black/10 dark:group-hover:bg-white/[0.1] group-hover:text-black dark:group-hover:text-white group-hover:border-black/20 dark:group-hover:border-white/20 px-1.5 py-0.5 rounded border border-black/10 dark:border-white/[0.06] transition-[border-color,background-color,color] duration-150 ease-smooth">
-              <span>⌘</span>
-              <span>K</span>
-            </div>
-          </button>
+          <div className="col-span-2 flex items-center justify-end">
+            <button
+              type="button"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={isMenuOpen}
+              className="size-11 flex flex-col items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <span
+                className={cn(
+                  "block w-6 h-[2px] bg-[var(--color-secondary)] transition-transform duration-300 ease-[var(--ease-out-expo)]",
+                  isMenuOpen ? "translate-y-[4px] rotate-45" : ""
+                )}
+              />
+              <span
+                className={cn(
+                  "block w-6 h-[2px] bg-[var(--color-secondary)] transition-transform duration-300 ease-[var(--ease-out-expo)]",
+                  isMenuOpen ? "-translate-y-[4px] -rotate-45" : ""
+                )}
+              />
+            </button>
+          </div>
         </div>
-      </div>
-    </header>
-  );
-};
+      </header>
 
-export default TopNav;
+      {/* Full-screen mobile menu overlay */}
+      {isMenuOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation"
+          className="dr-mobile-only fixed inset-0 z-35 bg-[var(--color-primary)] text-[var(--color-secondary)] flex flex-col justify-between px-[var(--safe)] pt-[calc(var(--header-height)+40px)] pb-10 overflow-y-auto"
+        >
+          <div className="flex flex-col gap-6">
+            {ALL_MOBILE_LINKS.map((item) => {
+              const active = isRouteActive(item.path);
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={cn(
+                    "dr-h3 tracking-tight transition-colors duration-200",
+                    active ? "text-[var(--color-contrast)]" : "text-[var(--color-secondary)]"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-col gap-4 border-t border-current/15 pt-6">
+            <button
+              type="button"
+              onClick={() => {
+                setIsMenuOpen(false);
+                onOpenCommand();
+              }}
+              className="dr-p-s text-left text-[var(--color-contrast)] flex items-center gap-2 cursor-pointer"
+            >
+              <FiSearch />
+              <span>SEARCH EVERYTHING (⌘K)</span>
+            </button>
+            <div className="flex items-center gap-5 dr-p-xs opacity-70">
+              <a href="https://github.com/santusht06" target="_blank" rel="noopener noreferrer">
+                GITHUB
+              </a>
+              <a
+                href="https://www.linkedin.com/in/santusht-kotai-8a4454323"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LINKEDIN
+              </a>
+              <a href="mailto:santushtkotai1221@gmail.com">EMAIL</a>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

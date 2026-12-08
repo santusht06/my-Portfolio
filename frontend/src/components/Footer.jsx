@@ -1,137 +1,94 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { profileData } from "../data/portfolioData";
-import {
-  FaXTwitter,
-  FaLinkedin,
-  FaGithub,
-  FaInstagram,
-  FaThreads,
-} from "react-icons/fa6";
-import { MdOutlineMail } from "react-icons/md";
+import { FiArrowUpRight } from "react-icons/fi";
+import ActionPill from "./ActionPill";
+import { profileData } from "@/data/portfolioData";
 
-import {
-  Tooltip,
-  TooltipTrigger,
-  TooltipPanel,
-} from "@/components/animate-ui/components/base/tooltip";
-import { ScrollReveal } from "./ScrollReveal";
-
-const Footer = () => {
-  const socialLinks = [
+/**
+ * Full-viewport Lenis-inspired Footer (`Section 6` on Home, clean architectural footer on subpages).
+ * Adapts automatically to active theme (`light` on Home end, `dark` on subpages).
+ */
+export default function Footer({ fullViewport = false }) {
+  const links = [
+    { label: "GITHUB", href: "https://github.com/santusht06", external: true },
     {
-      label: "X",
-      name: "X (Twitter)",
-      icon: FaXTwitter,
-      href: "https://x.com",
-    },
-    {
-      label: "LinkedIn",
-      name: "LinkedIn",
-      icon: FaLinkedin,
+      label: "LINKEDIN",
       href: "https://www.linkedin.com/in/santusht-kotai-8a4454323",
+      external: true,
     },
-    {
-      label: "GitHub",
-      name: "GitHub",
-      icon: FaGithub,
-      href: "https://github.com/santusht06",
-    },
-    {
-      label: "Instagram",
-      name: "Instagram",
-      icon: FaInstagram,
-      href: "https://www.instagram.com/santusht.online",
-    },
-    {
-      label: "Threads",
-      name: "Threads",
-      icon: FaThreads,
-      href: "https://www.threads.com/@santusht_09",
-    },
-    {
-      label: "Email",
-      name: "Email",
-      icon: MdOutlineMail,
-      href: `mailto:${profileData.email}`,
-    },
+    { label: "EMAIL", href: `mailto:${profileData.email}`, external: false },
+    { label: "WORK", to: "/work" },
+    { label: "BLOG", to: "/blog" },
+    { label: "RESUME", to: "/resume" },
+    { label: "FAQ", href: "/#faq" },
   ];
 
   return (
-    <footer className="w-full pt-16 pb-12 mt-12 border-t border-black/[0.06] dark:border-white/[0.06] text-[#909092]">
-      <ScrollReveal delay={0.04} y={16}>
-        <div className="mb-10 grid grid-cols-1 sm:grid-cols-2 gap-8">
-          {/* Sitelinks Navigation */}
-          <div>
-            <h4 className="text-xs font-mono uppercase tracking-[0.2em] text-[#909092] mb-4">
-              Navigation
-            </h4>
-            <nav aria-label="Footer Navigation" className="flex flex-col gap-2.5 text-xs font-mono">
-              <Link to="/" className="text-[#909092] hover:text-black dark:hover:text-white transition-colors w-fit">
-                Home
-              </Link>
-              <Link to="/work" className="text-[#909092] hover:text-black dark:hover:text-white transition-colors w-fit">
-                Projects & Systems
-              </Link>
-              <Link to="/blog" className="text-[#909092] hover:text-black dark:hover:text-white transition-colors w-fit">
-                Engineering Blog
-              </Link>
-              <Link to="/resume" className="text-[#909092] hover:text-black dark:hover:text-white transition-colors w-fit">
-                Resume (PDF)
-              </Link>
-              <Link to="/contact" className="text-[#909092] hover:text-black dark:hover:text-white transition-colors w-fit">
-                Contact & Collaboration
-              </Link>
-              <a href="/#faq" className="text-[#909092] hover:text-black dark:hover:text-white transition-colors w-fit">
-                The FAQ
-              </a>
-            </nav>
-          </div>
-
-          {/* CONNECT */}
-          <div>
-            <h4 className="text-xs font-mono uppercase tracking-[0.2em] text-[#909092] mb-4">
-              Connect
-            </h4>
-            <div className="flex flex-wrap items-center gap-3">
-              {socialLinks.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <Tooltip key={item.label} delayDuration={50}>
-                    <TooltipTrigger
-                      render={
-                        <a
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={item.label}
-                          className="text-[#909092] hover:text-black dark:text-[#909092] dark:hover:text-white transition-colors duration-150 motion-safe:active:scale-90 inline-flex items-center justify-center cursor-pointer p-1"
-                        >
-                          <Icon className="text-lg" />
-                        </a>
-                      }
-                    />
-                    <TooltipPanel side="top" sideOffset={8}>
-                      <p className="font-semibold text-xs text-black">{item.name}</p>
-                    </TooltipPanel>
-                  </Tooltip>
-                );
-              })}
-            </div>
-          </div>
+    <footer
+      className={`relative z-10 w-full ${
+        fullViewport
+          ? "min-h-[100svh] flex flex-col justify-between pt-[calc(var(--header-height)+40px)] pb-10"
+          : "pt-20 pb-10 mt-20 border-t border-current/10"
+      }`}
+    >
+      <div className="dr-layout-grid flex-1 content-between gap-y-12">
+        {/* Top-left mega headline */}
+        <div className="col-span-full md:col-span-7">
+          <h2 className={fullViewport ? "dr-vh-h1" : "dr-h2"}>
+            <span className="block text-[var(--color-secondary)]">READY TO</span>
+            <span className="block text-[var(--color-contrast)]">SHIP AT SCALE</span>
+          </h2>
         </div>
-      </ScrollReveal>
 
-      <ScrollReveal delay={0.1} y={10}>
-        <div className="flex flex-col sm:flex-row items-center justify-between pt-6 border-t border-black/[0.04] dark:border-white/[0.04] text-xs font-mono text-[#909092] gap-2">
-          <p>© 2026 {profileData.name}. All rights reserved.</p>
-          <p className="flex items-center gap-1.5 text-[#909092]/80">
-            Crafted with React, Tailwind & Animate UI
+        {/* Bottom-right headline (sits cleanly across Model 2 forearm on Home) */}
+        <div className="col-span-full md:col-start-5 md:col-span-8 self-end text-left md:text-right">
+          <p className={fullViewport ? "dr-vh-h1" : "dr-h3"}>
+            <span className="block text-[var(--color-secondary)]">BACKEND, CLOUD</span>
+            <span className="block text-[var(--color-secondary)]">&amp; SYSTEMS WORK</span>
           </p>
         </div>
-      </ScrollReveal>
+
+        {/* Action CTA */}
+        <div className="col-span-full md:col-span-5 self-end">
+          <ActionPill
+            to="/contact"
+            label="GET IN TOUCH"
+            hoverLabel="START A PROJECT"
+            icon={<FiArrowUpRight />}
+          />
+        </div>
+      </div>
+
+      {/* Bottom utility strip */}
+      <div className="dr-layout-block mt-12 pt-6 border-t border-current/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 dr-p-xs">
+          {links.map((item) =>
+            item.to ? (
+              <Link
+                key={item.label}
+                to={item.to}
+                className="dr-link text-[var(--color-secondary)] hover:text-[var(--color-contrast)] transition-colors"
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <a
+                key={item.label}
+                href={item.href}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
+                className="dr-link text-[var(--color-secondary)] hover:text-[var(--color-contrast)] transition-colors"
+              >
+                {item.label}
+              </a>
+            )
+          )}
+        </div>
+
+        <p className="dr-p-xs text-[var(--color-muted)]">
+          © 2026 {profileData.name.toUpperCase()} · INDORE, INDIA
+        </p>
+      </div>
     </footer>
   );
-};
-
-export default Footer;
+}

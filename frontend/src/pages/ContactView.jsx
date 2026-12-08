@@ -7,16 +7,8 @@ import * as z from "zod";
 import axios from "axios";
 import { GoArrowUpRight } from "react-icons/go";
 import { LuLoader } from "react-icons/lu";
+import { FiCopy, FiCheck } from "react-icons/fi";
 
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import {
   Field,
   FieldDescription,
@@ -31,7 +23,7 @@ import {
   InputGroupText,
   InputGroupTextarea,
 } from "@/components/ui/input-group";
-import { ScrollReveal } from "@/components/ScrollReveal";
+import ActionPill from "@/components/ActionPill";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import { profileData } from "@/data/portfolioData";
@@ -56,8 +48,9 @@ const formSchema = z.object({
     .max(500, "Message must be at most 500 characters."),
 });
 
-const ContactView = () => {
+export default function ContactView() {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const form = useForm({
     resolver: zodResolver(formSchema),
@@ -69,28 +62,32 @@ const ContactView = () => {
     },
   });
 
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(profileData.email);
+    setCopiedEmail(true);
+    toast.success("Email copied to clipboard");
+    setTimeout(() => setCopiedEmail(false), 1800);
+  };
+
   async function onSubmit(data) {
     try {
       setIsSubmitting(true);
-
       const API_BASE = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
       const response = await axios.post(`${API_BASE}/api/v1/sendmail`, data);
 
       if (response.status === 200 || response.data?.success) {
-        toast.success("Message sent successfully!", {
-          description: "Thank you for reaching out. I'll get back to you shortly.",
+        toast.success("Message sent successfully", {
+          description: "Thank you for reaching out. I'll reply shortly.",
         });
         form.reset();
       } else {
         toast.error(response.data?.message || "Failed to send message.");
       }
     } catch (error) {
-      console.error("Error submitting contact form:", error);
-
       const errorMsg =
         error.response?.data?.message ||
         (error.code === "ERR_NETWORK"
-          ? `Could not reach backend API. Feel free to email directly at ${profileData.email}`
+          ? `Could not reach backend API. Email directly at ${profileData.email}`
           : "An unexpected error occurred while sending your message.");
 
       toast.error("Unable to send message", {
@@ -102,187 +99,177 @@ const ContactView = () => {
   }
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <div className="w-full pt-[calc(var(--header-height)+40px)]">
       <SEOHead canonical="/contact" />
-      {/* Header - Consistent with WorkView, BlogView, ResumeView */}
-      <ScrollReveal delay={0.04} y={16}>
-        <div className="mb-8 sm:mb-10">
-          <h1 className="text-2xl sm:text-3xl font-bold text-black dark:text-white tracking-tight mb-2">
-            Get in Touch
-          </h1>
-          <p className="text-sm sm:text-base text-[#909092]">
-            Have a project, role, or collaboration in mind? Drop me a message below or reach out directly.
-          </p>
-        </div>
-      </ScrollReveal>
 
-      {/* Main Contact Form Card */}
-      <ScrollReveal delay={0.08} y={18}>
-        <Card className="w-full bg-white dark:bg-black border border-black/10 dark:border-white/10 rounded-2xl shadow-xs overflow-hidden mb-12">
-          <CardHeader className="p-6 pb-4 border-b border-black/[0.06] dark:border-white/[0.06]">
-            <CardTitle className="text-lg sm:text-xl font-bold tracking-tight text-black dark:text-white">
-              Send a Message
-            </CardTitle>
-            <CardDescription className="text-xs sm:text-sm text-[#909092] mt-1">
-              Fill out the form below. I typically respond within 24 hours.
-            </CardDescription>
-          </CardHeader>
+      <section className="dr-layout-block mb-14">
+        <div className="dr-layout-grid !px-0 gap-y-12 items-start">
+          {/* Left Column: Mega Headline + Direct Contact Channels */}
+          <div className="col-span-full lg:col-span-5 space-y-6">
+            <h1 className="dr-h1 text-[var(--color-contrast)] leading-none">
+              GET IN TOUCH
+            </h1>
+            <p className="dr-p text-[#b0b0b0] max-w-[42ch]">
+              Available for software engineering roles, distributed systems architecture, and high-impact backend builds across North America and IST timezones.
+            </p>
 
-          <CardContent className="p-6">
-            <form id="contact-form" onSubmit={form.handleSubmit(onSubmit)}>
-              <FieldGroup>
-                {/* Name Field */}
-                <Controller
-                  name="name"
-                  control={form.control}
-                  render={({ field, fieldState }) => (
-                    <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel htmlFor="contact-form-name">
-                        <span>Your Name</span>
-                        <span className="text-red-500">*</span>
-                      </FieldLabel>
-                      <Input
-                        {...field}
-                        id="contact-form-name"
-                        aria-invalid={fieldState.invalid}
-                        placeholder="e.g. Alex Smith"
-                        autoComplete="name"
-                        className={fieldState.invalid ? "border-red-500/50 focus-visible:ring-red-500" : ""}
-                      />
-                      {fieldState.invalid && (
-                        <FieldError errors={[fieldState.error]} />
-                      )}
-                    </Field>
-                  )}
-                />
+            <div className="pt-4 space-y-3">
+              <p className="dr-p-xs text-[#8c8c8c]">DIRECT EMAIL</p>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-white/15 bg-white/[0.04] hover:border-[#ff98a2] text-xs font-mono text-[#efefef] transition-colors cursor-pointer"
+              >
+                <span>{profileData.email}</span>
+                {copiedEmail ? (
+                  <FiCheck className="text-[#ff98a2]" />
+                ) : (
+                  <FiCopy className="text-[#8c8c8c]" />
+                )}
+              </button>
+            </div>
+          </div>
 
-                {/* Email Field */}
-                <Controller
-                  name="email"
-                  control={form.control}
-                  render={({ field, fieldState }) => (
-                    <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel htmlFor="contact-form-email">
-                        <span>Your Email</span>
-                        <span className="text-red-500">*</span>
-                      </FieldLabel>
-                      <Input
-                        {...field}
-                        id="contact-form-email"
-                        type="email"
-                        aria-invalid={fieldState.invalid}
-                        placeholder="alex@example.com"
-                        autoComplete="email"
-                        className={fieldState.invalid ? "border-red-500/50 focus-visible:ring-red-500" : ""}
-                      />
-                      {fieldState.invalid && (
-                        <FieldError errors={[fieldState.error]} />
-                      )}
-                    </Field>
-                  )}
-                />
+          {/* Right Column: Lenis-Styled Form Card */}
+          <div className="col-span-full lg:col-start-6 lg:col-span-7">
+            <div className="rounded-[14px] border border-white/15 bg-[#060606]/90 backdrop-blur-md p-6 sm:p-8">
+              <div className="pb-6 mb-6 border-b border-white/10">
+                <h2 className="dr-h4 text-[#efefef]">SEND A MESSAGE</h2>
+                <p className="text-xs sm:text-sm text-[#8c8c8c] mt-2">
+                  Fill out the fields below. Typical response time is under 24 hours.
+                </p>
+              </div>
 
-                {/* Phone Field (Optional) */}
-                <Controller
-                  name="phone"
-                  control={form.control}
-                  render={({ field, fieldState }) => (
-                    <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel htmlFor="contact-form-phone">
-                        <span>Your Phone Number</span>
-                        <span className="text-[11px] font-mono text-[#909092] font-normal">
-                          (Optional)
-                        </span>
-                      </FieldLabel>
-                      <Input
-                        {...field}
-                        id="contact-form-phone"
-                        type="tel"
-                        aria-invalid={fieldState.invalid}
-                        placeholder="Enter your phone number"
-                        autoComplete="tel"
-                        className={fieldState.invalid ? "border-red-500/50 focus-visible:ring-red-500" : ""}
-                      />
-                      {fieldState.invalid && (
-                        <FieldError errors={[fieldState.error]} />
-                      )}
-                    </Field>
-                  )}
-                />
-
-                {/* Message Field */}
-                <Controller
-                  name="message"
-                  control={form.control}
-                  render={({ field, fieldState }) => (
-                    <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel htmlFor="contact-form-message">
-                        <span>Message</span>
-                        <span className="text-red-500">*</span>
-                      </FieldLabel>
-                      <InputGroup className={fieldState.invalid ? "border-red-500/50 focus-within:ring-red-500" : ""}>
-                        <InputGroupTextarea
+              <form id="contact-form" noValidate onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                <FieldGroup>
+                  <Controller
+                    name="name"
+                    control={form.control}
+                    render={({ field, fieldState }) => (
+                      <Field data-invalid={fieldState.invalid}>
+                        <FieldLabel htmlFor="contact-form-name" className="text-[#efefef]">
+                          <span>Your Name</span>
+                          <span className="text-[#ff98a2]">*</span>
+                        </FieldLabel>
+                        <Input
                           {...field}
-                          id="contact-form-message"
-                          placeholder="Tell me about your project, timeline, or inquiry..."
-                          rows={5}
-                          className="min-h-28 resize-none"
+                          id="contact-form-name"
                           aria-invalid={fieldState.invalid}
+                          placeholder="e.g. Alex Rivera"
+                          autoComplete="name"
+                          className="h-11 bg-white/[0.03] border-white/15 text-[#efefef] focus-visible:ring-[#ff98a2]"
                         />
-                        <InputGroupAddon align="block-end">
-                          <InputGroupText className="tabular-nums">
-                            {field.value.length}/500 characters
-                          </InputGroupText>
-                        </InputGroupAddon>
-                      </InputGroup>
-                      <FieldDescription>
-                        Share key details about what you're building or looking for.
-                      </FieldDescription>
-                      {fieldState.invalid && (
-                        <FieldError errors={[fieldState.error]} />
-                      )}
-                    </Field>
-                  )}
-                />
-              </FieldGroup>
-            </form>
-          </CardContent>
+                        {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                      </Field>
+                    )}
+                  />
 
-          <CardFooter className="px-6 py-4 border-t border-black/[0.06] dark:border-white/[0.06] bg-black/[0.015] dark:bg-white/[0.015] flex items-center justify-between">
-            <Button
-              type="button"
-              variant="outline"
-              disabled={isSubmitting}
-              onClick={() => form.reset()}
-            >
-              Reset
-            </Button>
-            <Button
-              type="submit"
-              form="contact-form"
-              disabled={isSubmitting}
-              className="min-w-32 flex items-center gap-2"
-            >
-              {isSubmitting ? (
-                <>
-                  <LuLoader className="animate-spin text-sm" />
-                  <span>Sending...</span>
-                </>
-              ) : (
-                <>
-                  <span>Send message</span>
-                  <GoArrowUpRight className="text-sm" />
-                </>
-              )}
-            </Button>
-          </CardFooter>
-        </Card>
-      </ScrollReveal>
+                  <Controller
+                    name="email"
+                    control={form.control}
+                    render={({ field, fieldState }) => (
+                      <Field data-invalid={fieldState.invalid}>
+                        <FieldLabel htmlFor="contact-form-email" className="text-[#efefef]">
+                          <span>Your Email</span>
+                          <span className="text-[#ff98a2]">*</span>
+                        </FieldLabel>
+                        <Input
+                          {...field}
+                          id="contact-form-email"
+                          type="email"
+                          aria-invalid={fieldState.invalid}
+                          placeholder="alex@company.com"
+                          autoComplete="email"
+                          className="h-11 bg-white/[0.03] border-white/15 text-[#efefef] focus-visible:ring-[#ff98a2]"
+                        />
+                        {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                      </Field>
+                    )}
+                  />
 
-      {/* Global Footer */}
+                  <Controller
+                    name="phone"
+                    control={form.control}
+                    render={({ field, fieldState }) => (
+                      <Field data-invalid={fieldState.invalid}>
+                        <FieldLabel htmlFor="contact-form-phone" className="text-[#efefef]">
+                          <span>Phone Number</span>
+                          <span className="text-[11px] font-mono text-[#8c8c8c] font-normal">
+                            (Optional)
+                          </span>
+                        </FieldLabel>
+                        <Input
+                          {...field}
+                          id="contact-form-phone"
+                          type="tel"
+                          aria-invalid={fieldState.invalid}
+                          placeholder="+1 (555) 012-3456"
+                          autoComplete="tel"
+                          className="h-11 bg-white/[0.03] border-white/15 text-[#efefef] focus-visible:ring-[#ff98a2]"
+                        />
+                        {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                      </Field>
+                    )}
+                  />
+
+                  <Controller
+                    name="message"
+                    control={form.control}
+                    render={({ field, fieldState }) => (
+                      <Field data-invalid={fieldState.invalid}>
+                        <FieldLabel htmlFor="contact-form-message" className="text-[#efefef]">
+                          <span>Message</span>
+                          <span className="text-[#ff98a2]">*</span>
+                        </FieldLabel>
+                        <InputGroup className="bg-white/[0.03] border-white/15 focus-within:ring-[#ff98a2]">
+                          <InputGroupTextarea
+                            {...field}
+                            id="contact-form-message"
+                            placeholder="Share details about the role, system architecture, or timeline..."
+                            rows={5}
+                            className="min-h-32 resize-none text-[#efefef]"
+                            aria-invalid={fieldState.invalid}
+                          />
+                          <InputGroupAddon align="block-end" className="border-white/10">
+                            <InputGroupText className="tabular-nums text-[#8c8c8c]">
+                              {field.value.length}/500 characters
+                            </InputGroupText>
+                          </InputGroupAddon>
+                        </InputGroup>
+                        <FieldDescription className="text-[#8c8c8c]">
+                          Messages go directly to my inbox and Supabase backup log.
+                        </FieldDescription>
+                        {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                      </Field>
+                    )}
+                  />
+                </FieldGroup>
+
+                <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                  <button
+                    type="button"
+                    disabled={isSubmitting}
+                    onClick={() => form.reset()}
+                    className="dr-cta text-xs text-[#8c8c8c] hover:text-[#efefef] cursor-pointer transition-colors"
+                  >
+                    RESET FORM
+                  </button>
+
+                  <ActionPill
+                    type="submit"
+                    disabled={isSubmitting}
+                    label={isSubmitting ? "SENDING..." : "SEND MESSAGE"}
+                    hoverLabel="DISPATCH"
+                    icon={isSubmitting ? <LuLoader className="animate-spin" /> : <GoArrowUpRight />}
+                  />
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <Footer />
     </div>
   );
-};
-
-export default ContactView;
+}

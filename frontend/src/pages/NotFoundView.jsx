@@ -1,16 +1,12 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { FiArrowRight } from "react-icons/fi";
+import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import SEOHead from "../components/SEOHead";
+import ActionPill from "../components/ActionPill";
 import Footer from "../components/Footer";
 import { useDispatch, useSelector } from "react-redux";
 import { selectBlogs, fetchBlogs } from "@/store/slices/blogsSlice";
 
-/**
- * Real 404 view. Previously every unknown URL silently redirected to "/",
- * which search engines treat as a soft-404 and a duplicate of the homepage.
- * This page is noindex and offers genuinely useful next steps.
- */
 const NotFoundView = () => {
   const dispatch = useDispatch();
   const allBlogs = useSelector(selectBlogs);
@@ -23,7 +19,7 @@ const NotFoundView = () => {
   }, [dispatch, allBlogs.length]);
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <div className="w-full dr-layout-block pt-[calc(var(--header-height)+56px)] pb-12">
       <SEOHead
         title="Page not found | Santusht Kotai"
         description="The page you are looking for does not exist."
@@ -31,57 +27,61 @@ const NotFoundView = () => {
         noindex
       />
 
-      <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#909092] mb-3">
-        Error 404
-      </p>
-      <h1 className="text-2xl sm:text-3xl font-bold text-black dark:text-white tracking-tight mb-3">
-        This page doesn&apos;t exist
-      </h1>
-      <p className="text-sm sm:text-base text-[#909092] leading-relaxed max-w-xl mb-8">
-        The link may be outdated or mistyped. Here is where you can go instead.
-      </p>
+      <div className="max-w-4xl">
+        <p className="dr-p-xs text-[var(--color-contrast)] mb-3">ERROR 404</p>
+        <h1 className="dr-h1 text-[var(--color-secondary)] mb-4">SIGNAL LOST</h1>
+        <p className="dr-p text-[var(--color-muted)] max-w-[46ch] mb-8">
+          The route you requested does not exist or has been archived. Return home or jump directly to engineering work and field notes.
+        </p>
 
-      <div className="flex flex-wrap gap-2 mb-12 text-xs font-mono">
-        {[
-          { to: "/", label: "Home" },
-          { to: "/work", label: "Work & projects" },
-          { to: "/blog", label: "Engineering blog" },
-          { to: "/resume", label: "Resume" },
-          { to: "/contact", label: "Contact" },
-        ].map((l) => (
+        <div className="flex flex-wrap items-center gap-4 mb-16">
+          <ActionPill to="/" label="RETURN HOME" icon={<FiArrowLeft />} />
           <Link
-            key={l.to}
-            to={l.to}
-            className="px-3 py-1.5 rounded-full border border-black/[0.08] dark:border-white/[0.08] bg-black/[0.03] dark:bg-white/[0.04] text-[#909092] hover:text-black dark:hover:text-white hover:border-black/20 dark:hover:border-white/20 transition-colors duration-150"
+            to="/work"
+            className="dr-link dr-cta text-[var(--color-secondary)] hover:text-[var(--color-contrast)]"
           >
-            {l.label}
+            SYSTEMS WORK
           </Link>
-        ))}
-      </div>
+          <Link
+            to="/blog"
+            className="dr-link dr-cta text-[var(--color-secondary)] hover:text-[var(--color-contrast)]"
+          >
+            ENGINEERING BLOG
+          </Link>
+          <Link
+            to="/resume"
+            className="dr-link dr-cta text-[var(--color-secondary)] hover:text-[var(--color-contrast)]"
+          >
+            RESUME
+          </Link>
+        </div>
 
-      <h2 className="text-xs font-mono uppercase tracking-[0.2em] text-[#909092] mb-4">
-        Latest engineering notes
-      </h2>
-      <ul className="divide-y divide-black/[0.06] dark:divide-white/[0.06]">
-        {latest.map((b) => (
-          <li key={b.id}>
-            <Link
-              to={`/blog/${b.id}`}
-              className="group flex items-start justify-between gap-4 py-4 px-1"
-            >
-              <span>
-                <span className="block text-sm sm:text-base font-semibold text-black dark:text-white leading-snug">
-                  {b.title}
-                </span>
-                <span className="block text-xs sm:text-sm text-[#909092] mt-1">
-                  {b.subtitle}
-                </span>
-              </span>
-              <FiArrowRight className="mt-1 flex-shrink-0 text-[#909092] group-hover:translate-x-1 transition-transform duration-150 motion-reduce:transform-none" />
-            </Link>
-          </li>
-        ))}
-      </ul>
+        {latest.length > 0 && (
+          <div className="border-t border-white/15 pt-8">
+            <h2 className="dr-p-xs text-[var(--color-muted)] mb-4">LATEST ENGINEERING NOTES</h2>
+            <ul className="divide-y divide-white/10">
+              {latest.map((b) => (
+                <li key={b.id}>
+                  <Link
+                    to={`/blog/${b.id}`}
+                    className="group flex items-center justify-between gap-4 py-4"
+                  >
+                    <span>
+                      <span className="block dr-p text-[var(--color-secondary)] group-hover:text-[var(--color-contrast)] transition-colors">
+                        {b.title}
+                      </span>
+                      <span className="block dr-p-r text-[var(--color-muted)] mt-1">
+                        {b.subtitle}
+                      </span>
+                    </span>
+                    <FiArrowRight className="shrink-0 text-[var(--color-muted)] group-hover:translate-x-1 group-hover:text-[var(--color-contrast)] transition-transform" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
 
       <Footer />
     </div>

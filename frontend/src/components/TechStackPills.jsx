@@ -125,10 +125,8 @@ export const TechStackPill = ({ tech, defaultExpanded = false }) => {
       type="button"
       onClick={() => setIsToggled((prev) => !prev)}
       title={tech}
-      className={`group/pill inline-flex items-center rounded-lg border border-dashed border-[#909092]/30 dark:border-[#909092]/40 bg-black/[0.03] dark:bg-white/[0.04] px-2.5 py-1.5 text-xs sm:text-sm font-medium font-mono text-zinc-900 dark:text-zinc-100 outline-none transition-all duration-300 ease-out hover:scale-[1.03] hover:border-black/35 dark:hover:border-white/35 hover:bg-black/[0.06] dark:hover:bg-white/[0.07] hover:shadow-xs focus-visible:ring-1 focus-visible:ring-black dark:focus-visible:ring-white cursor-pointer select-none ${
-        isToggled
-          ? "border-black/35 dark:border-white/35 bg-black/[0.06] dark:bg-white/[0.07]"
-          : ""
+      className={`group/pill inline-flex items-center rounded-[8px] border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium font-mono text-[#efefef] outline-none transition-[border-color,background-color,transform] duration-200 ease-out hover:border-[#ff98a2]/60 hover:bg-white/[0.08] focus-visible:ring-1 focus-visible:ring-[#ff98a2] cursor-pointer select-none ${
+        isToggled ? "border-[#ff98a2]/70 bg-white/[0.08]" : ""
       }`}
     >
       <span className="size-4 shrink-0 flex items-center justify-center">

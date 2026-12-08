@@ -6,32 +6,24 @@ import React from "react";
  */
 export const BlogListSkeleton = ({ count = 4 }) => {
   return (
-    <div className="divide-y divide-black/[0.06] dark:divide-white/[0.06] animate-pulse" aria-busy="true" aria-label="Loading blog posts">
+    <div className="divide-y divide-white/10 animate-pulse" aria-busy="true" aria-label="Loading blog posts">
       {Array.from({ length: count }).map((_, idx) => (
         <div
           key={idx}
-          className="py-5 px-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          className="py-6 px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div className="max-w-xl w-full space-y-2.5">
-            {/* Date & read time */}
-            <div className="h-3 w-28 bg-black/[0.06] dark:bg-white/[0.08] rounded" />
-
-            {/* Title */}
-            <div className="h-5 w-4/5 bg-black/[0.09] dark:bg-white/[0.12] rounded" />
-
-            {/* Subtitle */}
-            <div className="h-3.5 w-full bg-black/[0.04] dark:bg-white/[0.06] rounded" />
-            <div className="h-3.5 w-2/3 bg-black/[0.04] dark:bg-white/[0.06] rounded" />
-
-            {/* Category pills */}
+            <div className="h-3 w-28 bg-white/10 rounded" />
+            <div className="h-5 w-4/5 bg-white/15 rounded" />
+            <div className="h-3.5 w-full bg-white/10 rounded" />
+            <div className="h-3.5 w-2/3 bg-white/10 rounded" />
             <div className="flex flex-wrap gap-1.5 pt-1.5">
-              <div className="h-4 w-14 bg-black/[0.04] dark:bg-white/[0.06] rounded" />
-              <div className="h-4 w-24 bg-black/[0.04] dark:bg-white/[0.06] rounded" />
+              <div className="h-4 w-14 bg-white/10 rounded" />
+              <div className="h-4 w-24 bg-white/10 rounded" />
             </div>
           </div>
 
-          {/* Right action prompt */}
-          <div className="h-3 w-20 bg-black/[0.05] dark:bg-white/[0.06] rounded hidden sm:block self-center flex-shrink-0" />
+          <div className="h-3 w-20 bg-white/10 rounded hidden sm:block self-center shrink-0" />
         </div>
       ))}
     </div>

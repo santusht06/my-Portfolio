@@ -10,7 +10,6 @@ import { fileURLToPath } from "url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// https://vite.dev/config/
 export default defineConfig({
   resolve: {
     alias: {
@@ -37,8 +36,8 @@ export default defineConfig({
       verbose: true,
       disable: false,
       threshold: 10240,
-      algorithm: 'gzip',
-      ext: '.gz',
+      algorithm: "gzip",
+      ext: ".gz",
     }),
     visualizer({
       open: false,
@@ -50,11 +49,12 @@ export default defineConfig({
       output: {
         manualChunks: {
           "vendor-react": ["react", "react-dom", "react-router-dom", "react-redux", "@reduxjs/toolkit"],
-          "vendor-motion": ["framer-motion", "gsap"],
+          "vendor-three": ["three", "@react-three/fiber", "@react-three/drei"],
+          "vendor-motion": ["framer-motion", "gsap", "lenis", "tempus", "zustand"],
           "vendor-ui": ["lucide-react", "react-icons", "sonner", "clsx", "tailwind-merge"],
         },
       },
     },
-    chunkSizeWarningLimit: 800,
+    chunkSizeWarningLimit: 900,
   },
 });

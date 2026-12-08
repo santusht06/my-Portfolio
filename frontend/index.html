@@ -2,18 +2,6 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <script>
-      (function() {
-        try {
-          var saved = localStorage.getItem('theme');
-          if (saved === 'light') {
-            document.documentElement.classList.remove('dark');
-          } else {
-            document.documentElement.classList.add('dark');
-          }
-        } catch (e) {}
-      })();
-    </script>
     <!-- Favicon Suite: Google Search (requires 48px multiples), iOS, Android, and desktop browsers -->
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
@@ -25,23 +13,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#000000" />
-    <meta name="color-scheme" content="dark light" />
-
-    <!-- Fonts: non-render-blocking (preload + swap) so text paints immediately -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&family=Geist:wght@300;400;500;600;700;800&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&family=Geist:wght@300;400;500;600;700;800&display=swap"
-      />
-    </noscript>
+    <meta name="color-scheme" content="dark" />
 
     <!--
       SEO tags below are the dev/fallback defaults. scripts/prerender.js rewrites
@@ -83,9 +55,8 @@
       becomes visible if JS fails or is disabled.
     -->
     <style>
-      .seo-shell{max-width:48rem;margin:0 auto;padding:5rem 1rem 3rem;font:16px/1.65 Geist,system-ui,-apple-system,sans-serif;color:#111;opacity:0;animation:seo-shell-reveal 0s 2.5s forwards}
-      html.dark .seo-shell{color:#e4e4e7}
-      .seo-shell a{color:inherit;text-underline-offset:3px}
+      .seo-shell{max-width:48rem;margin:0 auto;padding:5rem 1rem 3rem;font:16px/1.65 Roboto,system-ui,-apple-system,sans-serif;color:#efefef;opacity:0;animation:seo-shell-reveal 0s 2.5s forwards}
+      .seo-shell a{color:#ff98a2;text-underline-offset:3px}
       .seo-shell nav a{margin-right:1rem}
       .seo-shell h1{font-size:1.9rem;line-height:1.2;margin:1.75rem 0 .5rem}
       .seo-shell h2{font-size:1.25rem;margin:2rem 0 .5rem}
