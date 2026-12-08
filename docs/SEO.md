@@ -86,11 +86,22 @@ A deploy that changes nothing submits nothing.
 
 ## Crawl rules
 
-`robots.txt` allows everything public, including AI search crawlers and Common Crawl.
-It blocks the non-content API (`/api/`, except `/api/v1/blogs`, which renderers need)
-and the SEO-tool scrapers (Ahrefs, Semrush, MJ12, Dot, Bytespider). Tracking parameters
-are handled by canonical tags, not robots rules. If robots blocked those URLs, Google
-couldn't see their canonical tags.
+`frontend/public/robots.txt` allows everything public. It blocks the non-content API
+(`/api/`, except `/api/v1/blogs`, which renderers need) and the SEO-tool scrapers.
+Tracking parameters are handled by canonical tags, not robots rules. If robots blocked
+those URLs, Google couldn't see their canonical tags.
+
+Cloudflare's **managed robots.txt** (AI Crawl Control) puts its own rules in front of
+that file on the live site:
+
+- `Content-Signal: search=yes,ai-train=no,use=reference`;
+- blocks for AI *training* crawlers (GPTBot, ClaudeBot, CCBot, Google-Extended,
+  Applebot-Extended, meta-externalagent and others).
+
+Search and citation crawlers stay allowed: Googlebot, Bingbot, OAI-SearchBot,
+Claude-SearchBot and PerplexityBot. The site can be found and cited by AI assistants
+but isn't used for training. Change this in the Cloudflare dashboard (AI Crawl
+Control), not in the repo.
 
 ## One-time setup (manual)
 
